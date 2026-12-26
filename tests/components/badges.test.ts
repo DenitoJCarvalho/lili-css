@@ -6,7 +6,12 @@ describe("Componente Badge", () => {
 
   it("badge com numero: 16px de altura, pilula, fundo danger e texto branco", async () => {
     await ui.mount('<span class="badge">3</span>');
-    expect(await ui.box(".badge")).toMatchObject({ w: 16, h: 16 });
+    const b = await ui.box(".badge");
+    expect(b.h).toBe(16);
+    expect(await ui.css(".badge", "minWidth")).toBe("16px");
+    // a largura do texto depende da fonte instalada na maquina
+    expect(b.w).toBeGreaterThanOrEqual(16);
+    expect(b.w).toBeLessThan(17);
     expect(await ui.css(".badge", "borderTopLeftRadius")).toBe("8px");
     expect(await ui.css(".badge", "backgroundColor")).toBe(await ui.color("var(--clr-danger)"));
     expect(await ui.css(".badge", "color")).toBe(await ui.color("oklch(100% 0 0)"));
