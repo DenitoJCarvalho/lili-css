@@ -77,6 +77,11 @@ describe("Componente Badge", () => {
 
   it("escala com o rem (html 24px => badge de 24px)", async () => {
     await ui.mount('<span class="badge">3</span>', { fontSize: "24px" });
-    expect(await ui.box(".badge")).toMatchObject({ w: 24, h: 24 });
+    const b = await ui.box(".badge");
+    expect(b.h).toBe(24);
+    expect(await ui.css(".badge", "minWidth")).toBe("24px");
+    // a largura do texto depende da fonte instalada na maquina
+    expect(b.w).toBeGreaterThanOrEqual(24);
+    expect(b.w).toBeLessThan(25);
   });
 });
