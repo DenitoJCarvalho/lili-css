@@ -1,0 +1,267 @@
+/* ============================================================
+   App bars (inspirados nas diretrizes de app bars do Material 3)
+   Prefixo: appbar-
+
+   So CSS: aparencia e posicao. Trocar de tela, abrir menus e
+   fazer a barra grande encolher ao rolar (colapsar) e com o seu JS.
+
+   ---------- Barra de cima ----------
+     <header class="appbar appbar-sticky appbar-scroll">
+       <button class="appbar-btn appbar-nav" aria-label="Menu"><svg>...</svg></button>
+       <h1 class="appbar-title">Caixa de entrada</h1>
+       <div class="appbar-actions">
+         <button class="appbar-btn" aria-label="Buscar"><svg>...</svg></button>
+       </div>
+     </header>
+
+   Tamanhos (um por barra):
+     appbar            pequena, 64px, titulo a esquerda (padrao)
+     appbar-center     64px, titulo centralizado
+     appbar-medium     112px, titulo grande embaixo
+     appbar-large      152px, titulo maior ainda embaixo
+
+   Comportamento:
+     appbar-sticky     gruda no topo (ou no rodape, na bottom) ao rolar
+     appbar-scroll     ao rolar a pagina, o fundo ganha tom e sombra
+                       (CSS puro, animation-timeline: scroll(); em
+                       navegador sem suporte a barra fica lisa)
+     appbar-raised     o mesmo visual de "rolado", fixo (JS ou estatico)
+
+   ---------- Barra de baixo ----------
+     <footer class="appbar appbar-bottom appbar-sticky">
+       <button class="appbar-btn" aria-label="Arquivar"><svg>...</svg></button>
+       <button class="appbar-btn" aria-label="Excluir"><svg>...</svg></button>
+       <button class="appbar-fab" aria-label="Novo"><svg>...</svg></button>
+     </footer>
+     (o appbar-fab vai para o fim da barra sozinho)
+
+   Botao de icone: .appbar-btn (3rem de toque, circulo de 40px).
+   Estados: hover, focus-visible, aria-pressed="true", disabled.
+   Ajuste por variavel: style="--appbar-accent: hotpink"
+   Obs.: --appbar-accent usa inherits: true (diferente do resto do
+   framework) porque os botoes filhos leem a cor da barra.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --appbar-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --appbar-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 64px;
+}
+/* #endregion */
+
+/* #region Barra */
+.appbar {
+  --appbar-accent: var(--clr-primary);
+  /* tamanho padrao (pequena) em rem; medium, large e bottom, mais abaixo, sobrescrevem */
+  --appbar-height: 4rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: 100%;
+  block-size: var(--appbar-height);
+  padding-inline: 0.25rem;
+  background-color: Canvas;
+  color: CanvasText;
+  font-family: inherit;
+}
+
+.appbar-title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline: 0.75rem;
+  overflow: hidden;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.appbar-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+/* #endregion */
+
+/* #region Tamanhos */
+.appbar-center {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.appbar-center > .appbar-title {
+  grid-column: 2;
+  text-align: center;
+  flex: none;
+}
+
+.appbar-center > .appbar-nav { grid-column: 1; justify-self: start; }
+.appbar-center > .appbar-actions { grid-column: 3; justify-self: end; }
+
+.appbar-medium,
+.appbar-large {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 4rem 1fr;
+  grid-template-areas:
+    "nav actions"
+    "title title";
+  align-items: start;
+  gap: 0 0.25rem;
+}
+
+.appbar-medium > .appbar-nav,
+.appbar-large > .appbar-nav { grid-area: nav; }
+.appbar-medium > .appbar-actions,
+.appbar-large > .appbar-actions { grid-area: actions; }
+
+.appbar-medium > .appbar-title,
+.appbar-large > .appbar-title {
+  grid-area: title;
+  align-self: end;
+  padding: 0 0.75rem 1rem;
+}
+
+.appbar-medium { --appbar-height: 7rem; }
+.appbar-medium > .appbar-title { font-size: 1.5rem; line-height: 2rem; }
+
+.appbar-large { --appbar-height: 9.5rem; }
+.appbar-large > .appbar-title { font-size: 1.75rem; line-height: 2.25rem; padding-block-end: 1.5rem; }
+/* sem botao de navegacao, o titulo ocupa a primeira coluna normalmente */
+/* #endregion */
+
+/* #region Ao rolar */
+.appbar-raised {
+  background-color: color-mix(in oklab, var(--appbar-accent) 8%, Canvas);
+  box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / .15);
+}
+
+@keyframes appbar-raise {
+  to {
+    background-color: color-mix(in oklab, var(--appbar-accent) 8%, Canvas);
+    box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / .15);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .appbar-scroll {
+    animation: appbar-raise linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 1.5rem;
+  }
+}
+/* #endregion */
+
+/* #region Barra de baixo */
+.appbar-bottom {
+  --appbar-height: 5rem;
+  gap: 0;
+  padding-block: 0.75rem;
+  padding-inline: 0.25rem 1rem;
+  padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  background-color: color-mix(in oklab, var(--appbar-accent) 8%, Canvas);
+}
+
+.appbar-bottom.appbar-sticky {
+  inset-block: auto 0;
+}
+
+.appbar-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--appbar-accent) 24%, Canvas);
+  color: color-mix(in oklab, var(--appbar-accent) 75%, CanvasText);
+  box-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / .15);
+  cursor: pointer;
+}
+
+.appbar-fab svg { inline-size: 1.5rem; block-size: 1.5rem; fill: currentColor; }
+
+@media (hover: hover) {
+  .appbar-fab:hover {
+    box-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.125rem 0.375rem 0.125rem rgb(0 0 0 / .15);
+  }
+}
+
+.appbar-fab:focus-visible {
+  outline: 0.125rem solid var(--appbar-accent);
+  outline-offset: 0.125rem;
+}
+/* #endregion */
+
+/* #region Botao de icone */
+.appbar-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.appbar-btn svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+.appbar-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+/* ordem: hover, focus, pressionado, desabilitado */
+@media (hover: hover) {
+  .appbar-btn:hover::before { background: color-mix(in oklab, CanvasText 8%, transparent); }
+}
+
+.appbar-btn:focus-visible { outline: none; }
+.appbar-btn:focus-visible::before {
+  outline: 0.125rem solid var(--appbar-accent);
+  outline-offset: 0;
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.appbar-btn[aria-pressed="true"] { color: color-mix(in oklab, var(--appbar-accent) 75%, CanvasText); }
+.appbar-btn[aria-pressed="true"]::before { background: color-mix(in oklab, var(--appbar-accent) 16%, transparent); }
+
+.appbar-btn:is(:disabled, [aria-disabled="true"]) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+.appbar-btn:is(:disabled, [aria-disabled="true"])::before { background: transparent; }
+/* #endregion */

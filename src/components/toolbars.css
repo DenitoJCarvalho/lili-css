@@ -1,0 +1,258 @@
+/* ============================================================
+   Toolbars (inspirado nas diretrizes de toolbars do Material 3)
+   Prefixo: toolbar
+
+   Medidas em rem; so o initial-value das @property fica em px.
+
+   Docked (largura toda, ex.: rodape de um editor):
+     <div class="toolbar" role="toolbar" aria-label="Formatacao">
+       <button class="toolbar-item" aria-label="Negrito">...</button>
+       <button class="toolbar-item" aria-label="Italico" aria-pressed="true">...</button>
+       <button class="toolbar-fab" aria-label="Adicionar">...</button>   <!-- opcional -->
+     </div>
+
+   Flutuante (pilula): .toolbar toolbar-floating
+     - toolbar-vibrant  : cor forte (accent) em vez da neutra
+     - toolbar-vertical : em coluna (4rem de largura)
+     - toolbar-pin-bottom : fixa no rodape da tela, centralizada
+
+   Itens: <button class="toolbar-item"> com um svg (ou caractere) de 1.5rem.
+   Selecionado: aria-pressed="true" (ou aria-current / aria-selected).
+   Desabilitado: disabled.
+   Cor: style="--toolbar-accent: hotpink"
+
+   Obs.: as variaveis usam inherits: true (diferente do resto do
+   framework) porque os itens herdam cor e fundo da barra. Nao incluidos:
+   itens com texto, menu de "mais" (use menu.css com popover).
+   ============================================================ */
+
+/* #region Propriedades */
+@property --toolbar-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --toolbar-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: lightgray;
+}
+
+@property --toolbar-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
+}
+
+@property --toolbar-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 64px;
+}
+/* #endregion */
+
+/* #region Barra */
+.toolbar {
+  --toolbar-accent: var(--clr-primary);
+  --toolbar-height: 4rem;
+  --toolbar-bg: color-mix(in oklab, CanvasText 6%, Canvas);
+  --toolbar-fg: color-mix(in oklab, CanvasText 80%, Canvas);
+  --toolbar-sel-bg: color-mix(in oklab, var(--toolbar-accent) 18%, Canvas);
+  --toolbar-sel-fg: var(--toolbar-accent);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  inline-size: 100%;
+  block-size: var(--toolbar-height);
+  padding: 0 1rem;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+}
+
+.toolbar:has(> .toolbar-fab) {
+  justify-content: flex-start;
+  gap: .5rem;
+}
+
+/* flutuante */
+.toolbar-floating {
+  display: inline-flex;
+  inline-size: auto;
+  gap: .5rem;
+  padding: 0 .5rem;
+  border-radius: calc(var(--toolbar-height) / 2);
+  box-shadow: 0 .25rem .5rem .0625rem color-mix(in oklab, black 18%, transparent),
+    0 .0625rem .1875rem color-mix(in oklab, black 30%, transparent);
+}
+
+.toolbar-vibrant {
+  --toolbar-bg: var(--toolbar-accent);
+  --toolbar-fg: oklch(100% 0 0);
+  --toolbar-sel-bg: oklch(100% 0 0);
+  --toolbar-sel-fg: var(--toolbar-accent);
+}
+
+.toolbar-vertical {
+  flex-direction: column;
+  justify-content: flex-start;
+  inline-size: var(--toolbar-height);
+  block-size: auto;
+  padding: .5rem 0;
+}
+
+.toolbar-vertical:has(> .toolbar-fab) {
+  justify-content: flex-start;
+}
+
+/* fixa no rodape, centralizada (funciona em RTL) */
+.toolbar-pin-bottom {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline: 0;
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+/* #endregion */
+
+/* #region Itens */
+.toolbar-item,
+.toolbar-fab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--toolbar-fg);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms linear, color 150ms linear;
+}
+
+.toolbar-item {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+}
+
+.toolbar-item > svg,
+.toolbar-fab > svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+/* camada de estado */
+.toolbar-item::after,
+.toolbar-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+.toolbar-item[aria-pressed="true"],
+.toolbar-item[aria-current]:not([aria-current="false"]),
+.toolbar-item[aria-selected="true"] {
+  background: var(--toolbar-sel-bg);
+  color: var(--toolbar-sel-fg);
+}
+
+/* FAB da barra */
+.toolbar-fab {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 1rem;
+  background: var(--toolbar-accent);
+  color: oklch(100% 0 0);
+  box-shadow: 0 .125rem .25rem color-mix(in oklab, black 20%, transparent);
+}
+
+.toolbar:not(.toolbar-vertical) > .toolbar-fab {
+  margin-inline-start: auto;
+}
+
+.toolbar-floating > .toolbar-fab {
+  margin-inline-start: 0;
+}
+
+.toolbar-vertical > .toolbar-fab {
+  margin-block-start: auto;
+}
+
+.toolbar-vibrant > .toolbar-fab {
+  background: oklch(100% 0 0);
+  color: var(--toolbar-accent);
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .toolbar-item:hover::after,
+  .toolbar-fab:hover::after {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+.toolbar-item:focus-visible,
+.toolbar-fab:focus-visible {
+  outline: .125rem solid var(--toolbar-accent);
+  outline-offset: .125rem;
+}
+
+.toolbar-vibrant .toolbar-item:focus-visible,
+.toolbar-vibrant .toolbar-fab:focus-visible {
+  outline-color: oklch(100% 0 0);
+}
+
+.toolbar-item:active::after,
+.toolbar-fab:active::after {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.toolbar-item:disabled,
+.toolbar-fab:disabled {
+  color: color-mix(in oklab, var(--toolbar-fg) 38%, transparent);
+  cursor: not-allowed;
+}
+
+/* selecionado e desabilitado: fundo apagado (senao some na vibrant) */
+.toolbar-item:disabled:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+  background: color-mix(in oklab, var(--toolbar-fg) 12%, transparent);
+}
+
+.toolbar-fab:disabled {
+  background: color-mix(in oklab, CanvasText 12%, transparent);
+  box-shadow: none;
+}
+
+.toolbar-item:disabled::after,
+.toolbar-fab:disabled::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .toolbar-item,
+  .toolbar-fab,
+  .toolbar-item::after,
+  .toolbar-fab::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

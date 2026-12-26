@@ -1,0 +1,205 @@
+/* ============================================================
+   Shape (Material 3): raio dos cantos e "shape morph"
+   Prefixo: shape-
+   Tokens em variables/shape.css (importe ANTES deste arquivo).
+
+   Escala (M3): none, xs (4px), sm (8px), md (12px), lg (16px),
+   lg-inc (20px), xl (28px), xl-inc (32px), 2xl (48px), full (pilula).
+
+   Como usar:
+   - shape-<tam>      arredonda os 4 cantos:     class="shape-md"
+   - shape-t-<tam>    so os 2 cantos de cima
+   - shape-b-<tam>    so os 2 de baixo
+   - shape-s-<tam>    so os 2 do inicio (esquerda em LTR)
+   - shape-e-<tam>    so os 2 do fim (direita em LTR)
+     Os lados sao logicos: invertem em RTL. Combine lados:
+     class="shape-t-lg shape-b-sm"   (cantos que nao forem citados ficam retos)
+
+   Morph (animar de uma forma para outra):
+   - morph-shape             liga a transicao dos cantos (300ms, curva M3)
+                             (nao comeca com "shape-" de proposito: assim ele sozinho
+                             nao zera o raio que o elemento ja tem)
+   - shape-hover-<tam>       forma no :hover
+   - shape-active-<tam>      forma no :active (pressionado)
+   - shape-pressed-<tam>     forma com aria-pressed="true" / aria-selected="true"
+     Ex.: class="btn-filled shape-lg morph-shape shape-active-md"
+   - Duracao: style="--shape-morph-time: 500ms"
+
+   ORDEM: importe depois dos componentes, para vencer o raio deles.
+   Este arquivo usa as 4 propriedades de canto, entao "shape-md" tambem
+   zera cantos nao citados em classes shape-t/b/s/e; use uma so familia
+   por elemento, ou combine t/b ou s/e como acima.
+   Tudo em rem; so o initial-value das @property fica em px.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --shape-ss {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shape-se {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shape-ee {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shape-es {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shape-morph-time {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 300ms;
+}
+/* #endregion */
+
+/* #region Base (cantos logicos: start-start, start-end, end-end, end-start) */
+:is(.shape, [class^="shape-"], [class*=" shape-"]) {
+  border-start-start-radius: var(--shape-ss);
+  border-start-end-radius: var(--shape-se);
+  border-end-end-radius: var(--shape-ee);
+  border-end-start-radius: var(--shape-es);
+}
+/* #endregion */
+
+/* #region 4 cantos */
+.shape-none           { --shape-ss: var(--shape-none); --shape-se: var(--shape-none); --shape-ee: var(--shape-none); --shape-es: var(--shape-none); }
+.shape-xs             { --shape-ss: var(--shape-xs); --shape-se: var(--shape-xs); --shape-ee: var(--shape-xs); --shape-es: var(--shape-xs); }
+.shape-sm             { --shape-ss: var(--shape-sm); --shape-se: var(--shape-sm); --shape-ee: var(--shape-sm); --shape-es: var(--shape-sm); }
+.shape-md             { --shape-ss: var(--shape-md); --shape-se: var(--shape-md); --shape-ee: var(--shape-md); --shape-es: var(--shape-md); }
+.shape-lg             { --shape-ss: var(--shape-lg); --shape-se: var(--shape-lg); --shape-ee: var(--shape-lg); --shape-es: var(--shape-lg); }
+.shape-lg-inc         { --shape-ss: var(--shape-lg-inc); --shape-se: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); --shape-es: var(--shape-lg-inc); }
+.shape-xl             { --shape-ss: var(--shape-xl); --shape-se: var(--shape-xl); --shape-ee: var(--shape-xl); --shape-es: var(--shape-xl); }
+.shape-xl-inc         { --shape-ss: var(--shape-xl-inc); --shape-se: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); --shape-es: var(--shape-xl-inc); }
+.shape-2xl            { --shape-ss: var(--shape-2xl); --shape-se: var(--shape-2xl); --shape-ee: var(--shape-2xl); --shape-es: var(--shape-2xl); }
+.shape-full           { --shape-ss: var(--shape-full); --shape-se: var(--shape-full); --shape-ee: var(--shape-full); --shape-es: var(--shape-full); }
+/* #endregion */
+
+/* #region Topo */
+.shape-t-none         { --shape-ss: var(--shape-none); --shape-se: var(--shape-none); }
+.shape-t-xs           { --shape-ss: var(--shape-xs); --shape-se: var(--shape-xs); }
+.shape-t-sm           { --shape-ss: var(--shape-sm); --shape-se: var(--shape-sm); }
+.shape-t-md           { --shape-ss: var(--shape-md); --shape-se: var(--shape-md); }
+.shape-t-lg           { --shape-ss: var(--shape-lg); --shape-se: var(--shape-lg); }
+.shape-t-lg-inc       { --shape-ss: var(--shape-lg-inc); --shape-se: var(--shape-lg-inc); }
+.shape-t-xl           { --shape-ss: var(--shape-xl); --shape-se: var(--shape-xl); }
+.shape-t-xl-inc       { --shape-ss: var(--shape-xl-inc); --shape-se: var(--shape-xl-inc); }
+.shape-t-2xl          { --shape-ss: var(--shape-2xl); --shape-se: var(--shape-2xl); }
+.shape-t-full         { --shape-ss: var(--shape-full); --shape-se: var(--shape-full); }
+/* #endregion */
+
+/* #region Base */
+.shape-b-none         { --shape-es: var(--shape-none); --shape-ee: var(--shape-none); }
+.shape-b-xs           { --shape-es: var(--shape-xs); --shape-ee: var(--shape-xs); }
+.shape-b-sm           { --shape-es: var(--shape-sm); --shape-ee: var(--shape-sm); }
+.shape-b-md           { --shape-es: var(--shape-md); --shape-ee: var(--shape-md); }
+.shape-b-lg           { --shape-es: var(--shape-lg); --shape-ee: var(--shape-lg); }
+.shape-b-lg-inc       { --shape-es: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); }
+.shape-b-xl           { --shape-es: var(--shape-xl); --shape-ee: var(--shape-xl); }
+.shape-b-xl-inc       { --shape-es: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); }
+.shape-b-2xl          { --shape-es: var(--shape-2xl); --shape-ee: var(--shape-2xl); }
+.shape-b-full         { --shape-es: var(--shape-full); --shape-ee: var(--shape-full); }
+/* #endregion */
+
+/* #region Inicio */
+.shape-s-none         { --shape-ss: var(--shape-none); --shape-es: var(--shape-none); }
+.shape-s-xs           { --shape-ss: var(--shape-xs); --shape-es: var(--shape-xs); }
+.shape-s-sm           { --shape-ss: var(--shape-sm); --shape-es: var(--shape-sm); }
+.shape-s-md           { --shape-ss: var(--shape-md); --shape-es: var(--shape-md); }
+.shape-s-lg           { --shape-ss: var(--shape-lg); --shape-es: var(--shape-lg); }
+.shape-s-lg-inc       { --shape-ss: var(--shape-lg-inc); --shape-es: var(--shape-lg-inc); }
+.shape-s-xl           { --shape-ss: var(--shape-xl); --shape-es: var(--shape-xl); }
+.shape-s-xl-inc       { --shape-ss: var(--shape-xl-inc); --shape-es: var(--shape-xl-inc); }
+.shape-s-2xl          { --shape-ss: var(--shape-2xl); --shape-es: var(--shape-2xl); }
+.shape-s-full         { --shape-ss: var(--shape-full); --shape-es: var(--shape-full); }
+/* #endregion */
+
+/* #region Fim */
+.shape-e-none         { --shape-se: var(--shape-none); --shape-ee: var(--shape-none); }
+.shape-e-xs           { --shape-se: var(--shape-xs); --shape-ee: var(--shape-xs); }
+.shape-e-sm           { --shape-se: var(--shape-sm); --shape-ee: var(--shape-sm); }
+.shape-e-md           { --shape-se: var(--shape-md); --shape-ee: var(--shape-md); }
+.shape-e-lg           { --shape-se: var(--shape-lg); --shape-ee: var(--shape-lg); }
+.shape-e-lg-inc       { --shape-se: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); }
+.shape-e-xl           { --shape-se: var(--shape-xl); --shape-ee: var(--shape-xl); }
+.shape-e-xl-inc       { --shape-se: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); }
+.shape-e-2xl          { --shape-se: var(--shape-2xl); --shape-ee: var(--shape-2xl); }
+.shape-e-full         { --shape-se: var(--shape-full); --shape-ee: var(--shape-full); }
+/* #endregion */
+
+/* #region Morph */
+.morph-shape {
+  transition-property: border-start-start-radius, border-start-end-radius,
+    border-end-end-radius, border-end-start-radius;
+  transition-duration: var(--shape-morph-time);
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-shape {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */
+
+/* #region Forma no hover */
+@media (hover: hover) {
+  .shape-hover-none:hover           { --shape-ss: var(--shape-none); --shape-se: var(--shape-none); --shape-ee: var(--shape-none); --shape-es: var(--shape-none); }
+  .shape-hover-xs:hover             { --shape-ss: var(--shape-xs); --shape-se: var(--shape-xs); --shape-ee: var(--shape-xs); --shape-es: var(--shape-xs); }
+  .shape-hover-sm:hover             { --shape-ss: var(--shape-sm); --shape-se: var(--shape-sm); --shape-ee: var(--shape-sm); --shape-es: var(--shape-sm); }
+  .shape-hover-md:hover             { --shape-ss: var(--shape-md); --shape-se: var(--shape-md); --shape-ee: var(--shape-md); --shape-es: var(--shape-md); }
+  .shape-hover-lg:hover             { --shape-ss: var(--shape-lg); --shape-se: var(--shape-lg); --shape-ee: var(--shape-lg); --shape-es: var(--shape-lg); }
+  .shape-hover-lg-inc:hover         { --shape-ss: var(--shape-lg-inc); --shape-se: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); --shape-es: var(--shape-lg-inc); }
+  .shape-hover-xl:hover             { --shape-ss: var(--shape-xl); --shape-se: var(--shape-xl); --shape-ee: var(--shape-xl); --shape-es: var(--shape-xl); }
+  .shape-hover-xl-inc:hover         { --shape-ss: var(--shape-xl-inc); --shape-se: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); --shape-es: var(--shape-xl-inc); }
+  .shape-hover-2xl:hover            { --shape-ss: var(--shape-2xl); --shape-se: var(--shape-2xl); --shape-ee: var(--shape-2xl); --shape-es: var(--shape-2xl); }
+  .shape-hover-full:hover           { --shape-ss: var(--shape-full); --shape-se: var(--shape-full); --shape-ee: var(--shape-full); --shape-es: var(--shape-full); }
+}
+/* #endregion */
+
+/* #region Forma pressionado (:active) */
+.shape-active-none:active         { --shape-ss: var(--shape-none); --shape-se: var(--shape-none); --shape-ee: var(--shape-none); --shape-es: var(--shape-none); }
+.shape-active-xs:active           { --shape-ss: var(--shape-xs); --shape-se: var(--shape-xs); --shape-ee: var(--shape-xs); --shape-es: var(--shape-xs); }
+.shape-active-sm:active           { --shape-ss: var(--shape-sm); --shape-se: var(--shape-sm); --shape-ee: var(--shape-sm); --shape-es: var(--shape-sm); }
+.shape-active-md:active           { --shape-ss: var(--shape-md); --shape-se: var(--shape-md); --shape-ee: var(--shape-md); --shape-es: var(--shape-md); }
+.shape-active-lg:active           { --shape-ss: var(--shape-lg); --shape-se: var(--shape-lg); --shape-ee: var(--shape-lg); --shape-es: var(--shape-lg); }
+.shape-active-lg-inc:active       { --shape-ss: var(--shape-lg-inc); --shape-se: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); --shape-es: var(--shape-lg-inc); }
+.shape-active-xl:active           { --shape-ss: var(--shape-xl); --shape-se: var(--shape-xl); --shape-ee: var(--shape-xl); --shape-es: var(--shape-xl); }
+.shape-active-xl-inc:active       { --shape-ss: var(--shape-xl-inc); --shape-se: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); --shape-es: var(--shape-xl-inc); }
+.shape-active-2xl:active          { --shape-ss: var(--shape-2xl); --shape-se: var(--shape-2xl); --shape-ee: var(--shape-2xl); --shape-es: var(--shape-2xl); }
+.shape-active-full:active         { --shape-ss: var(--shape-full); --shape-se: var(--shape-full); --shape-ee: var(--shape-full); --shape-es: var(--shape-full); }
+/* #endregion */
+
+/* #region Forma selecionada (aria-pressed / aria-selected) */
+.shape-pressed-none:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-none); --shape-se: var(--shape-none); --shape-ee: var(--shape-none); --shape-es: var(--shape-none); }
+.shape-pressed-xs:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-xs); --shape-se: var(--shape-xs); --shape-ee: var(--shape-xs); --shape-es: var(--shape-xs); }
+.shape-pressed-sm:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-sm); --shape-se: var(--shape-sm); --shape-ee: var(--shape-sm); --shape-es: var(--shape-sm); }
+.shape-pressed-md:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-md); --shape-se: var(--shape-md); --shape-ee: var(--shape-md); --shape-es: var(--shape-md); }
+.shape-pressed-lg:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-lg); --shape-se: var(--shape-lg); --shape-ee: var(--shape-lg); --shape-es: var(--shape-lg); }
+.shape-pressed-lg-inc:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-lg-inc); --shape-se: var(--shape-lg-inc); --shape-ee: var(--shape-lg-inc); --shape-es: var(--shape-lg-inc); }
+.shape-pressed-xl:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-xl); --shape-se: var(--shape-xl); --shape-ee: var(--shape-xl); --shape-es: var(--shape-xl); }
+.shape-pressed-xl-inc:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-xl-inc); --shape-se: var(--shape-xl-inc); --shape-ee: var(--shape-xl-inc); --shape-es: var(--shape-xl-inc); }
+.shape-pressed-2xl:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-2xl); --shape-se: var(--shape-2xl); --shape-ee: var(--shape-2xl); --shape-es: var(--shape-2xl); }
+.shape-pressed-full:is([aria-pressed="true"], [aria-selected="true"])
+  { --shape-ss: var(--shape-full); --shape-se: var(--shape-full); --shape-ee: var(--shape-full); --shape-es: var(--shape-full); }
+/* #endregion */

@@ -1,0 +1,24 @@
+/* #region Propriedades */
+@property --vertical-align {
+  syntax: "baseline | top | middle | bottom | text-top | text-bottom | sub | super | <length-percentage>";
+  inherits: false;
+  initial-value: baseline;
+}
+
+/* #endregion */
+
+/* #region Vertical Align */
+:is(.vertical-align, [class^="vert-"], [class*=" vert-"]) {
+  vertical-align: var(--vertical-align);
+}
+
+.vert-baseline { --vertical-align: baseline; }
+.vert-top { --vertical-align: top; }
+.vert-middle { --vertical-align: middle; }
+.vert-bottom { --vertical-align: bottom; }
+.vert-text-top { --vertical-align: text-top; }
+.vert-text-bottom { --vertical-align: text-bottom; }
+.vert-sub { --vertical-align: sub; }
+.vert-super { --vertical-align: super; }
+
+/* #endregion */

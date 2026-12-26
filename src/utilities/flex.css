@@ -1,0 +1,144 @@
+/* ============================================================
+   Flex: direcao, quebra, crescimento e ordem
+   Prefixos: fd-  fwrap-  fx-  grow-  shrink-  basis-  order-
+
+   Onde aplicar:
+   - fd-*, fwrap-*                      no CONTAINER (precisa de d-flex)
+   - fx-*, grow-*, shrink-*, basis-*,
+     order-*                            no ITEM
+
+   ORDEM IMPORTA: o atalho (fx-*) vem antes de grow/shrink/basis,
+   entao "fx-1 grow-0" resulta em crescimento 0.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --flex-direction {
+  syntax: "row | row-reverse | column | column-reverse";
+  inherits: false;
+  initial-value: row;
+}
+
+@property --flex-wrap {
+  syntax: "nowrap | wrap | wrap-reverse";
+  inherits: false;
+  initial-value: nowrap;
+}
+
+@property --flex {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --flex-grow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --flex-shrink {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --flex-basis {
+  syntax: "<length-percentage> | auto | content | fit-content | min-content | max-content";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --order {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* #endregion */
+
+/* #region Flex-direction */
+:is(.flex-direction, [class^="fd-"], [class*=" fd-"]) {
+  flex-direction: var(--flex-direction);
+}
+
+.fd-row { --flex-direction: row; }
+.fd-row-reverse { --flex-direction: row-reverse; }
+.fd-column { --flex-direction: column; }
+.fd-column-reverse { --flex-direction: column-reverse; }
+
+/* #endregion */
+
+/* #region Flex-wrap */
+:is(.flex-wrap, [class^="fwrap-"], [class*=" fwrap-"]) {
+  flex-wrap: var(--flex-wrap);
+}
+
+.fwrap-nowrap { --flex-wrap: nowrap; }
+.fwrap-wrap { --flex-wrap: wrap; }
+.fwrap-reverse { --flex-wrap: wrap-reverse; }
+
+/* #endregion */
+
+/* #region Flex (atalho) */
+:is(.flex-item, [class^="fx-"], [class*=" fx-"]) {
+  flex: var(--flex);
+}
+
+.fx-1 { --flex: 1 1 0%; }
+.fx-auto { --flex: 1 1 auto; }
+.fx-initial { --flex: 0 1 auto; }
+.fx-none { --flex: none; }
+
+/* #endregion */
+
+/* #region Flex-grow */
+:is(.flex-grow, [class^="grow-"], [class*=" grow-"]) {
+  flex-grow: var(--flex-grow);
+}
+
+.grow-0 { --flex-grow: 0; }
+.grow-1 { --flex-grow: 1; }
+.grow-2 { --flex-grow: 2; }
+.grow-3 { --flex-grow: 3; }
+
+/* #endregion */
+
+/* #region Flex-shrink */
+:is(.flex-shrink, [class^="shrink-"], [class*=" shrink-"]) {
+  flex-shrink: var(--flex-shrink);
+}
+
+.shrink-0 { --flex-shrink: 0; }
+.shrink-1 { --flex-shrink: 1; }
+
+/* #endregion */
+
+/* #region Flex-basis */
+:is(.flex-basis, [class^="basis-"], [class*=" basis-"]) {
+  flex-basis: var(--flex-basis);
+}
+
+.basis-auto { --flex-basis: auto; }
+.basis-0 { --flex-basis: 0; }
+.basis-25 { --flex-basis: 25%; }
+.basis-50 { --flex-basis: 50%; }
+.basis-75 { --flex-basis: 75%; }
+.basis-100 { --flex-basis: 100%; }
+.basis-content { --flex-basis: content; }
+
+/* #endregion */
+
+/* #region Order */
+:is(.order, [class^="order-"], [class*=" order-"]) {
+  order: var(--order);
+}
+
+.order-first { --order: -9999; }
+.order-last  { --order: 9999; }
+.order-0 { --order: 0; }
+.order-1 { --order: 1; }
+.order-2 { --order: 2; }
+.order-3 { --order: 3; }
+.order-4 { --order: 4; }
+.order-5 { --order: 5; }
+
+/* #endregion */

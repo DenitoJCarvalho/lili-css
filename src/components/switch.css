@@ -1,0 +1,234 @@
+/* ============================================================
+   Switch (inspirado nas diretrizes de switch do Material 3)
+   Prefixo: switch
+
+   Usa o <input type="checkbox" role="switch"> de verdade: formulario,
+   teclado (Space) e leitor de tela funcionam sem JavaScript. Medidas
+   em rem; so o initial-value das @property fica em px (exigencia da
+   regra @property).
+
+     <label class="switch-field">
+       Receber notificacoes
+       <input class="switch" type="checkbox" role="switch">
+     </label>
+
+   Texto primeiro e o switch por ultimo: o switch vai para o fim da
+   linha. Sozinho: <input class="switch" type="checkbox" role="switch"
+   aria-label="...">
+
+   Estados: hover, focus-visible, pressionado (bolinha maior),
+   :checked, :disabled. Funciona em RTL.
+   Cor:   style="--switch-accent: hotpink"
+   Tamanho: nao muda (3.25rem x 2rem, como no M3).
+
+   Obs.: --switch-accent usa inherits: true (diferente do resto do
+   framework) porque a bolinha e a camada de estado sao
+   pseudo-elementos, que so enxergam a variavel se ela for herdada.
+   O icone dentro da bolinha (visto/x) nao esta incluido.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --switch-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --switch-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 52px;
+}
+
+@property --switch-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 32px;
+}
+/* #endregion */
+
+/* #region Switch */
+.switch {
+  --switch-accent: var(--clr-primary);
+  --switch-width: 3.25rem;
+  --switch-height: 2rem;
+  --switch-outline: color-mix(in oklab, CanvasText 70%, transparent);
+  --switch-thumb: 1rem;      /* bolinha desligada */
+  --switch-at: .375rem;      /* inicio da bolinha, dentro da borda */
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--switch-width);
+  block-size: var(--switch-height);
+  margin: 0;
+  border: .125rem solid var(--switch-outline);
+  border-radius: calc(var(--switch-height) / 2);
+  background: color-mix(in oklab, var(--switch-accent) 12%, Canvas);
+  vertical-align: middle;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms linear, border-color 150ms linear;
+}
+
+/* bolinha */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--switch-at);
+  inline-size: var(--switch-thumb);
+  block-size: var(--switch-thumb);
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--switch-outline);
+  transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1),
+    inline-size 150ms cubic-bezier(0.2, 0, 0, 1), block-size 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms linear;
+}
+
+/* camada de estado (2.5rem), centrada na bolinha */
+.switch::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(var(--switch-at) + var(--switch-thumb) / 2 - 1.25rem);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1), background-color 100ms linear;
+}
+
+.switch:checked {
+  --switch-thumb: 1.5rem;
+  --switch-at: 1.375rem;
+  border-color: var(--switch-accent);
+  background: var(--switch-accent);
+}
+
+.switch:checked::before {
+  background: oklch(100% 0 0);
+}
+/* #endregion */
+
+/* #region Rotulo */
+.switch-field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 3rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+.switch-field > .switch {
+  margin-inline-start: auto;
+}
+
+.switch-field:has(:disabled) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .switch:hover::after,
+  .switch-field:hover > .switch::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+
+  .switch:checked:enabled:hover::after,
+  .switch-field:hover > .switch:checked:enabled::after {
+    background: color-mix(in oklab, var(--switch-accent) 8%, transparent);
+  }
+}
+
+.switch:focus-visible {
+  outline: none;
+}
+
+.switch:focus-visible::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+  outline: .125rem solid var(--switch-accent);
+}
+
+.switch:checked:focus-visible::after {
+  background: color-mix(in oklab, var(--switch-accent) 10%, transparent);
+}
+
+/* pressionado: bolinha de 1.75rem */
+.switch:active,
+.switch-field:active > .switch {
+  --switch-thumb: 1.75rem;
+  --switch-at: 0rem;
+}
+
+.switch:checked:active,
+.switch-field:active > .switch:checked {
+  --switch-thumb: 1.75rem;
+  --switch-at: 1.25rem;
+}
+
+.switch:active::after,
+.switch-field:active > .switch::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.switch:checked:enabled:active::after,
+.switch-field:active > .switch:checked:enabled::after {
+  background: color-mix(in oklab, var(--switch-accent) 10%, transparent);
+}
+
+.switch:disabled {
+  --switch-outline: color-mix(in oklab, CanvasText 38%, transparent);
+  border-color: color-mix(in oklab, CanvasText 12%, transparent);
+  background: color-mix(in oklab, CanvasText 4%, transparent);
+  cursor: not-allowed;
+}
+
+.switch:disabled:checked {
+  border-color: transparent;
+  background: color-mix(in oklab, CanvasText 12%, transparent);
+}
+
+.switch:disabled:checked::before {
+  background: Canvas;
+}
+
+.switch:disabled::after,
+.switch-field:has(:disabled) > .switch::after {
+  background: transparent;
+}
+
+/* desabilitado nao cresce ao ser pressionado */
+.switch:disabled:active,
+.switch-field:active > .switch:disabled {
+  --switch-thumb: 1rem;
+  --switch-at: .375rem;
+}
+
+.switch:disabled:checked:active,
+.switch-field:active > .switch:disabled:checked {
+  --switch-thumb: 1.5rem;
+  --switch-at: 1.375rem;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before,
+  .switch::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

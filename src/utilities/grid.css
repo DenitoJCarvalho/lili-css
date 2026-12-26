@@ -1,0 +1,169 @@
+/* ============================================================
+   Grid: colunas, linhas, spans e fluxo
+   Prefixos: cols-  rows-  colspan-  rowspan-
+             grid-flow-  auto-cols-  auto-rows-
+
+   Onde aplicar:
+   - cols-*, rows-*, grid-flow-*,
+     auto-cols-*, auto-rows-*   no CONTAINER (precisa de d-grid)
+   - colspan-*, rowspan-*       no ITEM
+
+   cols-N e rows-N criam N trilhas iguais com minmax(0, 1fr),
+   para que conteudo largo nao estoure a coluna.
+   O espacamento fica em gap-* (spacing.css).
+   Posicao explicita (ex.: grid-column: 2 / 5) e templates
+   personalizados: use style direto no elemento.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --grid-cols {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --grid-rows {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --grid-col-span {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --grid-row-span {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --grid-flow {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --grid-auto-columns {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --grid-auto-rows {
+  syntax: "*";
+  inherits: false;
+}
+
+/* #endregion */
+
+/* #region Grid-cols */
+:is(.grid-cols, [class^="cols-"], [class*=" cols-"]) {
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+}
+
+.cols-1 { --grid-cols: 1; }
+.cols-2 { --grid-cols: 2; }
+.cols-3 { --grid-cols: 3; }
+.cols-4 { --grid-cols: 4; }
+.cols-5 { --grid-cols: 5; }
+.cols-6 { --grid-cols: 6; }
+.cols-7 { --grid-cols: 7; }
+.cols-8 { --grid-cols: 8; }
+.cols-9 { --grid-cols: 9; }
+.cols-10 { --grid-cols: 10; }
+.cols-11 { --grid-cols: 11; }
+.cols-12 { --grid-cols: 12; }
+
+/* #endregion */
+
+/* #region Grid-rows */
+:is(.grid-rows, [class^="rows-"], [class*=" rows-"]) {
+  grid-template-rows: repeat(var(--grid-rows), minmax(0, 1fr));
+}
+
+.rows-1 { --grid-rows: 1; }
+.rows-2 { --grid-rows: 2; }
+.rows-3 { --grid-rows: 3; }
+.rows-4 { --grid-rows: 4; }
+.rows-5 { --grid-rows: 5; }
+.rows-6 { --grid-rows: 6; }
+
+/* #endregion */
+
+/* #region Grid-column (span) */
+:is(.grid-col-span, [class^="colspan-"], [class*=" colspan-"]) {
+  grid-column: span var(--grid-col-span);
+}
+
+.colspan-1 { --grid-col-span: 1; }
+.colspan-2 { --grid-col-span: 2; }
+.colspan-3 { --grid-col-span: 3; }
+.colspan-4 { --grid-col-span: 4; }
+.colspan-5 { --grid-col-span: 5; }
+.colspan-6 { --grid-col-span: 6; }
+.colspan-7 { --grid-col-span: 7; }
+.colspan-8 { --grid-col-span: 8; }
+.colspan-9 { --grid-col-span: 9; }
+.colspan-10 { --grid-col-span: 10; }
+.colspan-11 { --grid-col-span: 11; }
+.colspan-12 { --grid-col-span: 12; }
+
+/* declaracao direta: nao e um span, e depois da regra acima para vencer */
+.colspan-full { grid-column: 1 / -1; }
+
+/* #endregion */
+
+/* #region Grid-row (span) */
+:is(.grid-row-span, [class^="rowspan-"], [class*=" rowspan-"]) {
+  grid-row: span var(--grid-row-span);
+}
+
+.rowspan-1 { --grid-row-span: 1; }
+.rowspan-2 { --grid-row-span: 2; }
+.rowspan-3 { --grid-row-span: 3; }
+.rowspan-4 { --grid-row-span: 4; }
+.rowspan-5 { --grid-row-span: 5; }
+.rowspan-6 { --grid-row-span: 6; }
+
+/* declaracao direta: nao e um span, e depois da regra acima para vencer */
+.rowspan-full { grid-row: 1 / -1; }
+
+/* #endregion */
+
+/* #region Grid-auto-flow */
+:is(.grid-flow, [class^="grid-flow-"], [class*=" grid-flow-"]) {
+  grid-auto-flow: var(--grid-flow);
+}
+
+.grid-flow-row { --grid-flow: row; }
+.grid-flow-column { --grid-flow: column; }
+.grid-flow-dense { --grid-flow: dense; }
+.grid-flow-row-dense { --grid-flow: row dense; }
+.grid-flow-column-dense { --grid-flow: column dense; }
+
+/* #endregion */
+
+/* #region Grid-auto-columns */
+:is(.grid-auto-columns, [class^="auto-cols-"], [class*=" auto-cols-"]) {
+  grid-auto-columns: var(--grid-auto-columns);
+}
+
+.auto-cols-auto { --grid-auto-columns: auto; }
+.auto-cols-min { --grid-auto-columns: min-content; }
+.auto-cols-max { --grid-auto-columns: max-content; }
+.auto-cols-fr { --grid-auto-columns: minmax(0, 1fr); }
+
+/* #endregion */
+
+/* #region Grid-auto-rows */
+:is(.grid-auto-rows, [class^="auto-rows-"], [class*=" auto-rows-"]) {
+  grid-auto-rows: var(--grid-auto-rows);
+}
+
+.auto-rows-auto { --grid-auto-rows: auto; }
+.auto-rows-min { --grid-auto-rows: min-content; }
+.auto-rows-max { --grid-auto-rows: max-content; }
+.auto-rows-fr { --grid-auto-rows: minmax(0, 1fr); }
+
+/* #endregion */

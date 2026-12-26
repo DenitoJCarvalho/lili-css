@@ -1,0 +1,165 @@
+/* ============================================================
+   Scroll: rolagem suave, encaixe (snap) e vazamento de rolagem
+   Prefixos: snap-  snapa-  snapstop-  ovs-  ovsx-  ovsy-
+   Classes exatas: scroll-smooth  scroll-auto
+
+   - scroll-smooth / scroll-auto: comportamento da rolagem por
+     codigo ou por ancora (#id). Vale no elemento que ROLA; para a
+     pagina inteira, ponha a classe no <html>. Com
+     prefers-reduced-motion o arquivo volta para auto.
+
+   - Snap (carrossel): no CONTAINER use snap-x, snap-y, snap-both ou
+     snap-none (eixo) e, se quiser, snap-mandatory (padrao) ou
+     snap-proximity. Nos FILHOS use snapa-start, snapa-center,
+     snapa-end ou snapa-none (onde o filho encaixa) e, para nao pular
+     itens ao rolar rapido, snapstop-always.
+       <div class="of-x-auto d-flex snap-x"> <div class="snapa-start">...
+
+   - Overscroll: ovs-contain impede a rolagem de "vazar" para a
+     pagina quando um menu ou modal chega ao fim; ovs-none tambem
+     desliga o efeito elastico. ovsx- e ovsy- escolhem so um eixo.
+     Valores: auto, contain, none.
+
+   snap-mandatory ou snap-proximity sozinhos nao fazem nada: precisam
+   do eixo. ovsx-/ovsy- vencem ovs- no seu eixo.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --scroll-behavior {
+  syntax: "auto | smooth";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --snap-axis {
+  syntax: "none | x | y | block | inline | both";
+  inherits: false;
+  initial-value: none;
+}
+
+@property --snap-strictness {
+  syntax: "mandatory | proximity";
+  inherits: false;
+  initial-value: mandatory;
+}
+
+@property --snap-align {
+  syntax: "none | start | center | end";
+  inherits: false;
+  initial-value: none;
+}
+
+@property --snap-stop {
+  syntax: "normal | always";
+  inherits: false;
+  initial-value: normal;
+}
+
+@property --overscroll-behavior {
+  syntax: "auto | contain | none";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --overscroll-behavior-x {
+  syntax: "auto | contain | none";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --overscroll-behavior-y {
+  syntax: "auto | contain | none";
+  inherits: false;
+  initial-value: auto;
+}
+
+/* #endregion */
+
+/* #region Scroll-behavior (classes exatas, sem prefixo) */
+:is(.scroll-behavior, .scroll-smooth, .scroll-auto) {
+  scroll-behavior: var(--scroll-behavior);
+}
+
+.scroll-smooth { --scroll-behavior: smooth; }
+.scroll-auto   { --scroll-behavior: auto; }
+
+/* #endregion */
+
+/* #region Snap no container (eixo + rigidez) */
+:is(.scroll-snap-type, [class^="snap-"], [class*=" snap-"]) {
+  scroll-snap-type: var(--snap-axis) var(--snap-strictness);
+}
+
+.snap-none { --snap-axis: none; }
+.snap-x    { --snap-axis: x; }
+.snap-y    { --snap-axis: y; }
+.snap-both { --snap-axis: both; }
+
+.snap-mandatory { --snap-strictness: mandatory; }
+.snap-proximity { --snap-strictness: proximity; }
+
+/* #endregion */
+
+/* #region Snap nos filhos (alinhamento) */
+:is(.scroll-snap-align, [class^="snapa-"], [class*=" snapa-"]) {
+  scroll-snap-align: var(--snap-align);
+}
+
+.snapa-none   { --snap-align: none; }
+.snapa-start  { --snap-align: start; }
+.snapa-center { --snap-align: center; }
+.snapa-end    { --snap-align: end; }
+
+/* #endregion */
+
+/* #region Snap nos filhos (nao pular itens) */
+:is(.scroll-snap-stop, [class^="snapstop-"], [class*=" snapstop-"]) {
+  scroll-snap-stop: var(--snap-stop);
+}
+
+.snapstop-normal { --snap-stop: normal; }
+.snapstop-always { --snap-stop: always; }
+
+/* #endregion */
+
+/* #region Overscroll (2 eixos) */
+:is(.overscroll-behavior, [class^="ovs-"], [class*=" ovs-"]) {
+  overscroll-behavior: var(--overscroll-behavior);
+}
+
+.ovs-auto    { --overscroll-behavior: auto; }
+.ovs-contain { --overscroll-behavior: contain; }
+.ovs-none    { --overscroll-behavior: none; }
+
+/* #endregion */
+
+/* #region Overscroll (eixo x) */
+:is(.overscroll-behavior-x, [class^="ovsx-"], [class*=" ovsx-"]) {
+  overscroll-behavior-x: var(--overscroll-behavior-x);
+}
+
+.ovsx-auto    { --overscroll-behavior-x: auto; }
+.ovsx-contain { --overscroll-behavior-x: contain; }
+.ovsx-none    { --overscroll-behavior-x: none; }
+
+/* #endregion */
+
+/* #region Overscroll (eixo y) */
+:is(.overscroll-behavior-y, [class^="ovsy-"], [class*=" ovsy-"]) {
+  overscroll-behavior-y: var(--overscroll-behavior-y);
+}
+
+.ovsy-auto    { --overscroll-behavior-y: auto; }
+.ovsy-contain { --overscroll-behavior-y: contain; }
+.ovsy-none    { --overscroll-behavior-y: none; }
+
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :is(.scroll-behavior, .scroll-smooth, .scroll-auto) {
+    scroll-behavior: auto;
+  }
+}
+
+/* #endregion */

@@ -1,0 +1,251 @@
+/* ============================================================
+   Menu (inspirado nas diretrizes de menus do Material 3)
+   Prefixo: menu
+
+   Medidas em rem; so o initial-value das @property fica em px
+   (exigencia da regra @property).
+
+   Menu que abre sozinho, preso ao botao (sem JS): usa o atributo
+   popover e o posicionamento por ancora do CSS. Clicar fora e Esc
+   fecham sozinhos.
+
+     <button popovertarget="acoes" aria-haspopup="menu">Acoes</button>
+
+     <div id="acoes" class="menu" popover role="menu">
+       <button class="menu-item" role="menuitem" popovertarget="acoes"
+               popovertargetaction="hide">
+         <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">...</svg>
+         Editar
+         <span class="menu-shortcut">Ctrl+E</span>
+       </button>
+       <hr class="menu-divider">
+       <button class="menu-item" role="menuitemcheckbox" aria-checked="true">
+         Mostrar grade <span class="menu-check">&check;</span>
+       </button>
+       <a class="menu-item" role="menuitem" href="#" aria-disabled="true">Indisponivel</a>
+     </div>
+
+   Posicao (o menu vira para o outro lado sozinho se nao couber):
+     menu            abaixo do botao, alinhado ao inicio (padrao)
+     menu menu-end   abaixo, alinhado ao fim (botao na direita da tela)
+     menu menu-top   acima do botao
+     menu menu-side  ao lado do botao (submenu)
+   Sem popover, o .menu e so a caixa visual: posicione-a no seu JS.
+
+   Itens: <button>, <a>. Estados: hover, focus-visible, pressionado,
+   selecionado (aria-checked / aria-selected = "true") e desabilitado
+   (aria-disabled="true" ou :disabled).
+   Setas do teclado entre os itens ficam por conta do seu JS.
+
+   Cantos: style="--menu-radius: .75rem"   Cor: style="--menu-accent: hotpink"
+   Obs.: --menu-accent usa inherits: true (diferente do resto do
+   framework) porque os itens leem a cor definida no .menu.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --menu-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --menu-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 4px;
+}
+
+@property --menu-min {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 112px;
+}
+
+@property --menu-max {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 280px;
+}
+/* #endregion */
+
+/* #region Menu */
+.menu {
+  --menu-accent: var(--clr-primary);
+  --menu-radius: .25rem;
+  --menu-min: 7rem;
+  --menu-max: 17.5rem;
+
+  box-sizing: border-box;
+  flex-direction: column;
+  min-inline-size: var(--menu-min);
+  max-inline-size: var(--menu-max);
+  max-block-size: calc(100dvh - 1rem);
+  margin: 0;
+  padding: .5rem 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--menu-radius);
+  background: color-mix(in oklab, var(--menu-accent) 8%, Canvas);
+  color: CanvasText;
+  font-family: inherit;
+  box-shadow: 0 .0625rem .125rem rgb(0 0 0 / .3), 0 .125rem .375rem .125rem rgb(0 0 0 / .15);
+}
+
+.menu:is(:not([popover]), :popover-open) {
+  display: flex;
+}
+
+.menu-divider {
+  flex: none;
+  inline-size: auto;
+  block-size: 0;
+  margin: .5rem 0;
+  padding: 0;
+  border: 0;
+  border-block-start: .0625rem solid color-mix(in oklab, CanvasText 20%, transparent);
+}
+/* #endregion */
+
+/* #region Posicao (so quando e popover) */
+.menu[popover] {
+  margin-block: .25rem;
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+
+.menu-end[popover] { position-area: bottom span-left; }
+.menu-top[popover] { position-area: top span-right; }
+.menu-side[popover] {
+  margin-block: 0;
+  margin-inline: .25rem;
+  position-area: right span-bottom;
+}
+/* #endregion */
+
+/* #region Item */
+.menu-item {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .75rem;
+  inline-size: 100%;
+  block-size: 3rem;
+  padding-inline: .75rem;
+  border: 0;
+  background: transparent;
+  color: CanvasText;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-icon {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+.menu-shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: 1rem;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+}
+
+.menu-check {
+  margin-inline-start: auto;
+  padding-inline-start: 1rem;
+  color: var(--menu-accent);
+}
+
+.menu-item:not([aria-checked="true"], [aria-selected="true"]) .menu-check {
+  visibility: hidden;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, selecionado, desabilitado) */
+.menu-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+@media (hover: hover) {
+  .menu-item:hover::after {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+.menu-item:focus-visible {
+  outline: .125rem solid var(--menu-accent);
+  outline-offset: -.125rem;
+}
+
+.menu-item:focus-visible::after,
+.menu-item:active::after {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.menu-item:is([aria-checked="true"], [aria-selected="true"]) {
+  background: color-mix(in oklab, var(--menu-accent) 14%, transparent);
+}
+
+.menu-item:is([aria-disabled="true"], :disabled) {
+  background: transparent;
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.menu-item:is([aria-disabled="true"], :disabled) :is(.menu-shortcut, .menu-check) {
+  color: inherit;
+}
+
+.menu-item:is([aria-disabled="true"], :disabled):is(:hover, :focus-visible, :active)::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Entrada e saida */
+@media (prefers-reduced-motion: no-preference) {
+  .menu[popover] {
+    opacity: 0;
+    scale: 1 .9;
+    transform-origin: top;
+    transition: opacity 120ms linear, scale 120ms cubic-bezier(0.2, 0, 0, 1),
+      display 120ms allow-discrete, overlay 120ms allow-discrete;
+  }
+
+  .menu-top[popover] { transform-origin: bottom; }
+
+  .menu[popover]:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .menu[popover]:popover-open {
+      opacity: 0;
+      scale: 1 .9;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-item::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

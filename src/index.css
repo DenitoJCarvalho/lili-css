@@ -1,0 +1,86 @@
+@charset "UTF-8";
+
+/* 1. Tokens */
+@import "./variables/colors.css";
+@import "./variables/spacing.css";
+@import "./variables/typography.css";
+@import "./variables/shape.css";
+
+/* 2. Reset */
+@import "./reset.css";
+
+/* 3. Componentes */
+@import "./components/bars.css";
+@import "./components/buttons.css";
+@import "./components/date-picker.css";
+@import "./components/navigation.css";
+@import "./components/badges.css";
+@import "./components/card.css";
+@import "./components/carrousel.css";
+@import "./components/dialogs.css";
+@import "./components/chip.css";
+@import "./components/divider.css";
+@import "./components/checkbox.css";
+@import "./components/list.css";
+@import "./components/menus.css";
+@import "./components/radio-button.css";
+@import "./components/search.css";
+@import "./components/sliders.css";
+@import "./components/switch.css";
+@import "./components/tabs.css";
+@import "./components/text-field.css";
+@import "./components/toolbars.css";
+@import "./components/tooltips.css";
+
+/* 4. Utilitários (por último, para vencer os componentes) */
+@import "./utilities/font-family.css";
+@import "./utilities/letter-spacing.css";
+@import "./utilities/palette.css";
+@import "./utilities/themes.css";
+@import "./utilities/text-align.css";
+@import "./utilities/text-decoration.css";
+@import "./utilities/text-transform.css";
+@import "./utilities/text-wrap.css";
+@import "./utilities/text-indent.css";
+@import "./utilities/display.css";
+@import "./utilities/text-overflow.css";
+@import "./utilities/vertical-align.css";
+@import "./utilities/white-space.css";
+@import "./utilities/word-break.css";
+@import "./utilities/box-sizing.css";
+@import "./utilities/font-size.css";
+@import "./utilities/font-weight.css";
+@import "./utilities/line-height.css";
+@import "./utilities/list-style-position.css";
+@import "./utilities/list-style-type.css";
+@import "./utilities/overflow.css";
+@import "./utilities/spacing.css";
+@import "./utilities/sizing.css";
+@import "./utilities/alignment.css";
+@import "./utilities/flex.css";
+@import "./utilities/grid.css";
+@import "./utilities/positions.css";
+@import "./utilities/border.css";
+@import "./utilities/shape.css";
+@import "./utilities/shadows.css";
+@import "./utilities/outline.css";
+@import "./utilities/transform.css";
+@import "./utilities/animations.css";
+@import "./utilities/transitions.css";
+@import "./utilities/cursor.css";
+@import "./utilities/opacity.css";
+@import "./utilities/visibility.css";
+@import "./utilities/object-fit.css";
+@import "./utilities/aspect-ratio.css";
+@import "./utilities/backdrop.css";
+@import "./utilities/filter.css";
+@import "./utilities/scroll.css";
+@import "./utilities/scroll-spacing.css";
+@import "./utilities/scrollbar.css";
+@import "./utilities/icon.css";
+
+/* 5. Estados (hover, focus, active, disabled) por último de tudo */
+@import "./utilities/hover.css";
+@import "./utilities/focus.css";
+@import "./utilities/active.css";
+@import "./utilities/disabled.css";

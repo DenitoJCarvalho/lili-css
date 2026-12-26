@@ -1,0 +1,31 @@
+/* ============================================================
+   Visibility: mostrar ou esconder SEM mexer no layout
+   Prefixo: vsb-    (vis- foi evitado: colide com o vis.js)
+
+   vsb-visible, vsb-hidden, vsb-collapse
+
+   vsb-hidden esconde o elemento mas ele continua ocupando espaco
+   (d-none remove do layout). Elemento escondido nao recebe clique
+   nem foco e some para leitores de tela.
+   A visibility e HERDADA: um filho com vsb-visible reaparece dentro
+   de um pai com vsb-hidden.
+   ============================================================ */
+
+/* #region Propriedade */
+@property --visibility {
+  syntax: "visible | hidden | collapse";
+  inherits: false;
+  initial-value: visible;
+}
+/* #endregion */
+
+/* #region Visibility */
+:is(.visibility, [class^="vsb-"], [class*=" vsb-"]) {
+  visibility: var(--visibility);
+}
+
+.vsb-visible  { --visibility: visible; }
+.vsb-hidden   { --visibility: hidden; }
+.vsb-collapse { --visibility: collapse; }
+
+/* #endregion */

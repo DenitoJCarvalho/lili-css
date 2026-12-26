@@ -1,0 +1,26 @@
+/* #region Propriedades */
+@property --font-size {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 16px;
+
+}
+
+/* #endregion */
+
+/* #region Font Size */
+:is(.font-size, [class^="fs-"], [class*=" fs-"]) {
+  font-size: var(--font-size);
+}
+
+.fs-xs { --font-size: .75rem; }
+.fs-sm { --font-size: .875rem; }
+.fs-base { --font-size: 1rem; }
+.fs-lg { --font-size: clamp(1.125rem, 1.076rem + .217vw, 1.25rem); }
+.fs-xl {--font-size: clamp(1.25rem, 1.152rem + .435vw, 1.5rem); }
+.fs-2xl { --font-size: clamp(1.5rem, 1.353rem + .652vw, 1.875rem); }
+.fs-3xl { --font-size: clamp(1.75rem, 1.554rem + .87vw, 2.25rem); }
+.fs-4xl { --font-size: clamp(2rem, 1.609rem + 1.739vw, 3rem); }
+.fs-5xl { --font-size: clamp(2.25rem, 1.663rem + 2.609vw, 3.75rem); }
+
+/* #endregion */

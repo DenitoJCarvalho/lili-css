@@ -1,0 +1,307 @@
+/* ============================================================
+   Sliders (inspirado nas diretrizes de sliders do Material 3)
+   Prefixo: slider
+
+   Usa o <input type="range"> de verdade (teclado, formulario, leitor
+   de tela e min/max/step funcionam sem JavaScript). Medidas em rem;
+   so o initial-value das @property fica em px/numero (exigencia da
+   regra @property).
+
+   LIMITE: o CSS nao enxerga o valor do input. Para pintar a parte
+   "preenchida" no Chromium/Safari (e para ticks/rotulo), o seu codigo
+   informa a posicao em --slider-pct (0 a 100) no .slider-field:
+
+     <div class="slider-field">
+       <input class="slider" type="range" min="0" max="100" value="40"
+              aria-label="Volume"
+              oninput="this.parentElement.style.setProperty('--slider-pct',
+                (this.value - this.min) / (this.max - this.min) * 100)">
+     </div>
+   (no Angular: [style.--slider-pct]="pct"). No Firefox o preenchimento
+   e nativo; sem o valor, o Chromium mostra so a trilha vazia.
+   Defina o valor inicial no HTML: style="--slider-pct: 40".
+
+   Variacoes:
+     slider-discrete   mostra um tick por passo; informe a quantidade
+                       de passos: style="--slider-steps: 10"
+                       (= (max - min) / step), junto com o step no input
+     slider-label      rotulo com o valor, acima da bolinha, enquanto
+                       arrasta/foca:
+                       <output class="slider-value">40</output>
+                       dentro do .slider-field
+     slider-range      dois valores: .slider-range com dois inputs e
+                       style="--slider-from: 20; --slider-to: 80"
+                       (o seu codigo atualiza esses dois numeros quando
+                       as bolinhas mudam; o menor valor fica em --slider-from)
+
+   Estados: hover, focus-visible, pressionado, desabilitado.
+   Cor: style="--slider-accent: hotpink"
+   Obs.: as @property usam inherits: true (diferente do resto do
+   framework) porque a trilha e a bolinha sao partes internas do input,
+   que so enxergam a variavel se ela for herdada.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --slider-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --slider-pct {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --slider-steps {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 10;
+}
+
+@property --slider-from {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --slider-to {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 100;
+}
+
+@property --slider-thumb {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 20px;
+}
+/* #endregion */
+
+/* #region Campo (variaveis do slider) */
+.slider-field,
+.slider-range {
+  --slider-accent: var(--clr-primary);
+  --slider-thumb: 1.25rem;
+  --slider-track: color-mix(in oklab, var(--slider-accent) 24%, Canvas);
+  --slider-tick: color-mix(in oklab, CanvasText 38%, transparent);
+
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  font-family: inherit;
+}
+
+/* posicao do centro da bolinha, em relacao a largura da trilha */
+.slider-field,
+.slider-range {
+  --slider-at: calc(var(--slider-thumb) / 2 + (100% - var(--slider-thumb)) * var(--slider-pct) / 100);
+}
+/* #endregion */
+
+/* #region Input */
+.slider {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slider:focus {
+  outline: none;
+}
+
+/* sentido do preenchimento (vale para a trilha comum e a discreta) */
+.slider { --slider-dir: to right; }
+.slider:dir(rtl) { --slider-dir: to left; }
+
+/* ---- trilha (WebKit/Blink): parte preenchida + restante ---- */
+.slider::-webkit-slider-runnable-track {
+  block-size: .25rem;
+  border-radius: .125rem;
+  background:
+    linear-gradient(var(--slider-dir),
+      var(--slider-accent) var(--slider-at),
+      var(--slider-track) var(--slider-at));
+}
+
+/* ---- bolinha ---- */
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb);
+  block-size: var(--slider-thumb);
+  margin-block-start: calc((.25rem - var(--slider-thumb)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--slider-accent);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 100ms linear;
+}
+
+/* ---- Firefox ---- */
+.slider::-moz-range-track {
+  block-size: .25rem;
+  border-radius: .125rem;
+  background: var(--slider-track);
+}
+
+.slider::-moz-range-progress {
+  block-size: .25rem;
+  border-radius: .125rem;
+  background: var(--slider-accent);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--slider-thumb);
+  block-size: var(--slider-thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--slider-accent);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 100ms linear;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .slider:hover::-webkit-slider-thumb {
+    box-shadow: 0 0 0 .625rem color-mix(in oklab, var(--slider-accent) 8%, transparent);
+  }
+
+  .slider:hover::-moz-range-thumb {
+    box-shadow: 0 0 0 .625rem color-mix(in oklab, var(--slider-accent) 8%, transparent);
+  }
+}
+
+.slider:focus-visible::-webkit-slider-thumb,
+.slider:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 .625rem color-mix(in oklab, var(--slider-accent) 12%, transparent);
+}
+
+.slider:focus-visible::-moz-range-thumb,
+.slider:active::-moz-range-thumb {
+  box-shadow: 0 0 0 .625rem color-mix(in oklab, var(--slider-accent) 12%, transparent);
+}
+
+.slider:disabled {
+  cursor: not-allowed;
+  --slider-accent: color-mix(in oklab, CanvasText 38%, transparent);
+  --slider-track: color-mix(in oklab, CanvasText 12%, transparent);
+}
+
+.slider:disabled::-webkit-slider-thumb { box-shadow: none; }
+.slider:disabled::-moz-range-thumb { box-shadow: none; }
+/* #endregion */
+
+/* #region Discreto (ticks) */
+.slider-discrete .slider::-webkit-slider-runnable-track {
+  background:
+    radial-gradient(circle at center, var(--slider-tick) 0 .0625rem, transparent .0625rem)
+      calc(var(--slider-thumb) / 2 - (100% - var(--slider-thumb)) / (var(--slider-steps) - 1) / 2) 50% /
+      calc((100% - var(--slider-thumb)) / var(--slider-steps)) 100% repeat-x,
+    linear-gradient(var(--slider-dir),
+      var(--slider-accent) var(--slider-at),
+      var(--slider-track) var(--slider-at));
+}
+/* #endregion */
+
+/* #region Rotulo com o valor */
+.slider-value {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: var(--slider-at);
+  translate: -50% 0;
+  min-inline-size: 1.75rem;
+  padding: .375rem .5rem;
+  border-radius: 1rem;
+  background: var(--slider-accent);
+  color: oklch(100% 0 0);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 100ms linear;
+}
+
+[dir="rtl"] .slider-value { translate: 50% 0; }
+
+.slider-field:is(:focus-within, :active):has(.slider:focus-visible, .slider:active) > .slider-value {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .slider-field:hover > .slider-value { opacity: 1; }
+}
+/* #endregion */
+
+/* #region Duas bolinhas (range) */
+.slider-range {
+  block-size: 2.5rem;
+}
+
+.slider-range::before,
+.slider-range::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  block-size: .25rem;
+  translate: 0 -50%;
+  border-radius: .125rem;
+  pointer-events: none;
+}
+
+.slider-range::before {
+  inset-inline: 0;
+  background: var(--slider-track);
+}
+
+.slider-range::after {
+  inset-inline-start: calc(var(--slider-thumb) / 2 + (100% - var(--slider-thumb)) * var(--slider-from) / 100);
+  inset-inline-end: calc(var(--slider-thumb) / 2 + (100% - var(--slider-thumb)) * (100 - var(--slider-to)) / 100);
+  background: var(--slider-accent);
+}
+
+.slider-range:has(> .slider:disabled)::before {
+  background: color-mix(in oklab, CanvasText 12%, transparent);
+}
+
+.slider-range:has(> .slider:disabled)::after {
+  background: color-mix(in oklab, CanvasText 38%, transparent);
+}
+
+.slider-range > .slider {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.slider-range > .slider::-webkit-slider-runnable-track { background: transparent; }
+.slider-range > .slider::-moz-range-track,
+.slider-range > .slider::-moz-range-progress { background: transparent; }
+
+.slider-range > .slider::-webkit-slider-thumb { pointer-events: auto; }
+.slider-range > .slider::-moz-range-thumb { pointer-events: auto; }
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .slider::-webkit-slider-thumb,
+  .slider::-moz-range-thumb,
+  .slider-value {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

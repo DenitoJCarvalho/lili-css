@@ -1,0 +1,83 @@
+/* #region Propriedades */
+@property --d {
+  syntax: "block | inline | inline-block | flex | inline-flex | grid | inline-grid | contents | list-item | table | table-caption | table-cell | table-column | table-column-group | table-footer-group | table-header-group | table-row | none";
+  inherits: false;
+  initial-value: block;
+}
+
+/* #endregion */
+
+:is(.display, [class^="d-"], [class*=" d-"]) {
+  display: var(--d);
+}
+
+.d-block {
+  --d: block;
+}
+
+.d-inline {
+  --d: inline;
+}
+
+.d-inline-block {
+  --d: inline-block;
+}
+
+.d-flex {
+  --d: flex;
+}
+
+.d-inline-flex {
+  --d: inline-flex;
+}
+
+.d-grid {
+  --d: grid;
+}
+
+.d-inline-grid {
+  --d: inline-grid;
+}
+
+.d-contents { 
+  --d: contents; 
+}  
+
+.d-list-item {
+  --d: list-item; 
+
+}  
+.d-table {
+  --d: table;
+}  
+.d-table-caption {
+  --d: table-caption;
+}  
+
+.d-table-cell {
+  --d: table-cell;
+}
+
+.d-table-column {
+  --d: table-column; 
+}  
+
+.d-table-column-group {
+  --d: table-column-group;
+}
+
+.d-table-footer-group {
+  --d: table-footer-group;
+}
+
+.d-table-header-group {
+  --d: table-header-group;
+}
+
+.d-table-row {
+  --d: table-row;
+}
+
+.d-none {
+  --d: none;
+}

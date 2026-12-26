@@ -1,0 +1,323 @@
+/* ============================================================
+   Disabled: classes que so valem em elementos desabilitados
+   Prefixo: disabled:
+
+   Vale quando o elemento esta :disabled (button, input, select,
+   textarea, fieldset e tudo dentro de um <fieldset disabled>) OU tem
+   aria-disabled="true" (links e botoes feitos com div/a):
+     <button class="disabled:op-50 disabled:cur-not-allowed" disabled>
+     <a class="disabled:op-50" aria-disabled="true">
+
+   Familias disponiveis: shadow-, op-, cur-, ptr-, gscale-, sat-,
+   bright-, contrast-, bc-. Cada classe carrega a declaracao junto e so
+   age DENTRO do estado.
+
+   Precedencia: vem por ULTIMO (depois de hover, focus e active), entao
+   o disabled: vence os outros. Um disabled continua recebendo :hover do
+   navegador; para ele nao reagir, use disabled:ptr-none (o elemento
+   deixa de receber o mouse).
+
+   disabled:ptr-none tambem impede o active: (no Chromium um <button
+   disabled> pressionado ainda entra em :active sem ele).
+
+   CUIDADO: com ptr-none o cursor not-allowed NAO aparece, porque o
+   elemento nao recebe o mouse (o cursor mostrado e o do que esta
+   atras). Escolha um dos dois: disabled:cur-not-allowed (mostra o
+   cursor) ou disabled:ptr-none (bloqueia hover e clique).
+
+   aria-disabled so descreve o estado: NAO bloqueia clique nem foco.
+   Quem bloqueia de verdade e o atributo disabled (button, input...) ou
+   um ptr-none / codigo seu.
+   Requisitos: carregue ANTES os arquivos base, que registram as
+   variaveis (@property).
+   ============================================================ 
+/* #region disabled: */
+.disabled\:shadow-none:disabled, .disabled\:shadow-none[aria-disabled="true"] {
+  --box-shadow: none;
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-xs:disabled, .disabled\:shadow-xs[aria-disabled="true"] {
+  --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-sm:disabled, .disabled\:shadow-sm[aria-disabled="true"] {
+  --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-md:disabled, .disabled\:shadow-md[aria-disabled="true"] {
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-lg:disabled, .disabled\:shadow-lg[aria-disabled="true"] {
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-xl:disabled, .disabled\:shadow-xl[aria-disabled="true"] {
+  --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-2xl:disabled, .disabled\:shadow-2xl[aria-disabled="true"] {
+  --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:shadow-inner:disabled, .disabled\:shadow-inner[aria-disabled="true"] {
+  --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.disabled\:op-0:disabled, .disabled\:op-0[aria-disabled="true"] { --opacity: 0; opacity: var(--opacity); }
+.disabled\:op-5:disabled, .disabled\:op-5[aria-disabled="true"] { --opacity: 0.05; opacity: var(--opacity); }
+.disabled\:op-10:disabled, .disabled\:op-10[aria-disabled="true"] { --opacity: 0.1; opacity: var(--opacity); }
+.disabled\:op-20:disabled, .disabled\:op-20[aria-disabled="true"] { --opacity: 0.2; opacity: var(--opacity); }
+.disabled\:op-25:disabled, .disabled\:op-25[aria-disabled="true"] {
+  --opacity: 0.25;
+  opacity: var(--opacity);
+}
+.disabled\:op-30:disabled, .disabled\:op-30[aria-disabled="true"] { --opacity: 0.3; opacity: var(--opacity); }
+.disabled\:op-40:disabled, .disabled\:op-40[aria-disabled="true"] { --opacity: 0.4; opacity: var(--opacity); }
+.disabled\:op-50:disabled, .disabled\:op-50[aria-disabled="true"] { --opacity: 0.5; opacity: var(--opacity); }
+.disabled\:op-60:disabled, .disabled\:op-60[aria-disabled="true"] { --opacity: 0.6; opacity: var(--opacity); }
+.disabled\:op-70:disabled, .disabled\:op-70[aria-disabled="true"] { --opacity: 0.7; opacity: var(--opacity); }
+.disabled\:op-75:disabled, .disabled\:op-75[aria-disabled="true"] {
+  --opacity: 0.75;
+  opacity: var(--opacity);
+}
+.disabled\:op-80:disabled, .disabled\:op-80[aria-disabled="true"] { --opacity: 0.8; opacity: var(--opacity); }
+.disabled\:op-90:disabled, .disabled\:op-90[aria-disabled="true"] { --opacity: 0.9; opacity: var(--opacity); }
+.disabled\:op-95:disabled, .disabled\:op-95[aria-disabled="true"] {
+  --opacity: 0.95;
+  opacity: var(--opacity);
+}
+.disabled\:op-100:disabled, .disabled\:op-100[aria-disabled="true"] { --opacity: 1; opacity: var(--opacity); }
+.disabled\:cur-auto:disabled, .disabled\:cur-auto[aria-disabled="true"] {
+  --cursor: auto;
+  cursor: var(--cursor);
+}
+.disabled\:cur-default:disabled, .disabled\:cur-default[aria-disabled="true"] {
+  --cursor: default;
+  cursor: var(--cursor);
+}
+.disabled\:cur-none:disabled, .disabled\:cur-none[aria-disabled="true"] {
+  --cursor: none;
+  cursor: var(--cursor);
+}
+.disabled\:cur-help:disabled, .disabled\:cur-help[aria-disabled="true"] {
+  --cursor: help;
+  cursor: var(--cursor);
+}
+.disabled\:cur-pointer:disabled, .disabled\:cur-pointer[aria-disabled="true"] {
+  --cursor: pointer;
+  cursor: var(--cursor);
+}
+.disabled\:cur-progress:disabled, .disabled\:cur-progress[aria-disabled="true"] {
+  --cursor: progress;
+  cursor: var(--cursor);
+}
+.disabled\:cur-wait:disabled, .disabled\:cur-wait[aria-disabled="true"] {
+  --cursor: wait;
+  cursor: var(--cursor);
+}
+.disabled\:cur-crosshair:disabled, .disabled\:cur-crosshair[aria-disabled="true"] {
+  --cursor: crosshair;
+  cursor: var(--cursor);
+}
+.disabled\:cur-text:disabled, .disabled\:cur-text[aria-disabled="true"] {
+  --cursor: text;
+  cursor: var(--cursor);
+}
+.disabled\:cur-copy:disabled, .disabled\:cur-copy[aria-disabled="true"] {
+  --cursor: copy;
+  cursor: var(--cursor);
+}
+.disabled\:cur-move:disabled, .disabled\:cur-move[aria-disabled="true"] {
+  --cursor: move;
+  cursor: var(--cursor);
+}
+.disabled\:cur-not-allowed:disabled, .disabled\:cur-not-allowed[aria-disabled="true"] {
+  --cursor: not-allowed;
+  cursor: var(--cursor);
+}
+.disabled\:cur-grab:disabled, .disabled\:cur-grab[aria-disabled="true"] {
+  --cursor: grab;
+  cursor: var(--cursor);
+}
+.disabled\:cur-grabbing:disabled, .disabled\:cur-grabbing[aria-disabled="true"] {
+  --cursor: grabbing;
+  cursor: var(--cursor);
+}
+.disabled\:cur-col-resize:disabled, .disabled\:cur-col-resize[aria-disabled="true"] {
+  --cursor: col-resize;
+  cursor: var(--cursor);
+}
+.disabled\:cur-row-resize:disabled, .disabled\:cur-row-resize[aria-disabled="true"] {
+  --cursor: row-resize;
+  cursor: var(--cursor);
+}
+.disabled\:cur-zoom-in:disabled, .disabled\:cur-zoom-in[aria-disabled="true"] {
+  --cursor: zoom-in;
+  cursor: var(--cursor);
+}
+.disabled\:cur-zoom-out:disabled, .disabled\:cur-zoom-out[aria-disabled="true"] {
+  --cursor: zoom-out;
+  cursor: var(--cursor);
+}
+.disabled\:ptr-auto:disabled, .disabled\:ptr-auto[aria-disabled="true"] {
+  --pointer-events: auto;
+  pointer-events: var(--pointer-events);
+}
+.disabled\:ptr-none:disabled, .disabled\:ptr-none[aria-disabled="true"] {
+  --pointer-events: none;
+  pointer-events: var(--pointer-events);
+}
+.disabled\:gscale-0:disabled, .disabled\:gscale-0[aria-disabled="true"] {
+  --grayscale: 0;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:gscale-25:disabled, .disabled\:gscale-25[aria-disabled="true"] {
+  --grayscale: 0.25;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:gscale-50:disabled, .disabled\:gscale-50[aria-disabled="true"] {
+  --grayscale: 0.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:gscale-75:disabled, .disabled\:gscale-75[aria-disabled="true"] {
+  --grayscale: 0.75;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:gscale-100:disabled, .disabled\:gscale-100[aria-disabled="true"] {
+  --grayscale: 1;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:sat-0:disabled, .disabled\:sat-0[aria-disabled="true"] {
+  --saturate: 0;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:sat-50:disabled, .disabled\:sat-50[aria-disabled="true"] {
+  --saturate: 0.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:sat-100:disabled, .disabled\:sat-100[aria-disabled="true"] {
+  --saturate: 1;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:sat-150:disabled, .disabled\:sat-150[aria-disabled="true"] {
+  --saturate: 1.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:sat-200:disabled, .disabled\:sat-200[aria-disabled="true"] {
+  --saturate: 2;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-0:disabled, .disabled\:bright-0[aria-disabled="true"] {
+  --brightness: 0;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-50:disabled, .disabled\:bright-50[aria-disabled="true"] {
+  --brightness: 0.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-75:disabled, .disabled\:bright-75[aria-disabled="true"] {
+  --brightness: 0.75;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-90:disabled, .disabled\:bright-90[aria-disabled="true"] {
+  --brightness: 0.9;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-95:disabled, .disabled\:bright-95[aria-disabled="true"] {
+  --brightness: 0.95;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-100:disabled, .disabled\:bright-100[aria-disabled="true"] {
+  --brightness: 1;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-105:disabled, .disabled\:bright-105[aria-disabled="true"] {
+  --brightness: 1.05;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-110:disabled, .disabled\:bright-110[aria-disabled="true"] {
+  --brightness: 1.1;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-125:disabled, .disabled\:bright-125[aria-disabled="true"] {
+  --brightness: 1.25;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-150:disabled, .disabled\:bright-150[aria-disabled="true"] {
+  --brightness: 1.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bright-200:disabled, .disabled\:bright-200[aria-disabled="true"] {
+  --brightness: 2;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-0:disabled, .disabled\:contrast-0[aria-disabled="true"] {
+  --contrast: 0;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-50:disabled, .disabled\:contrast-50[aria-disabled="true"] {
+  --contrast: 0.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-75:disabled, .disabled\:contrast-75[aria-disabled="true"] {
+  --contrast: 0.75;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-100:disabled, .disabled\:contrast-100[aria-disabled="true"] {
+  --contrast: 1;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-125:disabled, .disabled\:contrast-125[aria-disabled="true"] {
+  --contrast: 1.25;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-150:disabled, .disabled\:contrast-150[aria-disabled="true"] {
+  --contrast: 1.5;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:contrast-200:disabled, .disabled\:contrast-200[aria-disabled="true"] {
+  --contrast: 2;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+}
+.disabled\:bc-primary:disabled, .disabled\:bc-primary[aria-disabled="true"] {
+  --border-color: var(--clr-primary);
+  border-color: var(--border-color);
+}
+.disabled\:bc-secondary:disabled, .disabled\:bc-secondary[aria-disabled="true"] {
+  --border-color: var(--clr-secondary);
+  border-color: var(--border-color);
+}
+.disabled\:bc-success:disabled, .disabled\:bc-success[aria-disabled="true"] {
+  --border-color: var(--clr-success);
+  border-color: var(--border-color);
+}
+.disabled\:bc-danger:disabled, .disabled\:bc-danger[aria-disabled="true"] {
+  --border-color: var(--clr-danger);
+  border-color: var(--border-color);
+}
+.disabled\:bc-warning:disabled, .disabled\:bc-warning[aria-disabled="true"] {
+  --border-color: var(--clr-warning);
+  border-color: var(--border-color);
+}
+.disabled\:bc-info:disabled, .disabled\:bc-info[aria-disabled="true"] {
+  --border-color: var(--clr-info);
+  border-color: var(--border-color);
+}
+.disabled\:bc-light:disabled, .disabled\:bc-light[aria-disabled="true"] {
+  --border-color: var(--clr-light);
+  border-color: var(--border-color);
+}
+.disabled\:bc-dark:disabled, .disabled\:bc-dark[aria-disabled="true"] {
+  --border-color: var(--clr-dark);
+  border-color: var(--border-color);
+}
+.disabled\:bc-transparent:disabled, .disabled\:bc-transparent[aria-disabled="true"] {
+  --border-color: transparent;
+  border-color: var(--border-color);
+}
+.disabled\:bc-current:disabled, .disabled\:bc-current[aria-disabled="true"] {
+  --border-color: currentcolor;
+  border-color: var(--border-color);
+}
+/* #endregion */

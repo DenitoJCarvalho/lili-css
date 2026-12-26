@@ -1,0 +1,19 @@
+/* #region Propriedades */
+@property --word-break {
+  syntax: "normal | break-all | keep-all";
+  inherits: false;
+  initial-value: normal;
+}
+
+/* #endregion */
+
+/* #region Word Break */
+:is(.word-break, [class^="wb-"], [class*=" wb-"]) {
+  word-break: var(--word-break);
+}
+
+.wb-normal { --word-break: normal; }
+.wb-break-all { --word-break: break-all; }
+.wb-keep-all { --word-break: keep-all; }
+
+/* #endregion */

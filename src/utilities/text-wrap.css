@@ -1,0 +1,21 @@
+/* #region Propriedades */
+@property --text-wrap {
+  syntax: "wrap | nowrap | balance | pretty | stable";
+  inherits: false;
+  initial-value: wrap;
+}
+
+/* #endregion*/
+
+/* #region Text Wrap */
+:is(.text-wrap, [class^="wrap-"], [class*=" wrap-"]) {
+  text-wrap: var(--text-wrap);
+}
+
+.wrap-on { --text-wrap: wrap; }
+.wrap-off { --text-wrap: nowrap; }
+.wrap-balance { --text-wrap: balance; }
+.wrap-pretty { --text-wrap: pretty; }
+.wrap-stable {--text-wrap: stable; }
+
+/* #endregion */

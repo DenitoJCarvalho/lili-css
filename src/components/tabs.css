@@ -1,0 +1,288 @@
+/* ============================================================
+   Tabs (inspirado nas diretrizes de tabs do Material 3)
+   Prefixo: tab / tabs
+
+   Medidas em rem; so o initial-value das @property fica em px.
+
+   Primarias (padrao) - indicador de 3px com o tamanho do conteudo:
+     <div class="tabs" role="tablist" aria-label="Secoes">
+       <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">
+         <span class="tab-label">Voos</span>
+       </button>
+       <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">
+         <span class="tab-label">Hoteis</span>
+       </button>
+     </div>
+     <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">...</div>
+     <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>...</div>
+
+   Com icone (icone em cima, 4rem de altura): dentro do .tab, antes do label,
+     <span class="tab-icon" aria-hidden="true">...svg ou texto...</span>
+
+   Secundarias: troque .tabs por .tabs tabs-secondary
+     (indicador de 2px na largura toda, 3rem, icone ao lado do texto)
+
+   Rolaveis (muitas abas): .tabs tabs-scroll  (cada aba mantem a largura
+   do conteudo e a barra rola na horizontal)
+
+   Cor: style="--tab-accent: hotpink"
+   Estado selecionado: aria-selected="true". Desabilitado: disabled.
+
+   JS (troca de aba + setas do teclado, ~15 linhas):
+     document.querySelectorAll('[role=tablist]').forEach(list => {
+       const tabs = [...list.querySelectorAll('[role=tab]')];
+       const select = t => {
+         tabs.forEach(x => {
+           const on = x === t;
+           x.setAttribute('aria-selected', on);
+           x.tabIndex = on ? 0 : -1;
+           document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+         });
+         t.focus();
+       };
+       tabs.forEach((t, i) => {
+         t.onclick = () => select(t);
+         t.onkeydown = e => {
+           const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+           if (k) select(tabs[(i + k + tabs.length) % tabs.length]);
+         };
+       });
+     });
+
+   Obs.: --tab-accent / --tab-indent usam inherits: true (diferente do
+   resto do framework) porque o indicador e a camada de estado sao
+   pseudo-elementos. O indicador nao desliza entre abas (so aparece).
+   ============================================================ */
+
+/* #region Propriedades */
+@property --tab-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --tab-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 48px;
+}
+
+@property --tab-indent {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+/* #endregion */
+
+/* #region Barra de abas */
+.tabs {
+  --tab-accent: var(--clr-primary);
+  --tab-height: 3rem;
+  --tab-indent: 1rem;
+  --tab-indicator: .1875rem;
+
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border-block-end: .0625rem solid color-mix(in oklab, CanvasText 12%, transparent);
+  background: Canvas;
+}
+
+.tabs-secondary {
+  --tab-indent: 0rem;
+  --tab-indicator: .125rem;
+}
+
+.tabs-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* #endregion */
+
+/* #region Aba */
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .125rem;
+  min-inline-size: 0;
+  min-block-size: var(--tab-height);
+  margin: 0;
+  padding: .5rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in oklab, CanvasText 70%, Canvas);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: .00625rem;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms linear;
+}
+
+.tabs-scroll > .tab {
+  flex: none;
+  min-inline-size: 5rem;
+}
+
+/* icone + texto: primarias empilham (4rem); secundarias ficam lado a lado */
+.tab:has(> .tab-icon):has(> .tab-label) {
+  --tab-height: 4rem;
+}
+
+.tabs-secondary > .tab {
+  flex-direction: row;
+  gap: .5rem;
+}
+
+.tabs-secondary > .tab:has(> .tab-icon):has(> .tab-label) {
+  --tab-height: 3rem;
+}
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.tab-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+/* camada de estado */
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+/* indicador */
+.tab::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--tab-indent);
+  block-size: var(--tab-indicator);
+  border-radius: var(--tab-indicator) var(--tab-indicator) 0 0;
+  background: var(--tab-accent);
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+.tabs-secondary > .tab::after {
+  border-radius: 0;
+}
+
+/* indicador das primarias com a largura do conteudo (texto) da aba;
+   navegadores sem anchor positioning mantem o recuo de 1rem */
+@supports (anchor-name: --a) {
+  .tab {
+    anchor-scope: --tab-label;
+  }
+
+  .tabs:not(.tabs-secondary) .tab-label {
+    anchor-name: --tab-label;
+  }
+
+  .tabs:not(.tabs-secondary) > .tab:has(> .tab-label)::after {
+    inset-inline: auto;
+    position-anchor: --tab-label;
+    left: anchor(left);
+    right: anchor(right);
+  }
+}
+/* #endregion */
+
+/* #region Selecionada */
+.tab[aria-selected="true"] {
+  color: var(--tab-accent);
+}
+
+.tab[aria-selected="true"]::after {
+  opacity: 1;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .tab:hover::before {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+.tab:focus-visible {
+  outline: none;
+}
+
+.tab:focus-visible::before {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  outline: .125rem solid var(--tab-accent);
+  outline-offset: -.125rem;
+}
+
+.tab:active::before {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.tab:disabled,
+.tab[aria-disabled="true"] {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.tab:disabled::before,
+.tab[aria-disabled="true"]::before,
+.tab:disabled:hover::before,
+.tab:disabled:active::before {
+  background: transparent;
+}
+
+.tab:disabled::after,
+.tab[aria-disabled="true"]::after {
+  background: color-mix(in oklab, CanvasText 38%, transparent);
+}
+/* #endregion */
+
+/* #region Painel */
+.tab-panel {
+  padding: 1rem;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab::before,
+  .tab::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

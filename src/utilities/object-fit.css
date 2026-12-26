@@ -1,0 +1,61 @@
+/* ============================================================
+   Object: como imagem e video preenchem a propria caixa
+   Prefixos: obj-  objpos-
+
+   - obj-X     object-fit: fill (padrao do navegador), contain,
+               cover (preenche cortando), none, scale-down.
+   - objpos-X  object-position, o ponto que fica visivel no corte:
+               center (padrao), top, bottom, left, right e os
+               quatro cantos (top-left, top-right, ...).
+
+   Exemplo: <img class="ar-video obj-cover objpos-top" ...>
+
+   Valem para <img>, <video>, <canvas> e <svg> (elementos
+   "substituidos"); em um <div> nao fazem nada.
+   Posicao propria: style="--object-position: 20% 80%".
+   O --object-position NAO e validado (syntax "*").
+   ============================================================ */
+
+/* #region Propriedades */
+@property --object-fit {
+  syntax: "fill | contain | cover | none | scale-down";
+  inherits: false;
+  initial-value: fill;
+}
+
+@property --object-position {
+  syntax: "*";
+  inherits: false;
+  initial-value: 50% 50%;
+}
+/* #endregion */
+
+/* #region Object-fit */
+:is(.object-fit, [class^="obj-"], [class*=" obj-"]) {
+  object-fit: var(--object-fit);
+}
+
+.obj-fill       { --object-fit: fill; }
+.obj-contain    { --object-fit: contain; }
+.obj-cover      { --object-fit: cover; }
+.obj-none       { --object-fit: none; }
+.obj-scale-down { --object-fit: scale-down; }
+
+/* #endregion */
+
+/* #region Object-position */
+:is(.object-position, [class^="objpos-"], [class*=" objpos-"]) {
+  object-position: var(--object-position);
+}
+
+.objpos-center       { --object-position: center; }
+.objpos-top          { --object-position: top; }
+.objpos-bottom       { --object-position: bottom; }
+.objpos-left         { --object-position: left; }
+.objpos-right        { --object-position: right; }
+.objpos-top-left     { --object-position: top left; }
+.objpos-top-right    { --object-position: top right; }
+.objpos-bottom-left  { --object-position: bottom left; }
+.objpos-bottom-right { --object-position: bottom right; }
+
+/* #endregion */

@@ -1,0 +1,18 @@
+/* #region Propriedades */
+@property --text-overflow {
+  syntax: "clip|ellipsis ";
+  inherits: false;
+  initial-value: clip;
+}
+
+/* #endregion */
+
+/* #region Text Overflow */
+:is(.txt-overflow, [class^="txt-over-"], [class*=" txt-over-"]) {
+  text-overflow: var(--text-overflow);
+}
+
+.txt-over-clip { --txt-overflow: clip; }
+.txt-over-ellipsis { --txt-overflow: ellipsis; }
+
+/* #endregion */

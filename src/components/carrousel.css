@@ -1,0 +1,247 @@
+/* ============================================================
+   Carousel (inspirado nas diretrizes de carousel do Material 3)
+   Prefixo: carousel-
+
+   Faixa de itens que rola na horizontal e "encaixa" (scroll-snap)
+   no item mais proximo. Funciona com toque, mouse, roda e teclado
+   (setas) sem JavaScript. Botoes "anterior/proximo" ficam por
+   conta do seu codigo (ex.: el.scrollBy({ left: 200 })).
+
+     <ul class="carousel" role="region" aria-label="Destaques" tabindex="0">
+       <li class="carousel-item">
+         <img src="..." alt="...">
+         <span class="carousel-caption">Legenda</span>
+       </li>
+       <li class="carousel-item"> ... </li>
+     </ul>
+
+   Layouts (um por carousel):
+     carousel                itens do mesmo tamanho (uncontained)
+     carousel carousel-hero  um item grande e a ponta do proximo
+     carousel carousel-center  item grande no centro, pontas dos dois lados
+     carousel carousel-full  um item por tela, sem cantos arredondados
+   Multi-browse: use tamanhos nos itens
+     carousel-item           grande
+     carousel-item-md        medio (60% do grande)
+     carousel-item-sm        pequeno (56px, sem legenda)
+
+   Item clicavel: <a class="carousel-item" href="...">, <button ...>
+   (hover, foco por teclado).
+
+   Indicadores: adicione .carousel-dots no carousel para mostrar uma
+   bolinha por item abaixo da faixa. Usa recursos novos do CSS
+   (::scroll-marker): hoje so no Chromium; nos outros navegadores
+   os indicadores simplesmente nao aparecem.
+
+   Ajuste por variavel: style="--carousel-item: 240px;
+     --carousel-height: 300px; --carousel-radius: 1rem"
+   Obs.: as @property usam inherits: true (diferente do resto do
+   framework) porque os itens leem as medidas do carousel.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --carousel-item {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 186px;
+}
+
+@property --carousel-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 221px;
+}
+
+@property --carousel-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 28px;
+}
+
+@property --carousel-gap {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 8px;
+}
+
+@property --carousel-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+/* #endregion */
+
+/* #region Faixa */
+.carousel {
+  --carousel-accent: var(--clr-primary);
+  /* medidas padrao em rem; os layouts (hero, center, full) e as variaveis do usuario sobrescrevem */
+  --carousel-item: 11.625rem;
+  --carousel-height: 13.8125rem;
+  --carousel-radius: 1.75rem;
+  --carousel-gap: 0.5rem;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--carousel-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  font-family: inherit;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel:focus-visible {
+  outline: 0.125rem solid var(--carousel-accent);
+  outline-offset: 0.125rem;
+}
+/* #endregion */
+
+/* #region Item */
+.carousel-item {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  flex: none;
+  inline-size: var(--carousel-item);
+  block-size: var(--carousel-height);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--carousel-radius);
+  background: color-mix(in oklab, var(--carousel-accent) 12%, Canvas);
+  color: CanvasText;
+  font: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.carousel-item > img,
+.carousel-item > video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.5rem 1rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / .6));
+  color: oklch(100% 0 0);
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+}
+
+.carousel-item-md { inline-size: calc(var(--carousel-item) * .6); }
+
+.carousel-item-sm { inline-size: 3.5rem }
+.carousel-item-sm .carousel-caption { display: none; }
+/* #endregion */
+
+/* #region Layouts */
+.carousel-hero {
+  --carousel-item: calc(100% - 4rem);
+}
+
+.carousel-center {
+  /* o padding deixa 4rem de cada lado; 100% e a largura que sobra */
+  --carousel-item: 100%;
+  padding-inline: 4rem;
+}
+
+.carousel-center > .carousel-item {
+  scroll-snap-align: center;
+}
+
+.carousel-full {
+  --carousel-item: 100%;
+  --carousel-height: 100dvh;
+  --carousel-radius: 0px;
+  gap: 0;
+}
+/* #endregion */
+
+/* #region Item clicavel (ordem: hover, focus) */
+a.carousel-item,
+button.carousel-item {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.carousel-item::after,
+button.carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  a.carousel-item:hover::after,
+  button.carousel-item:hover::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+}
+
+a.carousel-item:focus-visible,
+button.carousel-item:focus-visible {
+  outline: 0.1875rem solid var(--carousel-accent);
+  outline-offset: -0.1875rem;
+}
+
+a.carousel-item:focus-visible::after,
+button.carousel-item:focus-visible::after,
+a.carousel-item:active::after,
+button.carousel-item:active::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+/* #endregion */
+
+/* #region Indicadores (so onde ha suporte a ::scroll-marker) */
+@supports selector(::scroll-marker) {
+  .carousel-dots {
+    scroll-marker-group: after;
+  }
+
+  .carousel-dots::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .carousel-dots > .carousel-item::scroll-marker {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, CanvasText 30%, transparent);
+  }
+
+  .carousel-dots > .carousel-item::scroll-marker:target-current {
+    background: var(--carousel-accent);
+  }
+
+  .carousel-dots > .carousel-item::scroll-marker:focus-visible {
+    outline: 0.125rem solid var(--carousel-accent);
+    outline-offset: 0.125rem;
+  }
+}
+/* #endregion */

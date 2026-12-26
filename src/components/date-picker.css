@@ -1,0 +1,400 @@
+/* ============================================================
+   Date picker (inspirado nas diretrizes de date picker do Material 3)
+   Prefixo: dp-
+
+   So CSS: este arquivo cuida da APARENCIA. Quem monta os dias do
+   mes, troca de mes e marca a selecao e o seu JS/Angular (ele
+   so troca atributos e classes, listados abaixo).
+
+   Campo de data (estiliza o <input type="date"> nativo):
+     <label class="dp-field">
+       <span class="dp-field-label">Data</span>
+       <input type="date">
+     </label>
+
+   Calendario:
+     <div class="dp">
+       <div class="dp-head">
+         <span class="dp-supporting">Selecione a data</span>
+         <span class="dp-headline">Dom, 29 nov</span>
+       </div>
+       <div class="dp-nav">
+         <button class="dp-month" type="button">novembro 2026</button>
+         <button class="dp-step" type="button" aria-label="Mes anterior">&lsaquo;</button>
+         <button class="dp-step" type="button" aria-label="Proximo mes">&rsaquo;</button>
+       </div>
+       <div class="dp-grid" role="grid">
+         <span class="dp-dow">D</span> ... (7 dias da semana)
+         <button class="dp-day dp-out" type="button">31</button>
+         <button class="dp-day" type="button" aria-current="date">29</button>
+         <button class="dp-day" type="button" aria-selected="true">30</button>
+       </div>
+       <div class="dp-actions">
+         <button class="btn-text" type="button">Cancelar</button>
+         <button class="btn-text" type="button">OK</button>
+       </div>
+     </div>
+
+   Estados do dia (o JS so liga/desliga):
+     aria-selected="true"   dia escolhido (circulo cheio)
+     aria-current="date"    hoje (contorno)
+     .dp-out                dia de outro mes (apagado)
+     :disabled | aria-disabled="true"   indisponivel
+     intervalo: .dp-start, .dp-in-range, .dp-end
+
+   Formatos:
+     .dp-modal    caixa de dialogo centralizada, com fundo escurecido
+                  (use com o atributo popover, sem JS para abrir:
+                   <button popovertarget="x"> + <div id="x" popover class="dp dp-modal">)
+     .dp-docked   cartao menor, com sombra, para abrir junto ao campo
+
+   Ajuste por variavel: style="--dp-accent: hotpink"
+   Obs.: estas @property usam inherits: true (diferente do resto do
+   framework) porque o calendario le as variaveis nos elementos filhos.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --dp-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --dp-on {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(100% 0 0);
+}
+
+@property --dp-cell {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 40px;
+}
+
+@property --dp-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 28px;
+}
+
+@property --dp-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 360px;
+}
+/* #endregion */
+
+/* #region Campo de data */
+.dp-field {
+  --dp-accent: var(--clr-primary);
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 17.5rem;
+  color: CanvasText;
+}
+
+.dp-field-label {
+  position: absolute;
+  inset-block-start: -0.5625rem;
+  inset-inline-start: 0.75rem;
+  padding-inline: 0.25rem;
+  background: Canvas;
+  color: color-mix(in oklab, CanvasText 60%, transparent);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  pointer-events: none;
+}
+
+.dp-field > input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 3.5rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid color-mix(in oklab, CanvasText 50%, transparent);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.dp-field > input:hover {
+  border-color: CanvasText;
+}
+
+.dp-field > input:focus {
+  outline: none;
+  border-color: var(--dp-accent);
+  box-shadow: inset 0 0 0 0.0625rem var(--dp-accent);
+}
+
+.dp-field:focus-within .dp-field-label {
+  color: var(--dp-accent);
+}
+
+.dp-field > input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .7;
+}
+
+.dp-field > input:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+/* #endregion */
+
+/* #region Calendario */
+.dp {
+  --dp-accent: var(--clr-primary);
+  /* medidas padrao em rem; dp-docked, mais abaixo, sobrescreve */
+  --dp-cell: 2.5rem;
+  --dp-radius: 1.75rem;
+  --dp-width: 22.5rem;
+  box-sizing: border-box;
+  inline-size: var(--dp-width);
+  max-inline-size: 100%;
+  padding: 0.75rem;
+  border-radius: var(--dp-radius);
+  background: color-mix(in oklab, var(--dp-accent) 6%, Canvas);
+  color: CanvasText;
+  font-family: inherit;
+  font-size: 0.875rem;
+  box-shadow: 0 0.25rem 0.5rem 0.1875rem rgb(0 0 0 / .15), 0 0.0625rem 0.1875rem rgb(0 0 0 / .3);
+}
+
+.dp-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: 0.75rem 0.75rem 0.75rem;
+  border-block-end: 0.0625rem solid color-mix(in oklab, CanvasText 12%, transparent);
+}
+
+.dp-supporting {
+  font-size: 0.75rem;
+  letter-spacing: .04em;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+}
+
+.dp-headline {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+}
+
+.dp-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.dp-month {
+  margin-inline-end: auto;
+}
+
+.dp-month,
+.dp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  block-size: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dp-step {
+  inline-size: 2.5rem;
+  padding: 0;
+  font-size: 1.375rem;
+}
+
+.dp-month:hover,
+.dp-step:hover {
+  background: color-mix(in oklab, CanvasText 8%, transparent);
+}
+
+.dp-month:focus-visible,
+.dp-step:focus-visible {
+  outline: 0.125rem solid var(--dp-accent);
+  outline-offset: 0.125rem;
+}
+
+.dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 0.5rem;
+}
+
+.dp-dow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--dp-cell);
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-weight: 500;
+}
+/* #endregion */
+
+/* #region Dia */
+.dp-day {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--dp-cell);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* circulo central: recebe hover, hoje e selecao */
+.dp-day::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--dp-cell);
+  translate: -50% 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.0625rem solid transparent;
+  background: transparent;
+}
+
+.dp-out {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+}
+
+.dp-day[aria-current="date"]::before {
+  border-color: color-mix(in oklab, CanvasText 50%, transparent);
+}
+
+.dp-day[aria-current="date"] {
+  color: var(--dp-accent);
+}
+
+/* ordem: hover, focus, selecionado, desabilitado */
+@media (hover: hover) {
+  .dp-day:hover::before {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+}
+
+.dp-day:focus-visible {
+  outline: none;
+}
+
+.dp-day:focus-visible::before {
+  outline: 0.125rem solid var(--dp-accent);
+  outline-offset: 0.125rem;
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.dp-day[aria-selected="true"] {
+  color: var(--dp-on);
+}
+
+.dp-day[aria-selected="true"]::before {
+  border-color: transparent;
+  background: var(--dp-accent);
+}
+
+@media (hover: hover) {
+  .dp-day[aria-selected="true"]:hover::before {
+    background-image: linear-gradient(color-mix(in oklab, var(--dp-on) 8%, transparent), color-mix(in oklab, var(--dp-on) 8%, transparent));
+    background-color: var(--dp-accent);
+  }
+}
+
+.dp-day:is(:disabled, [aria-disabled="true"]) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.dp-day:is(:disabled, [aria-disabled="true"])::before {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Intervalo */
+.dp-in-range,
+.dp-start,
+.dp-end {
+  --dp-band: color-mix(in oklab, var(--dp-accent) 16%, transparent);
+}
+
+.dp-in-range {
+  background: var(--dp-band);
+}
+
+.dp-start {
+  background: linear-gradient(to right, transparent 50%, var(--dp-band) 50%);
+}
+
+.dp-end {
+  background: linear-gradient(to left, transparent 50%, var(--dp-band) 50%);
+}
+
+.dp-start.dp-end {
+  background: transparent;
+}
+
+.dp-start,
+.dp-end {
+  color: var(--dp-on);
+}
+
+.dp-start::before,
+.dp-end::before {
+  border-color: transparent;
+  background: var(--dp-accent);
+}
+
+:dir(rtl) .dp-start { background: linear-gradient(to left, transparent 50%, var(--dp-band) 50%); }
+:dir(rtl) .dp-end   { background: linear-gradient(to right, transparent 50%, var(--dp-band) 50%); }
+/* #endregion */
+
+/* #region Acoes */
+.dp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-block-start: 0.5rem;
+}
+/* #endregion */
+
+/* #region Formatos */
+.dp-modal {
+  margin: auto;
+  border: 0;
+  box-shadow: 0 0.25rem 0.5rem 0.1875rem rgb(0 0 0 / .15), 0 0.0625rem 0.1875rem rgb(0 0 0 / .3);
+}
+
+.dp-modal::backdrop {
+  background: color-mix(in oklab, black 32%, transparent);
+}
+
+.dp-docked {
+  --dp-radius: 1rem;
+  --dp-width: 20.5rem;
+}
+
+.dp-docked .dp-head {
+  display: none;
+}
+/* #endregion */

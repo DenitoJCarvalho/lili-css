@@ -1,0 +1,248 @@
+/* ============================================================
+   Chips (inspirados nas diretrizes de chips do Material 3)
+   Prefixo: chip
+
+   Medidas em rem; so o initial-value das @property fica em px
+   (exigencia da regra @property).
+
+   Tipos (so mudam o uso; o visual base e o mesmo):
+     chip-assist       acao sugerida (<button> ou <a>)
+     chip-filter       liga/desliga um filtro (marcado mostra um visto)
+     chip-input        item digitado, com botao de remover
+     chip-suggestion   sugestao de texto/busca
+   Variacao visual: chip-elevated (sombra, sem contorno).
+
+     <div class="chip-group">
+       <button class="chip chip-assist" type="button">
+         <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true">...</svg>
+         Agendar
+       </button>
+
+       <!-- filtro com JS: aria-pressed alterna true/false -->
+       <button class="chip chip-filter" type="button" aria-pressed="true">Abertos</button>
+
+       <!-- filtro sem JS: um checkbox escondido dentro do label -->
+       <label class="chip chip-filter">
+         <input type="checkbox"> Com anexo
+       </label>
+
+       <span class="chip chip-input">
+         <span class="chip-label">maria@exemplo.com</span>
+         <button class="chip-remove" type="button" aria-label="Remover">
+           <svg viewBox="0 0 24 24" aria-hidden="true">...</svg>
+         </button>
+       </span>
+     </div>
+
+   Selecionado: aria-pressed="true", aria-selected="true",
+   aria-checked="true" ou checkbox/radio marcado dentro do label.
+   Estados: hover, focus-visible, pressionado, desabilitado
+   (:disabled, aria-disabled="true" ou checkbox desabilitado).
+   Cor:  style="--chip-accent: hotpink"
+   ============================================================ */
+
+/* #region Propriedades */
+@property --chip-accent {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --chip-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 32px;
+}
+
+@property --chip-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 8px;
+}
+/* #endregion */
+
+/* #region Chip */
+.chip {
+  --chip-accent: var(--clr-primary);
+  --chip-height: 2rem;
+  --chip-radius: .5rem;
+  --chip-bg: transparent;
+  --chip-bd: color-mix(in oklab, CanvasText 30%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .5rem;
+  block-size: var(--chip-height);
+  padding-inline: 1rem;
+  border: .0625rem solid var(--chip-bd);
+  border-radius: var(--chip-radius);
+  background-color: var(--chip-bg);
+  color: color-mix(in oklab, CanvasText 80%, transparent);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms linear, box-shadow 100ms linear;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.chip-icon {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-inline-start: -.5rem;
+  fill: currentColor;
+}
+
+.chip-label {
+  min-inline-size: 0;
+}
+
+.chip-elevated {
+  --chip-bg: color-mix(in oklab, var(--chip-accent) 4%, Canvas);
+  --chip-bd: transparent;
+  box-shadow: 0 .0625rem .125rem rgb(0 0 0 / .3), 0 .0625rem .1875rem .0625rem rgb(0 0 0 / .15);
+}
+/* #endregion */
+
+/* #region Interativo: <button>, <a> e <label> */
+:is(button, a, label).chip {
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+}
+
+/* camada de estado */
+:is(button, a, label).chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+/* checkbox/radio escondido, mas focavel e clicavel */
+.chip > input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  appearance: none;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  :is(button, a, label).chip:hover::after {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+:is(button, a, label).chip:is(:focus-visible, :has(> input:focus-visible)) {
+  outline: .125rem solid var(--chip-accent);
+  outline-offset: .125rem;
+}
+
+:is(button, a, label).chip:is(:focus-visible, :has(> input:focus-visible))::after,
+:is(button, a, label).chip:active::after {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+/* #endregion */
+
+/* #region Selecionado (filtro) */
+.chip:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], :has(> input:checked)) {
+  --chip-bg: color-mix(in oklab, var(--chip-accent) 16%, transparent);
+  --chip-bd: transparent;
+  color: color-mix(in oklab, var(--chip-accent) 75%, CanvasText);
+}
+
+.chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], :has(> input:checked))::before {
+  content: "";
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-inline-start: -.5rem;
+  background: currentColor;
+  clip-path: polygon(20% 50%, 8% 63%, 40% 88%, 92% 25%, 79% 13%, 40% 63%);
+}
+/* #endregion */
+
+/* #region Remover (chip-input) */
+.chip-remove {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-inline-end: -.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip-remove svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .chip-remove:hover {
+    background: color-mix(in oklab, currentColor 12%, transparent);
+  }
+}
+
+.chip-remove:focus-visible {
+  outline: .125rem solid var(--chip-accent);
+  outline-offset: .0625rem;
+}
+/* #endregion */
+
+/* #region Desabilitado */
+.chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --chip-bd: color-mix(in oklab, CanvasText 12%, transparent);
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled))::after {
+  background: transparent;
+}
+
+.chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --chip-bg: color-mix(in oklab, CanvasText 12%, transparent);
+  --chip-bd: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chip::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

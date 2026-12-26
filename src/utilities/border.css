@@ -1,0 +1,277 @@
+/* ============================================================
+   Borders: largura, estilo, cor, lados e raio
+   Prefixos: bw-  bt-  bb-  bs-  be-  bstyle-  bc-
+             rd-  rdt-  rdb-  rds-  rde-
+
+   Como usar:
+   - bw-N (4 lados) e bt-, bb-, bs-, be-N (um lado) definem a
+     LARGURA em px. Sem bstyle-*, o estilo e solid.
+   - bstyle-* e um MODIFICADOR: so tem efeito junto com bw-, bt-,
+     bb-, bs- ou be-. Sozinho, nao faz nada.
+   - bc-* muda so a cor. A cor padrao da borda e a cor do texto.
+   - rd-* arredonda os 4 cantos. rdt-, rdb-, rds-, rde- arredondam
+     os dois cantos de cima, de baixo, do inicio e do fim.
+
+   ORDEM IMPORTA: "4 lados" vem antes de "um lado", entao
+   "bw-1 bt-4" resulta em topo com 4px e o resto com 1px.
+   Nos cantos a ordem e: todos, topo, base, inicio, fim.
+
+   start e end sao logicos (esquerda e direita em LTR).
+   bc-* usa as cores --clr-* (variables de cor do framework).
+   ============================================================ */
+
+/* #region Propriedades */
+@property --border-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-top-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-bottom-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-start-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-end-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-style {
+  syntax: "none | solid | dashed | dotted | double";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --border-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: currentcolor;
+}
+
+@property --border-radius {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --radius-top {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --radius-bottom {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --radius-start {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --radius-end {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* #endregion */
+
+/* #region Border-width (4 lados) */
+:is(.border-width, [class^="bw-"], [class*=" bw-"]) {
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+
+.bw-0 { --border-width: 0; }
+.bw-1 { --border-width: 1px; }
+.bw-2 { --border-width: 2px; }
+.bw-3 { --border-width: 3px; }
+.bw-4 { --border-width: 4px; }
+.bw-8 { --border-width: 8px; }
+
+/* #endregion */
+
+/* #region Border-top-width */
+:is(.border-top-width, [class^="bt-"], [class*=" bt-"]) {
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+
+.bt-0 { --border-top-width: 0; }
+.bt-1 { --border-top-width: 1px; }
+.bt-2 { --border-top-width: 2px; }
+.bt-3 { --border-top-width: 3px; }
+.bt-4 { --border-top-width: 4px; }
+.bt-8 { --border-top-width: 8px; }
+
+/* #endregion */
+
+/* #region Border-bottom-width */
+:is(.border-bottom-width, [class^="bb-"], [class*=" bb-"]) {
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+
+.bb-0 { --border-bottom-width: 0; }
+.bb-1 { --border-bottom-width: 1px; }
+.bb-2 { --border-bottom-width: 2px; }
+.bb-3 { --border-bottom-width: 3px; }
+.bb-4 { --border-bottom-width: 4px; }
+.bb-8 { --border-bottom-width: 8px; }
+
+/* #endregion */
+
+/* #region Border-start-width */
+:is(.border-start-width, [class^="bs-"], [class*=" bs-"]) {
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+
+.bs-0 { --border-start-width: 0; }
+.bs-1 { --border-start-width: 1px; }
+.bs-2 { --border-start-width: 2px; }
+.bs-3 { --border-start-width: 3px; }
+.bs-4 { --border-start-width: 4px; }
+.bs-8 { --border-start-width: 8px; }
+
+/* #endregion */
+
+/* #region Border-end-width */
+:is(.border-end-width, [class^="be-"], [class*=" be-"]) {
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+
+.be-0 { --border-end-width: 0; }
+.be-1 { --border-end-width: 1px; }
+.be-2 { --border-end-width: 2px; }
+.be-3 { --border-end-width: 3px; }
+.be-4 { --border-end-width: 4px; }
+.be-8 { --border-end-width: 8px; }
+
+/* #endregion */
+
+/* #region Border-style (modificador, sem regra propria) */
+.bstyle-none   { --border-style: none; }
+.bstyle-solid  { --border-style: solid; }
+.bstyle-dashed { --border-style: dashed; }
+.bstyle-dotted { --border-style: dotted; }
+.bstyle-double { --border-style: double; }
+
+/* #endregion */
+
+/* #region Border-color */
+:is(.border-color, [class^="bc-"], [class*=" bc-"]) {
+  border-color: var(--border-color);
+}
+
+.bc-primary     { --border-color: var(--clr-primary); }
+.bc-secondary   { --border-color: var(--clr-secondary); }
+.bc-success     { --border-color: var(--clr-success); }
+.bc-danger      { --border-color: var(--clr-danger); }
+.bc-warning     { --border-color: var(--clr-warning); }
+.bc-info        { --border-color: var(--clr-info); }
+.bc-light       { --border-color: var(--clr-light); }
+.bc-dark        { --border-color: var(--clr-dark); }
+.bc-transparent { --border-color: transparent; }
+.bc-current     { --border-color: currentcolor; }
+
+/* #endregion */
+
+/* #region Border-radius (4 cantos) */
+:is(.border-radius, [class^="rd-"], [class*=" rd-"]) {
+  border-radius: var(--border-radius);
+}
+
+.rd-0      { --border-radius: 0; }
+.rd-sm     { --border-radius: .25rem; }
+.rd-md     { --border-radius: .5rem; }
+.rd-lg     { --border-radius: 1rem; }
+.rd-xl     { --border-radius: 1.5rem; }
+.rd-full   { --border-radius: 9999px; }
+.rd-circle { --border-radius: 50%; }
+
+/* #endregion */
+
+/* #region Radius-top (cantos de cima) */
+:is(.radius-top, [class^="rdt-"], [class*=" rdt-"]) {
+  border-start-start-radius: var(--radius-top);
+  border-start-end-radius: var(--radius-top);
+}
+
+.rdt-0      { --radius-top: 0; }
+.rdt-sm     { --radius-top: .25rem; }
+.rdt-md     { --radius-top: .5rem; }
+.rdt-lg     { --radius-top: 1rem; }
+.rdt-xl     { --radius-top: 1.5rem; }
+.rdt-full   { --radius-top: 9999px; }
+.rdt-circle { --radius-top: 50%; }
+
+/* #endregion */
+
+/* #region Radius-bottom (cantos de baixo) */
+:is(.radius-bottom, [class^="rdb-"], [class*=" rdb-"]) {
+  border-end-start-radius: var(--radius-bottom);
+  border-end-end-radius: var(--radius-bottom);
+}
+
+.rdb-0      { --radius-bottom: 0; }
+.rdb-sm     { --radius-bottom: .25rem; }
+.rdb-md     { --radius-bottom: .5rem; }
+.rdb-lg     { --radius-bottom: 1rem; }
+.rdb-xl     { --radius-bottom: 1.5rem; }
+.rdb-full   { --radius-bottom: 9999px; }
+.rdb-circle { --radius-bottom: 50%; }
+
+/* #endregion */
+
+/* #region Radius-start (cantos do inicio) */
+:is(.radius-start, [class^="rds-"], [class*=" rds-"]) {
+  border-start-start-radius: var(--radius-start);
+  border-end-start-radius: var(--radius-start);
+}
+
+.rds-0      { --radius-start: 0; }
+.rds-sm     { --radius-start: .25rem; }
+.rds-md     { --radius-start: .5rem; }
+.rds-lg     { --radius-start: 1rem; }
+.rds-xl     { --radius-start: 1.5rem; }
+.rds-full   { --radius-start: 9999px; }
+.rds-circle { --radius-start: 50%; }
+
+/* #endregion */
+
+/* #region Radius-end (cantos do fim) */
+:is(.radius-end, [class^="rde-"], [class*=" rde-"]) {
+  border-start-end-radius: var(--radius-end);
+  border-end-end-radius: var(--radius-end);
+}
+
+.rde-0      { --radius-end: 0; }
+.rde-sm     { --radius-end: .25rem; }
+.rde-md     { --radius-end: .5rem; }
+.rde-lg     { --radius-end: 1rem; }
+.rde-xl     { --radius-end: 1.5rem; }
+.rde-full   { --radius-end: 9999px; }
+.rde-circle { --radius-end: 50%; }
+
+/* #endregion */

@@ -1,0 +1,22 @@
+/* #region Propriedades */
+@property --white-space {
+  syntax: "normal | nowrap | pre | pre-line | pre-wrap | break-spaces";
+  inherits: false;
+  initial-value: normal;
+}
+
+/* #endregion */
+
+/* #region White Space */
+:is(.white-space, [class^="ws-"], [class*=" ws-"]) {
+  white-space: var(--white-space);
+}
+
+.ws-normal { --white-space: normal; }
+.ws-nowrap { --white-space: nowrap; }
+.ws-pre { --white-space: pre; }
+.ws-pre-line { --white-space: pre-line; }
+.ws-pre-wrap { --white-space: pre-wrap; }
+.ws-break-spaces { --white-space: break-spaces; }
+
+/* #endregion */

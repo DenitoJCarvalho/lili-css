@@ -1,0 +1,108 @@
+/* ============================================================
+   Scrollbar: aparencia da barra de rolagem
+   Prefixos: sbar-  sbthumb-  sbtrack-  sbgut-
+
+   - sbar-auto / sbar-thin / sbar-none   largura (none esconde a barra
+     mas o elemento continua rolando)
+   - sbthumb-COR   cor do "polegar" (a parte que se arrasta)
+   - sbtrack-COR   cor da trilha (o fundo da barra)
+       COR: primary, secondary, success, danger, warning, info, light,
+       dark, transparent, current (cores --clr-* do framework)
+       Exemplo: class="of-y-auto sbar-thin sbthumb-primary sbtrack-light"
+       Se usar so um dos dois, o outro fica: polegar = cor do texto,
+       trilha = transparente.
+   - sbgut-auto / sbgut-stable / sbgut-both   reserva o espaco da barra
+     para o layout nao "pular" quando ela aparece (both: nos dois lados)
+
+   Sao as propriedades padrao scrollbar-width, scrollbar-color e
+   scrollbar-gutter: funcionam no Chrome/Edge 121+ e no Firefox.
+   Safari tem suporte parcial ou recente: confira antes de depender.
+   NAO estiliza ::-webkit-scrollbar. O --scrollbar-gutter NAO e
+   validado (syntax "*"), porque "stable both-edges" tem duas palavras.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --scrollbar-width {
+  syntax: "auto | thin | none";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --scrollbar-thumb {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: currentcolor;
+}
+
+@property --scrollbar-track {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --scrollbar-gutter {
+  syntax: "*";
+  inherits: false;
+  initial-value: auto;
+}
+
+/* #endregion */
+
+/* #region Scrollbar-width */
+:is(.scrollbar-width, [class^="sbar-"], [class*=" sbar-"]) {
+  scrollbar-width: var(--scrollbar-width);
+}
+
+.sbar-auto { --scrollbar-width: auto; }
+.sbar-thin { --scrollbar-width: thin; }
+.sbar-none { --scrollbar-width: none; }
+
+/* #endregion */
+
+/* #region Scrollbar-color (polegar e trilha compartilham a regra) */
+:is(.scrollbar-color,
+     [class^="sbthumb-"], [class*=" sbthumb-"],
+     [class^="sbtrack-"], [class*=" sbtrack-"]) {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* #endregion */
+
+/* #region Scrollbar-thumb */
+.sbthumb-primary     { --scrollbar-thumb: var(--clr-primary); }
+.sbthumb-secondary   { --scrollbar-thumb: var(--clr-secondary); }
+.sbthumb-success     { --scrollbar-thumb: var(--clr-success); }
+.sbthumb-danger      { --scrollbar-thumb: var(--clr-danger); }
+.sbthumb-warning     { --scrollbar-thumb: var(--clr-warning); }
+.sbthumb-info        { --scrollbar-thumb: var(--clr-info); }
+.sbthumb-light       { --scrollbar-thumb: var(--clr-light); }
+.sbthumb-dark        { --scrollbar-thumb: var(--clr-dark); }
+.sbthumb-transparent { --scrollbar-thumb: transparent; }
+.sbthumb-current     { --scrollbar-thumb: currentcolor; }
+
+/* #endregion */
+
+/* #region Scrollbar-track */
+.sbtrack-primary     { --scrollbar-track: var(--clr-primary); }
+.sbtrack-secondary   { --scrollbar-track: var(--clr-secondary); }
+.sbtrack-success     { --scrollbar-track: var(--clr-success); }
+.sbtrack-danger      { --scrollbar-track: var(--clr-danger); }
+.sbtrack-warning     { --scrollbar-track: var(--clr-warning); }
+.sbtrack-info        { --scrollbar-track: var(--clr-info); }
+.sbtrack-light       { --scrollbar-track: var(--clr-light); }
+.sbtrack-dark        { --scrollbar-track: var(--clr-dark); }
+.sbtrack-transparent { --scrollbar-track: transparent; }
+.sbtrack-current     { --scrollbar-track: currentcolor; }
+
+/* #endregion */
+
+/* #region Scrollbar-gutter */
+:is(.scrollbar-gutter, [class^="sbgut-"], [class*=" sbgut-"]) {
+  scrollbar-gutter: var(--scrollbar-gutter);
+}
+
+.sbgut-auto   { --scrollbar-gutter: auto; }
+.sbgut-stable { --scrollbar-gutter: stable; }
+.sbgut-both   { --scrollbar-gutter: stable both-edges; }
+
+/* #endregion */

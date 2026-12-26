@@ -1,0 +1,19 @@
+/* #region Propriedades*/
+@property --text-align {
+  syntax: " left | center | right | justify | start | end";
+  inherits: false;
+  initial-value: start;
+}
+
+/* #endregion*/
+
+:is(.text-align, [class^="txt-"], [class*=" txt-"]) {
+  text-align: var(--text-align);
+}
+
+.txt-left { --text-align: left; }
+.txt-center { --text-align: center; }
+.txt-right { --text-align: right; }
+.txt-justify { --text-align: justify; }
+.txt-start { --text-align: start; }
+.txt-end { --text-align: end; }

@@ -1,0 +1,116 @@
+/* ============================================================
+   Alignment: alinhamento em flex e grid
+   Prefixos: ai-  jc-  ac-  as-  ji-
+
+   Onde aplicar:
+   - ai-*  (align-items)     no container, eixo transversal
+   - jc-*  (justify-content) no container, eixo principal
+   - ac-*  (align-content)   no container, SO com varias linhas
+                             (flex-wrap: wrap ou grid)
+   - as-*  (align-self)      no ITEM, e nao no container
+   - ji-*  (justify-items)   no container GRID (nao faz efeito em flex)
+
+   "start" e "end" usam flex-start e flex-end, que em grid se
+   comportam como start e end.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --align-items {
+  syntax: "normal | stretch | center | start | end | flex-start | flex-end | baseline";
+  inherits: false;
+  initial-value: normal;
+}
+
+@property --justify-content {
+  syntax: "normal | stretch | center | start | end | flex-start | flex-end | space-between | space-around | space-evenly";
+  inherits: false;
+  initial-value: normal;
+}
+
+@property --align-content {
+  syntax: "normal | stretch | center | start | end | flex-start | flex-end | space-between | space-around | space-evenly";
+  inherits: false;
+  initial-value: normal;
+}
+
+@property --align-self {
+  syntax: "auto | normal | stretch | center | start | end | flex-start | flex-end | baseline";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --justify-items {
+  syntax: "normal | stretch | center | start | end | baseline";
+  inherits: false;
+  initial-value: normal;
+}
+
+/* #endregion */
+
+/* #region Align-items */
+:is(.align-items, [class^="ai-"], [class*=" ai-"]) {
+  align-items: var(--align-items);
+}
+
+.ai-start{ --align-items: flex-start; }
+.ai-end { --align-items: flex-end; }
+.ai-center { --align-items: center; }
+.ai-baseline { --align-items: baseline; }
+.ai-stretch { --align-items: stretch; }
+
+/* #endregion */
+
+/* #region Justify-content */
+:is(.justify-content, [class^="jc-"], [class*=" jc-"]) {
+  justify-content: var(--justify-content);
+}
+
+.jc-start { --justify-content: flex-start; }
+.jc-end { --justify-content: flex-end; }
+.jc-center { --justify-content: center; }
+.jc-between { --justify-content: space-between; }
+.jc-around { --justify-content: space-around; }
+.jc-evenly  { --justify-content: space-evenly; }
+
+/* #endregion */
+
+/* #region Align-content */
+:is(.align-content, [class^="ac-"], [class*=" ac-"]) {
+  align-content: var(--align-content);
+}
+
+.ac-start { --align-content: flex-start; }
+.ac-end { --align-content: flex-end; }
+.ac-center { --align-content: center; }
+.ac-between { --align-content: space-between; }
+.ac-around { --align-content: space-around; }
+.ac-evenly { --align-content: space-evenly; }
+.ac-stretch { --align-content: stretch; }
+
+/* #endregion */
+
+/* #region Align-self */
+:is(.align-self, [class^="as-"], [class*=" as-"]) {
+  align-self: var(--align-self);
+}
+
+.as-auto { --align-self: auto; }
+.as-start{ --align-self: flex-start; }
+.as-end { --align-self: flex-end; }
+.as-center { --align-self: center; }
+.as-baseline { --align-self: baseline; }
+.as-stretch { --align-self: stretch; }
+
+/* #endregion */
+
+/* #region Justify-items */
+:is(.justify-items, [class^="ji-"], [class*=" ji-"]) {
+  justify-items: var(--justify-items);
+}
+
+.ji-start { --justify-items: start; }
+.ji-end { --justify-items: end; }
+.ji-center  { --justify-items: center; }
+.ji-stretch { --justify-items: stretch; }
+
+/* #endregion */

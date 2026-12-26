@@ -1,0 +1,342 @@
+/* ============================================================
+   Scroll-spacing: folga ao rolar ate um elemento
+   Prefixos: scrm-  scrmt-  scrmb-  scrms-  scrme-      (margem)
+             scrp-  scrpt-  scrpb-  scrps-  scrpe-      (padding)
+
+   Resolvem o classico "o titulo fixo cobre o alvo do link #ancora".
+   N usa os tokens --space-N (0 a 17), como no spacing.css.
+
+   - scrm-N   (scroll-margin) vai no ALVO: <h2 id="x" class="scrmt-8">
+   - scrp-N   (scroll-padding) vai no container que ROLA, geralmente o
+              <html>: <html class="scrpt-10">. Reserva a faixa do
+              cabecalho fixo para todos os alvos de uma vez.
+   - t = topo, b = base, s = inicio, e = fim (start/end sao logicos).
+     Sem letra = 4 lados.
+
+   ORDEM IMPORTA: "4 lados" vem antes de "um lado", entao
+   "scrm-2 scrmt-8" resulta em topo 8 e o resto 2.
+   Afetam so a rolagem (ancora, scrollIntoView, snap), nao o layout.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --scroll-margin {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-margin-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-margin-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-margin-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-margin-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-padding {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-padding-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-padding-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-padding-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-padding-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* #endregion */
+
+/* #region Scroll-margin (4 lados) */
+:is(.scroll-margin, [class^="scrm-"], [class*=" scrm-"]) {
+  scroll-margin: var(--scroll-margin);
+}
+
+.scrm-0  { --scroll-margin: var(--space-0); }
+.scrm-1  { --scroll-margin: var(--space-1); }
+.scrm-2  { --scroll-margin: var(--space-2); }
+.scrm-3  { --scroll-margin: var(--space-3); }
+.scrm-4  { --scroll-margin: var(--space-4); }
+.scrm-5  { --scroll-margin: var(--space-5); }
+.scrm-6  { --scroll-margin: var(--space-6); }
+.scrm-7  { --scroll-margin: var(--space-7); }
+.scrm-8  { --scroll-margin: var(--space-8); }
+.scrm-9  { --scroll-margin: var(--space-9); }
+.scrm-10 { --scroll-margin: var(--space-10); }
+.scrm-11 { --scroll-margin: var(--space-11); }
+.scrm-12 { --scroll-margin: var(--space-12); }
+.scrm-13 { --scroll-margin: var(--space-13); }
+.scrm-14 { --scroll-margin: var(--space-14); }
+.scrm-15 { --scroll-margin: var(--space-15); }
+.scrm-16 { --scroll-margin: var(--space-16); }
+.scrm-17 { --scroll-margin: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-margin-top */
+:is(.scroll-margin-top, [class^="scrmt-"], [class*=" scrmt-"]) {
+  scroll-margin-top: var(--scroll-margin-top);
+}
+
+.scrmt-0  { --scroll-margin-top: var(--space-0); }
+.scrmt-1  { --scroll-margin-top: var(--space-1); }
+.scrmt-2  { --scroll-margin-top: var(--space-2); }
+.scrmt-3  { --scroll-margin-top: var(--space-3); }
+.scrmt-4  { --scroll-margin-top: var(--space-4); }
+.scrmt-5  { --scroll-margin-top: var(--space-5); }
+.scrmt-6  { --scroll-margin-top: var(--space-6); }
+.scrmt-7  { --scroll-margin-top: var(--space-7); }
+.scrmt-8  { --scroll-margin-top: var(--space-8); }
+.scrmt-9  { --scroll-margin-top: var(--space-9); }
+.scrmt-10 { --scroll-margin-top: var(--space-10); }
+.scrmt-11 { --scroll-margin-top: var(--space-11); }
+.scrmt-12 { --scroll-margin-top: var(--space-12); }
+.scrmt-13 { --scroll-margin-top: var(--space-13); }
+.scrmt-14 { --scroll-margin-top: var(--space-14); }
+.scrmt-15 { --scroll-margin-top: var(--space-15); }
+.scrmt-16 { --scroll-margin-top: var(--space-16); }
+.scrmt-17 { --scroll-margin-top: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-margin-bottom */
+:is(.scroll-margin-bottom, [class^="scrmb-"], [class*=" scrmb-"]) {
+  scroll-margin-bottom: var(--scroll-margin-bottom);
+}
+
+.scrmb-0  { --scroll-margin-bottom: var(--space-0); }
+.scrmb-1  { --scroll-margin-bottom: var(--space-1); }
+.scrmb-2  { --scroll-margin-bottom: var(--space-2); }
+.scrmb-3  { --scroll-margin-bottom: var(--space-3); }
+.scrmb-4  { --scroll-margin-bottom: var(--space-4); }
+.scrmb-5  { --scroll-margin-bottom: var(--space-5); }
+.scrmb-6  { --scroll-margin-bottom: var(--space-6); }
+.scrmb-7  { --scroll-margin-bottom: var(--space-7); }
+.scrmb-8  { --scroll-margin-bottom: var(--space-8); }
+.scrmb-9  { --scroll-margin-bottom: var(--space-9); }
+.scrmb-10 { --scroll-margin-bottom: var(--space-10); }
+.scrmb-11 { --scroll-margin-bottom: var(--space-11); }
+.scrmb-12 { --scroll-margin-bottom: var(--space-12); }
+.scrmb-13 { --scroll-margin-bottom: var(--space-13); }
+.scrmb-14 { --scroll-margin-bottom: var(--space-14); }
+.scrmb-15 { --scroll-margin-bottom: var(--space-15); }
+.scrmb-16 { --scroll-margin-bottom: var(--space-16); }
+.scrmb-17 { --scroll-margin-bottom: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-margin-start */
+:is(.scroll-margin-start, [class^="scrms-"], [class*=" scrms-"]) {
+  scroll-margin-inline-start: var(--scroll-margin-start);
+}
+
+.scrms-0  { --scroll-margin-start: var(--space-0); }
+.scrms-1  { --scroll-margin-start: var(--space-1); }
+.scrms-2  { --scroll-margin-start: var(--space-2); }
+.scrms-3  { --scroll-margin-start: var(--space-3); }
+.scrms-4  { --scroll-margin-start: var(--space-4); }
+.scrms-5  { --scroll-margin-start: var(--space-5); }
+.scrms-6  { --scroll-margin-start: var(--space-6); }
+.scrms-7  { --scroll-margin-start: var(--space-7); }
+.scrms-8  { --scroll-margin-start: var(--space-8); }
+.scrms-9  { --scroll-margin-start: var(--space-9); }
+.scrms-10 { --scroll-margin-start: var(--space-10); }
+.scrms-11 { --scroll-margin-start: var(--space-11); }
+.scrms-12 { --scroll-margin-start: var(--space-12); }
+.scrms-13 { --scroll-margin-start: var(--space-13); }
+.scrms-14 { --scroll-margin-start: var(--space-14); }
+.scrms-15 { --scroll-margin-start: var(--space-15); }
+.scrms-16 { --scroll-margin-start: var(--space-16); }
+.scrms-17 { --scroll-margin-start: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-margin-end */
+:is(.scroll-margin-end, [class^="scrme-"], [class*=" scrme-"]) {
+  scroll-margin-inline-end: var(--scroll-margin-end);
+}
+
+.scrme-0  { --scroll-margin-end: var(--space-0); }
+.scrme-1  { --scroll-margin-end: var(--space-1); }
+.scrme-2  { --scroll-margin-end: var(--space-2); }
+.scrme-3  { --scroll-margin-end: var(--space-3); }
+.scrme-4  { --scroll-margin-end: var(--space-4); }
+.scrme-5  { --scroll-margin-end: var(--space-5); }
+.scrme-6  { --scroll-margin-end: var(--space-6); }
+.scrme-7  { --scroll-margin-end: var(--space-7); }
+.scrme-8  { --scroll-margin-end: var(--space-8); }
+.scrme-9  { --scroll-margin-end: var(--space-9); }
+.scrme-10 { --scroll-margin-end: var(--space-10); }
+.scrme-11 { --scroll-margin-end: var(--space-11); }
+.scrme-12 { --scroll-margin-end: var(--space-12); }
+.scrme-13 { --scroll-margin-end: var(--space-13); }
+.scrme-14 { --scroll-margin-end: var(--space-14); }
+.scrme-15 { --scroll-margin-end: var(--space-15); }
+.scrme-16 { --scroll-margin-end: var(--space-16); }
+.scrme-17 { --scroll-margin-end: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-padding (4 lados) */
+:is(.scroll-padding, [class^="scrp-"], [class*=" scrp-"]) {
+  scroll-padding: var(--scroll-padding);
+}
+
+.scrp-0  { --scroll-padding: var(--space-0); }
+.scrp-1  { --scroll-padding: var(--space-1); }
+.scrp-2  { --scroll-padding: var(--space-2); }
+.scrp-3  { --scroll-padding: var(--space-3); }
+.scrp-4  { --scroll-padding: var(--space-4); }
+.scrp-5  { --scroll-padding: var(--space-5); }
+.scrp-6  { --scroll-padding: var(--space-6); }
+.scrp-7  { --scroll-padding: var(--space-7); }
+.scrp-8  { --scroll-padding: var(--space-8); }
+.scrp-9  { --scroll-padding: var(--space-9); }
+.scrp-10 { --scroll-padding: var(--space-10); }
+.scrp-11 { --scroll-padding: var(--space-11); }
+.scrp-12 { --scroll-padding: var(--space-12); }
+.scrp-13 { --scroll-padding: var(--space-13); }
+.scrp-14 { --scroll-padding: var(--space-14); }
+.scrp-15 { --scroll-padding: var(--space-15); }
+.scrp-16 { --scroll-padding: var(--space-16); }
+.scrp-17 { --scroll-padding: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-padding-top */
+:is(.scroll-padding-top, [class^="scrpt-"], [class*=" scrpt-"]) {
+  scroll-padding-top: var(--scroll-padding-top);
+}
+
+.scrpt-0  { --scroll-padding-top: var(--space-0); }
+.scrpt-1  { --scroll-padding-top: var(--space-1); }
+.scrpt-2  { --scroll-padding-top: var(--space-2); }
+.scrpt-3  { --scroll-padding-top: var(--space-3); }
+.scrpt-4  { --scroll-padding-top: var(--space-4); }
+.scrpt-5  { --scroll-padding-top: var(--space-5); }
+.scrpt-6  { --scroll-padding-top: var(--space-6); }
+.scrpt-7  { --scroll-padding-top: var(--space-7); }
+.scrpt-8  { --scroll-padding-top: var(--space-8); }
+.scrpt-9  { --scroll-padding-top: var(--space-9); }
+.scrpt-10 { --scroll-padding-top: var(--space-10); }
+.scrpt-11 { --scroll-padding-top: var(--space-11); }
+.scrpt-12 { --scroll-padding-top: var(--space-12); }
+.scrpt-13 { --scroll-padding-top: var(--space-13); }
+.scrpt-14 { --scroll-padding-top: var(--space-14); }
+.scrpt-15 { --scroll-padding-top: var(--space-15); }
+.scrpt-16 { --scroll-padding-top: var(--space-16); }
+.scrpt-17 { --scroll-padding-top: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-padding-bottom */
+:is(.scroll-padding-bottom, [class^="scrpb-"], [class*=" scrpb-"]) {
+  scroll-padding-bottom: var(--scroll-padding-bottom);
+}
+
+.scrpb-0  { --scroll-padding-bottom: var(--space-0); }
+.scrpb-1  { --scroll-padding-bottom: var(--space-1); }
+.scrpb-2  { --scroll-padding-bottom: var(--space-2); }
+.scrpb-3  { --scroll-padding-bottom: var(--space-3); }
+.scrpb-4  { --scroll-padding-bottom: var(--space-4); }
+.scrpb-5  { --scroll-padding-bottom: var(--space-5); }
+.scrpb-6  { --scroll-padding-bottom: var(--space-6); }
+.scrpb-7  { --scroll-padding-bottom: var(--space-7); }
+.scrpb-8  { --scroll-padding-bottom: var(--space-8); }
+.scrpb-9  { --scroll-padding-bottom: var(--space-9); }
+.scrpb-10 { --scroll-padding-bottom: var(--space-10); }
+.scrpb-11 { --scroll-padding-bottom: var(--space-11); }
+.scrpb-12 { --scroll-padding-bottom: var(--space-12); }
+.scrpb-13 { --scroll-padding-bottom: var(--space-13); }
+.scrpb-14 { --scroll-padding-bottom: var(--space-14); }
+.scrpb-15 { --scroll-padding-bottom: var(--space-15); }
+.scrpb-16 { --scroll-padding-bottom: var(--space-16); }
+.scrpb-17 { --scroll-padding-bottom: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-padding-start */
+:is(.scroll-padding-start, [class^="scrps-"], [class*=" scrps-"]) {
+  scroll-padding-inline-start: var(--scroll-padding-start);
+}
+
+.scrps-0  { --scroll-padding-start: var(--space-0); }
+.scrps-1  { --scroll-padding-start: var(--space-1); }
+.scrps-2  { --scroll-padding-start: var(--space-2); }
+.scrps-3  { --scroll-padding-start: var(--space-3); }
+.scrps-4  { --scroll-padding-start: var(--space-4); }
+.scrps-5  { --scroll-padding-start: var(--space-5); }
+.scrps-6  { --scroll-padding-start: var(--space-6); }
+.scrps-7  { --scroll-padding-start: var(--space-7); }
+.scrps-8  { --scroll-padding-start: var(--space-8); }
+.scrps-9  { --scroll-padding-start: var(--space-9); }
+.scrps-10 { --scroll-padding-start: var(--space-10); }
+.scrps-11 { --scroll-padding-start: var(--space-11); }
+.scrps-12 { --scroll-padding-start: var(--space-12); }
+.scrps-13 { --scroll-padding-start: var(--space-13); }
+.scrps-14 { --scroll-padding-start: var(--space-14); }
+.scrps-15 { --scroll-padding-start: var(--space-15); }
+.scrps-16 { --scroll-padding-start: var(--space-16); }
+.scrps-17 { --scroll-padding-start: var(--space-17); }
+
+/* #endregion */
+
+/* #region Scroll-padding-end */
+:is(.scroll-padding-end, [class^="scrpe-"], [class*=" scrpe-"]) {
+  scroll-padding-inline-end: var(--scroll-padding-end);
+}
+
+.scrpe-0  { --scroll-padding-end: var(--space-0); }
+.scrpe-1  { --scroll-padding-end: var(--space-1); }
+.scrpe-2  { --scroll-padding-end: var(--space-2); }
+.scrpe-3  { --scroll-padding-end: var(--space-3); }
+.scrpe-4  { --scroll-padding-end: var(--space-4); }
+.scrpe-5  { --scroll-padding-end: var(--space-5); }
+.scrpe-6  { --scroll-padding-end: var(--space-6); }
+.scrpe-7  { --scroll-padding-end: var(--space-7); }
+.scrpe-8  { --scroll-padding-end: var(--space-8); }
+.scrpe-9  { --scroll-padding-end: var(--space-9); }
+.scrpe-10 { --scroll-padding-end: var(--space-10); }
+.scrpe-11 { --scroll-padding-end: var(--space-11); }
+.scrpe-12 { --scroll-padding-end: var(--space-12); }
+.scrpe-13 { --scroll-padding-end: var(--space-13); }
+.scrpe-14 { --scroll-padding-end: var(--space-14); }
+.scrpe-15 { --scroll-padding-end: var(--space-15); }
+.scrpe-16 { --scroll-padding-end: var(--space-16); }
+.scrpe-17 { --scroll-padding-end: var(--space-17); }
+
+/* #endregion */

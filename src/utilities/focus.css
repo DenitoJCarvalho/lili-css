@@ -1,0 +1,1256 @@
+/* ============================================================
+   Focus: classes que so valem com foco
+   Prefixos: focus:  focus-visible:  focus-within:  group-focus-within:
+
+   Escreva a classe normal com o prefixo na frente. Exemplo de anel de
+   foco que so aparece com o teclado:
+     <button class="focus-visible:ow-2 focus-visible:oc-primary focus-visible:oo-2">
+
+   - focus:X               o elemento esta com foco (mouse OU teclado).
+   - focus-visible:X       foco por TECLADO (Tab). Clicar com o mouse num
+                           botao nao ativa. E a escolha certa para o anel
+                           de foco.
+   - focus-within:X        o elemento OU algum filho dele esta com foco
+                           (ex.: destacar o campo inteiro quando o input
+                           interno ganha foco).
+   - group-focus-within:X  vale quando algo dentro do PAI com a classe
+                           "group" tem foco.
+
+   Familias disponiveis no foco: shadow-, op-, scale-, ow-, ostyle-, oc-,
+   oo-, bw-, bt-, bb-, bs-, be-, bstyle-, bc- (as demais ficam so no
+   hover.css). Cada classe carrega a declaracao junto e so age DENTRO do
+   estado: um .box com outline proprio continua com ele sem foco, e
+   "focus:ow-3" so troca a largura.
+
+   Precedencia (da mais fraca para a mais forte): focus-within, focus,
+   focus-visible. O focus vence o hover se o hover.css vier antes.
+   Para suavizar junte um trn-*.
+
+   Requisitos: carregue ANTES os arquivos base (o outlines.css para o anel
+   de foco), pois eles registram as variaveis (@property).
+   Elementos que nao recebem foco sozinhos (div) precisam de tabindex="0".
+   ============================================================ 
+/* #region focus-within: */
+.focus-within\:shadow-none:focus-within { --box-shadow: none; box-shadow: var(--box-shadow); }
+.focus-within\:shadow-xs:focus-within {
+  --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-sm:focus-within {
+  --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-md:focus-within {
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-lg:focus-within {
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-xl:focus-within {
+  --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-2xl:focus-within {
+  --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:shadow-inner:focus-within {
+  --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.focus-within\:op-0:focus-within { --opacity: 0; opacity: var(--opacity); }
+.focus-within\:op-5:focus-within { --opacity: 0.05; opacity: var(--opacity); }
+.focus-within\:op-10:focus-within { --opacity: 0.1; opacity: var(--opacity); }
+.focus-within\:op-20:focus-within { --opacity: 0.2; opacity: var(--opacity); }
+.focus-within\:op-25:focus-within { --opacity: 0.25; opacity: var(--opacity); }
+.focus-within\:op-30:focus-within { --opacity: 0.3; opacity: var(--opacity); }
+.focus-within\:op-40:focus-within { --opacity: 0.4; opacity: var(--opacity); }
+.focus-within\:op-50:focus-within { --opacity: 0.5; opacity: var(--opacity); }
+.focus-within\:op-60:focus-within { --opacity: 0.6; opacity: var(--opacity); }
+.focus-within\:op-70:focus-within { --opacity: 0.7; opacity: var(--opacity); }
+.focus-within\:op-75:focus-within { --opacity: 0.75; opacity: var(--opacity); }
+.focus-within\:op-80:focus-within { --opacity: 0.8; opacity: var(--opacity); }
+.focus-within\:op-90:focus-within { --opacity: 0.9; opacity: var(--opacity); }
+.focus-within\:op-95:focus-within { --opacity: 0.95; opacity: var(--opacity); }
+.focus-within\:op-100:focus-within { --opacity: 1; opacity: var(--opacity); }
+.focus-within\:scale-0:focus-within { --scale: 0; scale: var(--scale); }
+.focus-within\:scale-50:focus-within { --scale: .5; scale: var(--scale); }
+.focus-within\:scale-75:focus-within { --scale: .75; scale: var(--scale); }
+.focus-within\:scale-90:focus-within { --scale: .9; scale: var(--scale); }
+.focus-within\:scale-95:focus-within { --scale: .95; scale: var(--scale); }
+.focus-within\:scale-100:focus-within { --scale: 1; scale: var(--scale); }
+.focus-within\:scale-105:focus-within { --scale: 1.05; scale: var(--scale); }
+.focus-within\:scale-110:focus-within { --scale: 1.1; scale: var(--scale); }
+.focus-within\:scale-125:focus-within { --scale: 1.25; scale: var(--scale); }
+.focus-within\:scale-150:focus-within { --scale: 1.5; scale: var(--scale); }
+.focus-within\:scale-200:focus-within { --scale: 2; scale: var(--scale); }
+.focus-within\:ow-0:focus-within {
+  --outline-width: 0;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-within\:ow-1:focus-within {
+  --outline-width: 1px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-within\:ow-2:focus-within {
+  --outline-width: 2px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-within\:ow-3:focus-within {
+  --outline-width: 3px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-within\:ow-4:focus-within {
+  --outline-width: 4px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-within\:ostyle-none:focus-within { --outline-style: none; }
+.focus-within\:ostyle-solid:focus-within { --outline-style: solid; }
+.focus-within\:ostyle-dashed:focus-within { --outline-style: dashed; }
+.focus-within\:ostyle-dotted:focus-within { --outline-style: dotted; }
+.focus-within\:ostyle-double:focus-within { --outline-style: double; }
+.focus-within\:oc-primary:focus-within {
+  --outline-color: var(--clr-primary);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-secondary:focus-within {
+  --outline-color: var(--clr-secondary);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-success:focus-within {
+  --outline-color: var(--clr-success);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-danger:focus-within {
+  --outline-color: var(--clr-danger);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-warning:focus-within {
+  --outline-color: var(--clr-warning);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-info:focus-within { --outline-color: var(--clr-info); outline-color: var(--outline-color); }
+.focus-within\:oc-light:focus-within {
+  --outline-color: var(--clr-light);
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-dark:focus-within { --outline-color: var(--clr-dark); outline-color: var(--outline-color); }
+.focus-within\:oc-transparent:focus-within {
+  --outline-color: transparent;
+  outline-color: var(--outline-color);
+}
+.focus-within\:oc-current:focus-within { --outline-color: currentcolor; outline-color: var(--outline-color); }
+.focus-within\:oo-0:focus-within { --outline-offset: 0; outline-offset: var(--outline-offset); }
+.focus-within\:oo-1:focus-within { --outline-offset: 1px; outline-offset: var(--outline-offset); }
+.focus-within\:oo-2:focus-within { --outline-offset: 2px; outline-offset: var(--outline-offset); }
+.focus-within\:oo-4:focus-within { --outline-offset: 4px; outline-offset: var(--outline-offset); }
+.focus-within\:oo-8:focus-within { --outline-offset: 8px; outline-offset: var(--outline-offset); }
+.focus-within\:bw-0:focus-within {
+  --border-width: 0;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bw-1:focus-within {
+  --border-width: 1px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bw-2:focus-within {
+  --border-width: 2px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bw-3:focus-within {
+  --border-width: 3px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bw-4:focus-within {
+  --border-width: 4px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bw-8:focus-within {
+  --border-width: 8px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-within\:bt-0:focus-within {
+  --border-top-width: 0;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bt-1:focus-within {
+  --border-top-width: 1px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bt-2:focus-within {
+  --border-top-width: 2px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bt-3:focus-within {
+  --border-top-width: 3px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bt-4:focus-within {
+  --border-top-width: 4px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bt-8:focus-within {
+  --border-top-width: 8px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-within\:bb-0:focus-within {
+  --border-bottom-width: 0;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bb-1:focus-within {
+  --border-bottom-width: 1px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bb-2:focus-within {
+  --border-bottom-width: 2px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bb-3:focus-within {
+  --border-bottom-width: 3px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bb-4:focus-within {
+  --border-bottom-width: 4px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bb-8:focus-within {
+  --border-bottom-width: 8px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-within\:bs-0:focus-within {
+  --border-start-width: 0;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:bs-1:focus-within {
+  --border-start-width: 1px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:bs-2:focus-within {
+  --border-start-width: 2px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:bs-3:focus-within {
+  --border-start-width: 3px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:bs-4:focus-within {
+  --border-start-width: 4px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:bs-8:focus-within {
+  --border-start-width: 8px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-within\:be-0:focus-within {
+  --border-end-width: 0;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:be-1:focus-within {
+  --border-end-width: 1px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:be-2:focus-within {
+  --border-end-width: 2px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:be-3:focus-within {
+  --border-end-width: 3px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:be-4:focus-within {
+  --border-end-width: 4px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:be-8:focus-within {
+  --border-end-width: 8px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-within\:bstyle-none:focus-within { --border-style: none; }
+.focus-within\:bstyle-solid:focus-within { --border-style: solid; }
+.focus-within\:bstyle-dashed:focus-within { --border-style: dashed; }
+.focus-within\:bstyle-dotted:focus-within { --border-style: dotted; }
+.focus-within\:bstyle-double:focus-within { --border-style: double; }
+.focus-within\:bc-primary:focus-within {
+  --border-color: var(--clr-primary);
+  border-color: var(--border-color);
+}
+.focus-within\:bc-secondary:focus-within {
+  --border-color: var(--clr-secondary);
+  border-color: var(--border-color);
+}
+.focus-within\:bc-success:focus-within {
+  --border-color: var(--clr-success);
+  border-color: var(--border-color);
+}
+.focus-within\:bc-danger:focus-within {
+  --border-color: var(--clr-danger);
+  border-color: var(--border-color);
+}
+.focus-within\:bc-warning:focus-within {
+  --border-color: var(--clr-warning);
+  border-color: var(--border-color);
+}
+.focus-within\:bc-info:focus-within { --border-color: var(--clr-info); border-color: var(--border-color); }
+.focus-within\:bc-light:focus-within { --border-color: var(--clr-light); border-color: var(--border-color); }
+.focus-within\:bc-dark:focus-within { --border-color: var(--clr-dark); border-color: var(--border-color); }
+.focus-within\:bc-transparent:focus-within { --border-color: transparent; border-color: var(--border-color); }
+.focus-within\:bc-current:focus-within { --border-color: currentcolor; border-color: var(--border-color); }
+/* #endregion */
+
+/* #region group-focus-within: */
+.group:focus-within .group-focus-within\:shadow-none { --box-shadow: none; box-shadow: var(--box-shadow); }
+.group:focus-within .group-focus-within\:shadow-xs {
+  --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-sm {
+  --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-md {
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-lg {
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-xl {
+  --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-2xl {
+  --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:shadow-inner {
+  --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.group:focus-within .group-focus-within\:op-0 { --opacity: 0; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-5 { --opacity: 0.05; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-10 { --opacity: 0.1; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-20 { --opacity: 0.2; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-25 { --opacity: 0.25; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-30 { --opacity: 0.3; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-40 { --opacity: 0.4; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-50 { --opacity: 0.5; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-60 { --opacity: 0.6; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-70 { --opacity: 0.7; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-75 { --opacity: 0.75; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-80 { --opacity: 0.8; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-90 { --opacity: 0.9; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-95 { --opacity: 0.95; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:op-100 { --opacity: 1; opacity: var(--opacity); }
+.group:focus-within .group-focus-within\:scale-0 { --scale: 0; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-50 { --scale: .5; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-75 { --scale: .75; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-90 { --scale: .9; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-95 { --scale: .95; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-100 { --scale: 1; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-105 { --scale: 1.05; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-110 { --scale: 1.1; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-125 { --scale: 1.25; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-150 { --scale: 1.5; scale: var(--scale); }
+.group:focus-within .group-focus-within\:scale-200 { --scale: 2; scale: var(--scale); }
+.group:focus-within .group-focus-within\:ow-0 {
+  --outline-width: 0;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.group:focus-within .group-focus-within\:ow-1 {
+  --outline-width: 1px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.group:focus-within .group-focus-within\:ow-2 {
+  --outline-width: 2px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.group:focus-within .group-focus-within\:ow-3 {
+  --outline-width: 3px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.group:focus-within .group-focus-within\:ow-4 {
+  --outline-width: 4px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.group:focus-within .group-focus-within\:ostyle-none { --outline-style: none; }
+.group:focus-within .group-focus-within\:ostyle-solid { --outline-style: solid; }
+.group:focus-within .group-focus-within\:ostyle-dashed { --outline-style: dashed; }
+.group:focus-within .group-focus-within\:ostyle-dotted { --outline-style: dotted; }
+.group:focus-within .group-focus-within\:ostyle-double { --outline-style: double; }
+.group:focus-within .group-focus-within\:oc-primary {
+  --outline-color: var(--clr-primary);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-secondary {
+  --outline-color: var(--clr-secondary);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-success {
+  --outline-color: var(--clr-success);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-danger {
+  --outline-color: var(--clr-danger);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-warning {
+  --outline-color: var(--clr-warning);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-info {
+  --outline-color: var(--clr-info);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-light {
+  --outline-color: var(--clr-light);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-dark {
+  --outline-color: var(--clr-dark);
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-transparent {
+  --outline-color: transparent;
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oc-current {
+  --outline-color: currentcolor;
+  outline-color: var(--outline-color);
+}
+.group:focus-within .group-focus-within\:oo-0 { --outline-offset: 0; outline-offset: var(--outline-offset); }
+.group:focus-within .group-focus-within\:oo-1 {
+  --outline-offset: 1px;
+  outline-offset: var(--outline-offset);
+}
+.group:focus-within .group-focus-within\:oo-2 {
+  --outline-offset: 2px;
+  outline-offset: var(--outline-offset);
+}
+.group:focus-within .group-focus-within\:oo-4 {
+  --outline-offset: 4px;
+  outline-offset: var(--outline-offset);
+}
+.group:focus-within .group-focus-within\:oo-8 {
+  --outline-offset: 8px;
+  outline-offset: var(--outline-offset);
+}
+.group:focus-within .group-focus-within\:bw-0 {
+  --border-width: 0;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bw-1 {
+  --border-width: 1px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bw-2 {
+  --border-width: 2px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bw-3 {
+  --border-width: 3px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bw-4 {
+  --border-width: 4px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bw-8 {
+  --border-width: 8px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-0 {
+  --border-top-width: 0;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-1 {
+  --border-top-width: 1px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-2 {
+  --border-top-width: 2px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-3 {
+  --border-top-width: 3px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-4 {
+  --border-top-width: 4px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bt-8 {
+  --border-top-width: 8px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-0 {
+  --border-bottom-width: 0;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-1 {
+  --border-bottom-width: 1px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-2 {
+  --border-bottom-width: 2px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-3 {
+  --border-bottom-width: 3px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-4 {
+  --border-bottom-width: 4px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bb-8 {
+  --border-bottom-width: 8px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-0 {
+  --border-start-width: 0;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-1 {
+  --border-start-width: 1px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-2 {
+  --border-start-width: 2px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-3 {
+  --border-start-width: 3px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-4 {
+  --border-start-width: 4px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bs-8 {
+  --border-start-width: 8px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-0 {
+  --border-end-width: 0;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-1 {
+  --border-end-width: 1px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-2 {
+  --border-end-width: 2px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-3 {
+  --border-end-width: 3px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-4 {
+  --border-end-width: 4px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:be-8 {
+  --border-end-width: 8px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.group:focus-within .group-focus-within\:bstyle-none { --border-style: none; }
+.group:focus-within .group-focus-within\:bstyle-solid { --border-style: solid; }
+.group:focus-within .group-focus-within\:bstyle-dashed { --border-style: dashed; }
+.group:focus-within .group-focus-within\:bstyle-dotted { --border-style: dotted; }
+.group:focus-within .group-focus-within\:bstyle-double { --border-style: double; }
+.group:focus-within .group-focus-within\:bc-primary {
+  --border-color: var(--clr-primary);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-secondary {
+  --border-color: var(--clr-secondary);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-success {
+  --border-color: var(--clr-success);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-danger {
+  --border-color: var(--clr-danger);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-warning {
+  --border-color: var(--clr-warning);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-info {
+  --border-color: var(--clr-info);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-light {
+  --border-color: var(--clr-light);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-dark {
+  --border-color: var(--clr-dark);
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-transparent {
+  --border-color: transparent;
+  border-color: var(--border-color);
+}
+.group:focus-within .group-focus-within\:bc-current {
+  --border-color: currentcolor;
+  border-color: var(--border-color);
+}
+/* #endregion */
+
+/* #region focus: */
+.focus\:shadow-none:focus { --box-shadow: none; box-shadow: var(--box-shadow); }
+.focus\:shadow-xs:focus { --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); box-shadow: var(--box-shadow); }
+.focus\:shadow-sm:focus {
+  --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus\:shadow-md:focus {
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus\:shadow-lg:focus {
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus\:shadow-xl:focus {
+  --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus\:shadow-2xl:focus { --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); box-shadow: var(--box-shadow); }
+.focus\:shadow-inner:focus {
+  --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.focus\:op-0:focus { --opacity: 0; opacity: var(--opacity); }
+.focus\:op-5:focus { --opacity: 0.05; opacity: var(--opacity); }
+.focus\:op-10:focus { --opacity: 0.1; opacity: var(--opacity); }
+.focus\:op-20:focus { --opacity: 0.2; opacity: var(--opacity); }
+.focus\:op-25:focus { --opacity: 0.25; opacity: var(--opacity); }
+.focus\:op-30:focus { --opacity: 0.3; opacity: var(--opacity); }
+.focus\:op-40:focus { --opacity: 0.4; opacity: var(--opacity); }
+.focus\:op-50:focus { --opacity: 0.5; opacity: var(--opacity); }
+.focus\:op-60:focus { --opacity: 0.6; opacity: var(--opacity); }
+.focus\:op-70:focus { --opacity: 0.7; opacity: var(--opacity); }
+.focus\:op-75:focus { --opacity: 0.75; opacity: var(--opacity); }
+.focus\:op-80:focus { --opacity: 0.8; opacity: var(--opacity); }
+.focus\:op-90:focus { --opacity: 0.9; opacity: var(--opacity); }
+.focus\:op-95:focus { --opacity: 0.95; opacity: var(--opacity); }
+.focus\:op-100:focus { --opacity: 1; opacity: var(--opacity); }
+.focus\:scale-0:focus { --scale: 0; scale: var(--scale); }
+.focus\:scale-50:focus { --scale: .5; scale: var(--scale); }
+.focus\:scale-75:focus { --scale: .75; scale: var(--scale); }
+.focus\:scale-90:focus { --scale: .9; scale: var(--scale); }
+.focus\:scale-95:focus { --scale: .95; scale: var(--scale); }
+.focus\:scale-100:focus { --scale: 1; scale: var(--scale); }
+.focus\:scale-105:focus { --scale: 1.05; scale: var(--scale); }
+.focus\:scale-110:focus { --scale: 1.1; scale: var(--scale); }
+.focus\:scale-125:focus { --scale: 1.25; scale: var(--scale); }
+.focus\:scale-150:focus { --scale: 1.5; scale: var(--scale); }
+.focus\:scale-200:focus { --scale: 2; scale: var(--scale); }
+.focus\:ow-0:focus {
+  --outline-width: 0;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus\:ow-1:focus {
+  --outline-width: 1px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus\:ow-2:focus {
+  --outline-width: 2px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus\:ow-3:focus {
+  --outline-width: 3px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus\:ow-4:focus {
+  --outline-width: 4px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus\:ostyle-none:focus { --outline-style: none; }
+.focus\:ostyle-solid:focus { --outline-style: solid; }
+.focus\:ostyle-dashed:focus { --outline-style: dashed; }
+.focus\:ostyle-dotted:focus { --outline-style: dotted; }
+.focus\:ostyle-double:focus { --outline-style: double; }
+.focus\:oc-primary:focus { --outline-color: var(--clr-primary); outline-color: var(--outline-color); }
+.focus\:oc-secondary:focus { --outline-color: var(--clr-secondary); outline-color: var(--outline-color); }
+.focus\:oc-success:focus { --outline-color: var(--clr-success); outline-color: var(--outline-color); }
+.focus\:oc-danger:focus { --outline-color: var(--clr-danger); outline-color: var(--outline-color); }
+.focus\:oc-warning:focus { --outline-color: var(--clr-warning); outline-color: var(--outline-color); }
+.focus\:oc-info:focus { --outline-color: var(--clr-info); outline-color: var(--outline-color); }
+.focus\:oc-light:focus { --outline-color: var(--clr-light); outline-color: var(--outline-color); }
+.focus\:oc-dark:focus { --outline-color: var(--clr-dark); outline-color: var(--outline-color); }
+.focus\:oc-transparent:focus { --outline-color: transparent; outline-color: var(--outline-color); }
+.focus\:oc-current:focus { --outline-color: currentcolor; outline-color: var(--outline-color); }
+.focus\:oo-0:focus { --outline-offset: 0; outline-offset: var(--outline-offset); }
+.focus\:oo-1:focus { --outline-offset: 1px; outline-offset: var(--outline-offset); }
+.focus\:oo-2:focus { --outline-offset: 2px; outline-offset: var(--outline-offset); }
+.focus\:oo-4:focus { --outline-offset: 4px; outline-offset: var(--outline-offset); }
+.focus\:oo-8:focus { --outline-offset: 8px; outline-offset: var(--outline-offset); }
+.focus\:bw-0:focus {
+  --border-width: 0;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bw-1:focus {
+  --border-width: 1px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bw-2:focus {
+  --border-width: 2px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bw-3:focus {
+  --border-width: 3px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bw-4:focus {
+  --border-width: 4px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bw-8:focus {
+  --border-width: 8px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus\:bt-0:focus {
+  --border-top-width: 0;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bt-1:focus {
+  --border-top-width: 1px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bt-2:focus {
+  --border-top-width: 2px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bt-3:focus {
+  --border-top-width: 3px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bt-4:focus {
+  --border-top-width: 4px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bt-8:focus {
+  --border-top-width: 8px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus\:bb-0:focus {
+  --border-bottom-width: 0;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bb-1:focus {
+  --border-bottom-width: 1px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bb-2:focus {
+  --border-bottom-width: 2px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bb-3:focus {
+  --border-bottom-width: 3px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bb-4:focus {
+  --border-bottom-width: 4px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bb-8:focus {
+  --border-bottom-width: 8px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus\:bs-0:focus {
+  --border-start-width: 0;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:bs-1:focus {
+  --border-start-width: 1px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:bs-2:focus {
+  --border-start-width: 2px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:bs-3:focus {
+  --border-start-width: 3px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:bs-4:focus {
+  --border-start-width: 4px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:bs-8:focus {
+  --border-start-width: 8px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus\:be-0:focus {
+  --border-end-width: 0;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:be-1:focus {
+  --border-end-width: 1px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:be-2:focus {
+  --border-end-width: 2px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:be-3:focus {
+  --border-end-width: 3px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:be-4:focus {
+  --border-end-width: 4px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:be-8:focus {
+  --border-end-width: 8px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus\:bstyle-none:focus { --border-style: none; }
+.focus\:bstyle-solid:focus { --border-style: solid; }
+.focus\:bstyle-dashed:focus { --border-style: dashed; }
+.focus\:bstyle-dotted:focus { --border-style: dotted; }
+.focus\:bstyle-double:focus { --border-style: double; }
+.focus\:bc-primary:focus { --border-color: var(--clr-primary); border-color: var(--border-color); }
+.focus\:bc-secondary:focus { --border-color: var(--clr-secondary); border-color: var(--border-color); }
+.focus\:bc-success:focus { --border-color: var(--clr-success); border-color: var(--border-color); }
+.focus\:bc-danger:focus { --border-color: var(--clr-danger); border-color: var(--border-color); }
+.focus\:bc-warning:focus { --border-color: var(--clr-warning); border-color: var(--border-color); }
+.focus\:bc-info:focus { --border-color: var(--clr-info); border-color: var(--border-color); }
+.focus\:bc-light:focus { --border-color: var(--clr-light); border-color: var(--border-color); }
+.focus\:bc-dark:focus { --border-color: var(--clr-dark); border-color: var(--border-color); }
+.focus\:bc-transparent:focus { --border-color: transparent; border-color: var(--border-color); }
+.focus\:bc-current:focus { --border-color: currentcolor; border-color: var(--border-color); }
+/* #endregion */
+
+/* #region focus-visible: */
+.focus-visible\:shadow-none:focus-visible { --box-shadow: none; box-shadow: var(--box-shadow); }
+.focus-visible\:shadow-xs:focus-visible {
+  --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-sm:focus-visible {
+  --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-md:focus-visible {
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-lg:focus-visible {
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-xl:focus-visible {
+  --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-2xl:focus-visible {
+  --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:shadow-inner:focus-visible {
+  --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--box-shadow);
+}
+.focus-visible\:op-0:focus-visible { --opacity: 0; opacity: var(--opacity); }
+.focus-visible\:op-5:focus-visible { --opacity: 0.05; opacity: var(--opacity); }
+.focus-visible\:op-10:focus-visible { --opacity: 0.1; opacity: var(--opacity); }
+.focus-visible\:op-20:focus-visible { --opacity: 0.2; opacity: var(--opacity); }
+.focus-visible\:op-25:focus-visible { --opacity: 0.25; opacity: var(--opacity); }
+.focus-visible\:op-30:focus-visible { --opacity: 0.3; opacity: var(--opacity); }
+.focus-visible\:op-40:focus-visible { --opacity: 0.4; opacity: var(--opacity); }
+.focus-visible\:op-50:focus-visible { --opacity: 0.5; opacity: var(--opacity); }
+.focus-visible\:op-60:focus-visible { --opacity: 0.6; opacity: var(--opacity); }
+.focus-visible\:op-70:focus-visible { --opacity: 0.7; opacity: var(--opacity); }
+.focus-visible\:op-75:focus-visible { --opacity: 0.75; opacity: var(--opacity); }
+.focus-visible\:op-80:focus-visible { --opacity: 0.8; opacity: var(--opacity); }
+.focus-visible\:op-90:focus-visible { --opacity: 0.9; opacity: var(--opacity); }
+.focus-visible\:op-95:focus-visible { --opacity: 0.95; opacity: var(--opacity); }
+.focus-visible\:op-100:focus-visible { --opacity: 1; opacity: var(--opacity); }
+.focus-visible\:scale-0:focus-visible { --scale: 0; scale: var(--scale); }
+.focus-visible\:scale-50:focus-visible { --scale: .5; scale: var(--scale); }
+.focus-visible\:scale-75:focus-visible { --scale: .75; scale: var(--scale); }
+.focus-visible\:scale-90:focus-visible { --scale: .9; scale: var(--scale); }
+.focus-visible\:scale-95:focus-visible { --scale: .95; scale: var(--scale); }
+.focus-visible\:scale-100:focus-visible { --scale: 1; scale: var(--scale); }
+.focus-visible\:scale-105:focus-visible { --scale: 1.05; scale: var(--scale); }
+.focus-visible\:scale-110:focus-visible { --scale: 1.1; scale: var(--scale); }
+.focus-visible\:scale-125:focus-visible { --scale: 1.25; scale: var(--scale); }
+.focus-visible\:scale-150:focus-visible { --scale: 1.5; scale: var(--scale); }
+.focus-visible\:scale-200:focus-visible { --scale: 2; scale: var(--scale); }
+.focus-visible\:ow-0:focus-visible {
+  --outline-width: 0;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-visible\:ow-1:focus-visible {
+  --outline-width: 1px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-visible\:ow-2:focus-visible {
+  --outline-width: 2px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-visible\:ow-3:focus-visible {
+  --outline-width: 3px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-visible\:ow-4:focus-visible {
+  --outline-width: 4px;
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+.focus-visible\:ostyle-none:focus-visible { --outline-style: none; }
+.focus-visible\:ostyle-solid:focus-visible { --outline-style: solid; }
+.focus-visible\:ostyle-dashed:focus-visible { --outline-style: dashed; }
+.focus-visible\:ostyle-dotted:focus-visible { --outline-style: dotted; }
+.focus-visible\:ostyle-double:focus-visible { --outline-style: double; }
+.focus-visible\:oc-primary:focus-visible {
+  --outline-color: var(--clr-primary);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-secondary:focus-visible {
+  --outline-color: var(--clr-secondary);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-success:focus-visible {
+  --outline-color: var(--clr-success);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-danger:focus-visible {
+  --outline-color: var(--clr-danger);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-warning:focus-visible {
+  --outline-color: var(--clr-warning);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-info:focus-visible {
+  --outline-color: var(--clr-info);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-light:focus-visible {
+  --outline-color: var(--clr-light);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-dark:focus-visible {
+  --outline-color: var(--clr-dark);
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-transparent:focus-visible {
+  --outline-color: transparent;
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oc-current:focus-visible {
+  --outline-color: currentcolor;
+  outline-color: var(--outline-color);
+}
+.focus-visible\:oo-0:focus-visible { --outline-offset: 0; outline-offset: var(--outline-offset); }
+.focus-visible\:oo-1:focus-visible { --outline-offset: 1px; outline-offset: var(--outline-offset); }
+.focus-visible\:oo-2:focus-visible { --outline-offset: 2px; outline-offset: var(--outline-offset); }
+.focus-visible\:oo-4:focus-visible { --outline-offset: 4px; outline-offset: var(--outline-offset); }
+.focus-visible\:oo-8:focus-visible { --outline-offset: 8px; outline-offset: var(--outline-offset); }
+.focus-visible\:bw-0:focus-visible {
+  --border-width: 0;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bw-1:focus-visible {
+  --border-width: 1px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bw-2:focus-visible {
+  --border-width: 2px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bw-3:focus-visible {
+  --border-width: 3px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bw-4:focus-visible {
+  --border-width: 4px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bw-8:focus-visible {
+  --border-width: 8px;
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+}
+.focus-visible\:bt-0:focus-visible {
+  --border-top-width: 0;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bt-1:focus-visible {
+  --border-top-width: 1px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bt-2:focus-visible {
+  --border-top-width: 2px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bt-3:focus-visible {
+  --border-top-width: 3px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bt-4:focus-visible {
+  --border-top-width: 4px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bt-8:focus-visible {
+  --border-top-width: 8px;
+  border-top-width: var(--border-top-width);
+  border-top-style: var(--border-style);
+}
+.focus-visible\:bb-0:focus-visible {
+  --border-bottom-width: 0;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bb-1:focus-visible {
+  --border-bottom-width: 1px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bb-2:focus-visible {
+  --border-bottom-width: 2px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bb-3:focus-visible {
+  --border-bottom-width: 3px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bb-4:focus-visible {
+  --border-bottom-width: 4px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bb-8:focus-visible {
+  --border-bottom-width: 8px;
+  border-bottom-width: var(--border-bottom-width);
+  border-bottom-style: var(--border-style);
+}
+.focus-visible\:bs-0:focus-visible {
+  --border-start-width: 0;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:bs-1:focus-visible {
+  --border-start-width: 1px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:bs-2:focus-visible {
+  --border-start-width: 2px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:bs-3:focus-visible {
+  --border-start-width: 3px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:bs-4:focus-visible {
+  --border-start-width: 4px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:bs-8:focus-visible {
+  --border-start-width: 8px;
+  border-inline-start-width: var(--border-start-width);
+  border-inline-start-style: var(--border-style);
+}
+.focus-visible\:be-0:focus-visible {
+  --border-end-width: 0;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:be-1:focus-visible {
+  --border-end-width: 1px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:be-2:focus-visible {
+  --border-end-width: 2px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:be-3:focus-visible {
+  --border-end-width: 3px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:be-4:focus-visible {
+  --border-end-width: 4px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:be-8:focus-visible {
+  --border-end-width: 8px;
+  border-inline-end-width: var(--border-end-width);
+  border-inline-end-style: var(--border-style);
+}
+.focus-visible\:bstyle-none:focus-visible { --border-style: none; }
+.focus-visible\:bstyle-solid:focus-visible { --border-style: solid; }
+.focus-visible\:bstyle-dashed:focus-visible { --border-style: dashed; }
+.focus-visible\:bstyle-dotted:focus-visible { --border-style: dotted; }
+.focus-visible\:bstyle-double:focus-visible { --border-style: double; }
+.focus-visible\:bc-primary:focus-visible {
+  --border-color: var(--clr-primary);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-secondary:focus-visible {
+  --border-color: var(--clr-secondary);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-success:focus-visible {
+  --border-color: var(--clr-success);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-danger:focus-visible {
+  --border-color: var(--clr-danger);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-warning:focus-visible {
+  --border-color: var(--clr-warning);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-info:focus-visible { --border-color: var(--clr-info); border-color: var(--border-color); }
+.focus-visible\:bc-light:focus-visible {
+  --border-color: var(--clr-light);
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-dark:focus-visible { --border-color: var(--clr-dark); border-color: var(--border-color); }
+.focus-visible\:bc-transparent:focus-visible {
+  --border-color: transparent;
+  border-color: var(--border-color);
+}
+.focus-visible\:bc-current:focus-visible { --border-color: currentcolor; border-color: var(--border-color); }
+/* #endregion */

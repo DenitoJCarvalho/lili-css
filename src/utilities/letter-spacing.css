@@ -1,0 +1,22 @@
+/* #region Propriedades */
+@property --letter-spacing {
+  syntax: "normal | <length>";
+  inherits: false;
+  initial-value: normal;
+}
+
+/* #endregion */
+
+/* #region Letter spacing */
+:is(.letter-spacing, [class^="ls-"], [class*=" ls-"]) {
+  letter-spacing: var(--letter-spacing);
+}
+
+.ls-tighter { --letter-spacing: -0.05em }
+.ls-tight { --letter-spacing: -0.025em }
+.ls-normal { --letter-spacing: normal }
+.ls-wide { --letter-spacing: 0.025em }
+.ls-wider { --letter-spacing: 0.05em }
+.ls-widest { --letter-spacing: 0.1em }
+
+/* #endregion */

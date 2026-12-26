@@ -1,0 +1,113 @@
+/* ============================================================
+   Badges (inspirados nas diretrizes de badges do Material 3)
+   Prefixo: badge-
+
+   Dois tamanhos:
+     .badge        grande: mostra um numero ou texto curto ("3", "99+")
+     .badge-dot    pequeno: so uma bolinha de 0.375rem, sem texto
+
+   Solto (dentro de um item de lista, de um titulo...):
+     <span class="badge">24</span>
+
+   Sobre um icone ou botao (aponta para o canto de cima):
+     <span class="badge-anchor">
+       <svg>...</svg>
+       <span class="badge">3</span>          <!-- ou badge-dot -->
+     </span>
+
+   Cores (trocam so a cor de fundo): badge-primary, badge-secondary,
+   badge-success, badge-danger (padrao), badge-warning, badge-info.
+   Ajuste por variavel: style="--badge-bg: hotpink; --badge-fg: white"
+
+   Vazio some: <span class="badge"></span> nao aparece (nem ocupa
+   espaco); o .badge-dot continua aparecendo. Use para esconder o
+   contador quando chegar a zero.
+
+   Acessibilidade: um numero solto nao diz o que significa. Coloque o
+   sentido no elemento do icone/botao, por exemplo
+   <button aria-label="Caixa de entrada, 3 novas">...</button>, e
+   marque o badge com aria-hidden="true".
+   ============================================================ */
+
+/* #region Propriedades */
+@property --badge-bg {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: oklch(57.7% 0.245 27.325);
+}
+
+@property --badge-fg {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: oklch(100% 0 0);
+}
+/* #endregion */
+
+/* #region Badge */
+.badge {
+  --badge-bg: var(--clr-danger);
+  --badge-fg: oklch(100% 0 0);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-inline-size: 1rem;
+  block-size: 1rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--badge-bg);
+  color: var(--badge-fg);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge:empty:not(.badge-dot) {
+  display: none;
+}
+
+.badge-dot {
+  min-inline-size: 0.375rem;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  padding: 0;
+  border-radius: 0.1875rem;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+/* #endregion */
+
+/* #region Cores */
+.badge-primary   { --badge-bg: var(--clr-primary); }
+.badge-secondary { --badge-bg: var(--clr-secondary); }
+.badge-success   { --badge-bg: var(--clr-success); }
+.badge-danger    { --badge-bg: var(--clr-danger); }
+.badge-warning   { --badge-bg: var(--clr-warning); --badge-fg: var(--clr-dark); }
+.badge-info      { --badge-bg: var(--clr-info); }
+/* #endregion */
+
+/* #region Sobre um icone */
+.badge-anchor {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.badge-anchor > .badge {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inset-inline-start: calc(100% - 0.75rem);
+}
+
+.badge-anchor > .badge-dot {
+  inset-block-start: 0.125rem;
+  inset-inline-start: auto;
+  inset-inline-end: 0.125rem;
+}
+/* #endregion */

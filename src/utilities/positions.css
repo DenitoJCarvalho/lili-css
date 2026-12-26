@@ -1,0 +1,312 @@
+/* ============================================================
+   Positions: position, deslocamentos e z-index
+   Prefixos: pos-  ins-  insx-  insy-
+             off-top-  off-bottom-  off-start-  off-end-  z-
+
+   Os deslocamentos (ins-*, off-*) so funcionam em elementos
+   com position diferente de static. O z-index tambem, exceto
+   em itens de flex e grid.
+
+   Valores dos deslocamentos: 0, 1 a 17 (escala --space-*, de
+   variables/spacing.css), 50 (50%), 100 (100%) e auto.
+
+   ORDEM IMPORTA: ins-* (4 lados) vem antes de insx-/insy-, que
+   vem antes de off-*. Assim "ins-0 off-top-5" resulta em topo
+   com 5 e os outros lados com 0.
+
+   start e end sao logicos: viram esquerda/direita em idiomas
+   da esquerda para a direita, e o inverso nos da direita para
+   a esquerda.
+
+   O prefixo off-* (e nao top-*) evita colidir com classes de
+   componentes como "top-bar".
+   ============================================================ */
+
+/* #region Propriedades */
+@property --position {
+  syntax: "static | relative | absolute | fixed | sticky";
+  inherits: false;
+  initial-value: static;
+}
+
+@property --inset {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --inset-x {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --inset-y {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --offset-top {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --offset-bottom {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --offset-start {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --offset-end {
+  syntax: "<length-percentage> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --z-index {
+  syntax: "<integer> | auto";
+  inherits: false;
+  initial-value: auto;
+}
+
+/* #endregion */
+
+/* #region Position */
+:is(.position, [class^="pos-"], [class*=" pos-"]) {
+  position: var(--position);
+}
+
+.pos-static   { --position: static; }
+.pos-relative { --position: relative; }
+.pos-absolute { --position: absolute; }
+.pos-fixed    { --position: fixed; }
+.pos-sticky   { --position: sticky; }
+
+/* #endregion */
+
+/* #region Inset (4 lados) */
+:is(.inset, [class^="ins-"], [class*=" ins-"]) {
+  inset: var(--inset);
+}
+
+.ins-0    { --inset: 0; }
+.ins-1    { --inset: var(--space-1); }
+.ins-2    { --inset: var(--space-2); }
+.ins-3    { --inset: var(--space-3); }
+.ins-4    { --inset: var(--space-4); }
+.ins-5    { --inset: var(--space-5); }
+.ins-6    { --inset: var(--space-6); }
+.ins-7    { --inset: var(--space-7); }
+.ins-8    { --inset: var(--space-8); }
+.ins-9    { --inset: var(--space-9); }
+.ins-10   { --inset: var(--space-10); }
+.ins-11   { --inset: var(--space-11); }
+.ins-12   { --inset: var(--space-12); }
+.ins-13   { --inset: var(--space-13); }
+.ins-14   { --inset: var(--space-14); }
+.ins-15   { --inset: var(--space-15); }
+.ins-16   { --inset: var(--space-16); }
+.ins-17   { --inset: var(--space-17); }
+.ins-50   { --inset: 50%; }
+.ins-100  { --inset: 100%; }
+.ins-auto { --inset: auto; }
+
+/* #endregion */
+
+/* #region Inset-x (esquerda e direita) */
+:is(.inset-x, [class^="insx-"], [class*=" insx-"]) {
+  inset-inline: var(--inset-x);
+}
+
+.insx-0    { --inset-x: 0; }
+.insx-1    { --inset-x: var(--space-1); }
+.insx-2    { --inset-x: var(--space-2); }
+.insx-3    { --inset-x: var(--space-3); }
+.insx-4    { --inset-x: var(--space-4); }
+.insx-5    { --inset-x: var(--space-5); }
+.insx-6    { --inset-x: var(--space-6); }
+.insx-7    { --inset-x: var(--space-7); }
+.insx-8    { --inset-x: var(--space-8); }
+.insx-9    { --inset-x: var(--space-9); }
+.insx-10   { --inset-x: var(--space-10); }
+.insx-11   { --inset-x: var(--space-11); }
+.insx-12   { --inset-x: var(--space-12); }
+.insx-13   { --inset-x: var(--space-13); }
+.insx-14   { --inset-x: var(--space-14); }
+.insx-15   { --inset-x: var(--space-15); }
+.insx-16   { --inset-x: var(--space-16); }
+.insx-17   { --inset-x: var(--space-17); }
+.insx-50   { --inset-x: 50%; }
+.insx-100  { --inset-x: 100%; }
+.insx-auto { --inset-x: auto; }
+
+/* #endregion */
+
+/* #region Inset-y (topo e base) */
+:is(.inset-y, [class^="insy-"], [class*=" insy-"]) {
+  inset-block: var(--inset-y);
+}
+
+.insy-0    { --inset-y: 0; }
+.insy-1    { --inset-y: var(--space-1); }
+.insy-2    { --inset-y: var(--space-2); }
+.insy-3    { --inset-y: var(--space-3); }
+.insy-4    { --inset-y: var(--space-4); }
+.insy-5    { --inset-y: var(--space-5); }
+.insy-6    { --inset-y: var(--space-6); }
+.insy-7    { --inset-y: var(--space-7); }
+.insy-8    { --inset-y: var(--space-8); }
+.insy-9    { --inset-y: var(--space-9); }
+.insy-10   { --inset-y: var(--space-10); }
+.insy-11   { --inset-y: var(--space-11); }
+.insy-12   { --inset-y: var(--space-12); }
+.insy-13   { --inset-y: var(--space-13); }
+.insy-14   { --inset-y: var(--space-14); }
+.insy-15   { --inset-y: var(--space-15); }
+.insy-16   { --inset-y: var(--space-16); }
+.insy-17   { --inset-y: var(--space-17); }
+.insy-50   { --inset-y: 50%; }
+.insy-100  { --inset-y: 100%; }
+.insy-auto { --inset-y: auto; }
+
+/* #endregion */
+
+/* #region Offset-top */
+:is(.offset-top, [class^="off-top-"], [class*=" off-top-"]) {
+  top: var(--offset-top);
+}
+
+.off-top-0    { --offset-top: 0; }
+.off-top-1    { --offset-top: var(--space-1); }
+.off-top-2    { --offset-top: var(--space-2); }
+.off-top-3    { --offset-top: var(--space-3); }
+.off-top-4    { --offset-top: var(--space-4); }
+.off-top-5    { --offset-top: var(--space-5); }
+.off-top-6    { --offset-top: var(--space-6); }
+.off-top-7    { --offset-top: var(--space-7); }
+.off-top-8    { --offset-top: var(--space-8); }
+.off-top-9    { --offset-top: var(--space-9); }
+.off-top-10   { --offset-top: var(--space-10); }
+.off-top-11   { --offset-top: var(--space-11); }
+.off-top-12   { --offset-top: var(--space-12); }
+.off-top-13   { --offset-top: var(--space-13); }
+.off-top-14   { --offset-top: var(--space-14); }
+.off-top-15   { --offset-top: var(--space-15); }
+.off-top-16   { --offset-top: var(--space-16); }
+.off-top-17   { --offset-top: var(--space-17); }
+.off-top-50   { --offset-top: 50%; }
+.off-top-100  { --offset-top: 100%; }
+.off-top-auto { --offset-top: auto; }
+
+/* #endregion */
+
+/* #region Offset-bottom */
+:is(.offset-bottom, [class^="off-bottom-"], [class*=" off-bottom-"]) {
+  bottom: var(--offset-bottom);
+}
+
+.off-bottom-0    { --offset-bottom: 0; }
+.off-bottom-1    { --offset-bottom: var(--space-1); }
+.off-bottom-2    { --offset-bottom: var(--space-2); }
+.off-bottom-3    { --offset-bottom: var(--space-3); }
+.off-bottom-4    { --offset-bottom: var(--space-4); }
+.off-bottom-5    { --offset-bottom: var(--space-5); }
+.off-bottom-6    { --offset-bottom: var(--space-6); }
+.off-bottom-7    { --offset-bottom: var(--space-7); }
+.off-bottom-8    { --offset-bottom: var(--space-8); }
+.off-bottom-9    { --offset-bottom: var(--space-9); }
+.off-bottom-10   { --offset-bottom: var(--space-10); }
+.off-bottom-11   { --offset-bottom: var(--space-11); }
+.off-bottom-12   { --offset-bottom: var(--space-12); }
+.off-bottom-13   { --offset-bottom: var(--space-13); }
+.off-bottom-14   { --offset-bottom: var(--space-14); }
+.off-bottom-15   { --offset-bottom: var(--space-15); }
+.off-bottom-16   { --offset-bottom: var(--space-16); }
+.off-bottom-17   { --offset-bottom: var(--space-17); }
+.off-bottom-50   { --offset-bottom: 50%; }
+.off-bottom-100  { --offset-bottom: 100%; }
+.off-bottom-auto { --offset-bottom: auto; }
+
+/* #endregion */
+
+/* #region Offset-start */
+:is(.offset-start, [class^="off-start-"], [class*=" off-start-"]) {
+  inset-inline-start: var(--offset-start);
+}
+
+.off-start-0    { --offset-start: 0; }
+.off-start-1    { --offset-start: var(--space-1); }
+.off-start-2    { --offset-start: var(--space-2); }
+.off-start-3    { --offset-start: var(--space-3); }
+.off-start-4    { --offset-start: var(--space-4); }
+.off-start-5    { --offset-start: var(--space-5); }
+.off-start-6    { --offset-start: var(--space-6); }
+.off-start-7    { --offset-start: var(--space-7); }
+.off-start-8    { --offset-start: var(--space-8); }
+.off-start-9    { --offset-start: var(--space-9); }
+.off-start-10   { --offset-start: var(--space-10); }
+.off-start-11   { --offset-start: var(--space-11); }
+.off-start-12   { --offset-start: var(--space-12); }
+.off-start-13   { --offset-start: var(--space-13); }
+.off-start-14   { --offset-start: var(--space-14); }
+.off-start-15   { --offset-start: var(--space-15); }
+.off-start-16   { --offset-start: var(--space-16); }
+.off-start-17   { --offset-start: var(--space-17); }
+.off-start-50   { --offset-start: 50%; }
+.off-start-100  { --offset-start: 100%; }
+.off-start-auto { --offset-start: auto; }
+
+/* #endregion */
+
+/* #region Offset-end */
+:is(.offset-end, [class^="off-end-"], [class*=" off-end-"]) {
+  inset-inline-end: var(--offset-end);
+}
+
+.off-end-0    { --offset-end: 0; }
+.off-end-1    { --offset-end: var(--space-1); }
+.off-end-2    { --offset-end: var(--space-2); }
+.off-end-3    { --offset-end: var(--space-3); }
+.off-end-4    { --offset-end: var(--space-4); }
+.off-end-5    { --offset-end: var(--space-5); }
+.off-end-6    { --offset-end: var(--space-6); }
+.off-end-7    { --offset-end: var(--space-7); }
+.off-end-8    { --offset-end: var(--space-8); }
+.off-end-9    { --offset-end: var(--space-9); }
+.off-end-10   { --offset-end: var(--space-10); }
+.off-end-11   { --offset-end: var(--space-11); }
+.off-end-12   { --offset-end: var(--space-12); }
+.off-end-13   { --offset-end: var(--space-13); }
+.off-end-14   { --offset-end: var(--space-14); }
+.off-end-15   { --offset-end: var(--space-15); }
+.off-end-16   { --offset-end: var(--space-16); }
+.off-end-17   { --offset-end: var(--space-17); }
+.off-end-50   { --offset-end: 50%; }
+.off-end-100  { --offset-end: 100%; }
+.off-end-auto { --offset-end: auto; }
+
+/* #endregion */
+
+/* #region Z-index */
+:is(.z-index, [class^="z-"], [class*=" z-"]) {
+  z-index: var(--z-index);
+}
+
+.z-below { --z-index: -1; }
+.z-0     { --z-index: 0; }
+.z-10    { --z-index: 10; }
+.z-20    { --z-index: 20; }
+.z-30    { --z-index: 30; }
+.z-40    { --z-index: 40; }
+.z-50    { --z-index: 50; }
+.z-auto  { --z-index: auto; }
+
+/* #endregion */

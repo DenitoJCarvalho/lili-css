@@ -1,0 +1,41 @@
+/* ============================================================
+   Aspect-ratio: proporcao entre largura e altura
+   Prefixo: ar-
+
+   ar-auto, ar-square (1:1), ar-video (16:9), ar-21-9, ar-4-3,
+   ar-3-2, ar-3-4, ar-2-3, ar-9-16
+
+   Defina so UM lado (por exemplo w-100 ou um width) e a altura
+   sai da proporcao. Se largura E altura forem definidas, a
+   proporcao e ignorada. Em <img> e <video> ela vale como reserva
+   de espaco enquanto o arquivo carrega (evita o layout pular).
+
+   Proporcao propria: style="--aspect-ratio: 5 / 2".
+   O --aspect-ratio NAO e validado (syntax "*"): o @property nao
+   tem o tipo <ratio>. Valor invalido cai em auto.
+   ============================================================ */
+
+/* #region Propriedade */
+@property --aspect-ratio {
+  syntax: "*";
+  inherits: false;
+  initial-value: auto;
+}
+/* #endregion */
+
+/* #region Aspect-ratio */
+:is(.aspect-ratio, [class^="ar-"], [class*=" ar-"]) {
+  aspect-ratio: var(--aspect-ratio);
+}
+
+.ar-auto   { --aspect-ratio: auto; }
+.ar-square { --aspect-ratio: 1 / 1; }
+.ar-video  { --aspect-ratio: 16 / 9; }
+.ar-21-9   { --aspect-ratio: 21 / 9; }
+.ar-4-3    { --aspect-ratio: 4 / 3; }
+.ar-3-2    { --aspect-ratio: 3 / 2; }
+.ar-3-4    { --aspect-ratio: 3 / 4; }
+.ar-2-3    { --aspect-ratio: 2 / 3; }
+.ar-9-16   { --aspect-ratio: 9 / 16; }
+
+/* #endregion */

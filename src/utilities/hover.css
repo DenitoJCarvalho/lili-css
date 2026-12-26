@@ -1,0 +1,2365 @@
+/* ============================================================
+   Hover: classes que so valem com o mouse em cima
+   Prefixos: hover:  group-hover:
+
+   Escreva a classe normal com o prefixo na frente:
+     <button class="shadow-sm hover:shadow-lg hover:scale-105 trn-all">
+     <a class="op-100 hover:op-70">
+   O nome depois do "hover:" e o mesmo das classes normais (shadow-,
+   op-, tx-, ty-, rot-, scale-, ow-, ostyle-, oc-, oo-, bw-, bt-, bb-,
+   bs-, be-, bstyle-, bc-, rd-, rdt-, rdb-, rds-, rde-, blur-, bright-,
+   contrast-, gscale-, hue-, invert-, sat-, sepia-, dshadow-, bdf-).
+
+   - hover:X        vale quando o PROPRIO elemento esta com o mouse em cima.
+   - group-hover:X  vale quando o mouse esta em cima do PAI que tem a
+                    classe "group":
+                      <div class="group"> <img class="group-hover:op-50"> </div>
+
+   Cada classe carrega a declaracao junto e so age DENTRO do estado:
+   fora do hover o componente fica exatamente como era (um .card com
+   box-shadow proprio continua com ele). Por isso "hover:shadow-lg"
+   funciona sozinho, sem precisar de uma classe shadow- normal.
+
+   Precedencia: a classe de hover vence a classe normal, em qualquer
+   ordem no HTML. group-hover vence hover. Para suavizar, junte um
+   trn-* (ex.: trn-all, trn-dur-300): sem ele a mudanca e instantanea.
+
+   Tudo fica em @media (hover: hover): em telas de toque o :hover
+   "gruda" depois do toque, entao nelas esses estilos nao se aplicam.
+
+   Requisitos: carregue ANTES os arquivos base (shadows.css, opacity.css,
+   transforms.css, outlines.css, borders.css, filters.css, backdrop.css),
+   pois eles registram as variaveis (@property). Ordem no HTML:
+   base, hover.css, focus.css (o focus vence o hover).
+   Limites: filter e box-shadow sao uma propriedade so; no estado a classe
+   substitui o valor do componente, nao soma a ele.
+
+   CUIDADO com hover que desloca: se hover:tx-N ou hover:scale-N fizer o
+   elemento sair de debaixo do mouse, o hover termina, o elemento volta e
+   ele fica piscando. Aplique a classe num elemento maior que o movimento
+   ou use group-hover: (o mouse fica no pai, que nao se move).
+   ============================================================ 
+/* #region hover: */
+@media (hover: hover) {
+  .hover\:shadow-none:hover { --box-shadow: none; box-shadow: var(--box-shadow); }
+  .hover\:shadow-xs:hover { --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); box-shadow: var(--box-shadow); }
+  .hover\:shadow-sm:hover {
+    --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:shadow-md:hover {
+    --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:shadow-lg:hover {
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:shadow-xl:hover {
+    --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:shadow-2xl:hover {
+    --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:shadow-inner:hover {
+    --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+    box-shadow: var(--box-shadow);
+  }
+  .hover\:op-0:hover { --opacity: 0; opacity: var(--opacity); }
+  .hover\:op-5:hover { --opacity: 0.05; opacity: var(--opacity); }
+  .hover\:op-10:hover { --opacity: 0.1; opacity: var(--opacity); }
+  .hover\:op-20:hover { --opacity: 0.2; opacity: var(--opacity); }
+  .hover\:op-25:hover { --opacity: 0.25; opacity: var(--opacity); }
+  .hover\:op-30:hover { --opacity: 0.3; opacity: var(--opacity); }
+  .hover\:op-40:hover { --opacity: 0.4; opacity: var(--opacity); }
+  .hover\:op-50:hover { --opacity: 0.5; opacity: var(--opacity); }
+  .hover\:op-60:hover { --opacity: 0.6; opacity: var(--opacity); }
+  .hover\:op-70:hover { --opacity: 0.7; opacity: var(--opacity); }
+  .hover\:op-75:hover { --opacity: 0.75; opacity: var(--opacity); }
+  .hover\:op-80:hover { --opacity: 0.8; opacity: var(--opacity); }
+  .hover\:op-90:hover { --opacity: 0.9; opacity: var(--opacity); }
+  .hover\:op-95:hover { --opacity: 0.95; opacity: var(--opacity); }
+  .hover\:op-100:hover { --opacity: 1; opacity: var(--opacity); }
+  .hover\:tx-0:hover { --translate-x: var(--space-0); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-1:hover { --translate-x: var(--space-1); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-2:hover { --translate-x: var(--space-2); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-3:hover { --translate-x: var(--space-3); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-4:hover { --translate-x: var(--space-4); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-5:hover { --translate-x: var(--space-5); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-6:hover { --translate-x: var(--space-6); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-7:hover { --translate-x: var(--space-7); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-8:hover { --translate-x: var(--space-8); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-9:hover { --translate-x: var(--space-9); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-10:hover { --translate-x: var(--space-10); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-11:hover { --translate-x: var(--space-11); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-12:hover { --translate-x: var(--space-12); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-13:hover { --translate-x: var(--space-13); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-14:hover { --translate-x: var(--space-14); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-15:hover { --translate-x: var(--space-15); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-16:hover { --translate-x: var(--space-16); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-17:hover { --translate-x: var(--space-17); translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-n1:hover {
+    --translate-x: calc(var(--space-1) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n2:hover {
+    --translate-x: calc(var(--space-2) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n3:hover {
+    --translate-x: calc(var(--space-3) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n4:hover {
+    --translate-x: calc(var(--space-4) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n5:hover {
+    --translate-x: calc(var(--space-5) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n6:hover {
+    --translate-x: calc(var(--space-6) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n7:hover {
+    --translate-x: calc(var(--space-7) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n8:hover {
+    --translate-x: calc(var(--space-8) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n9:hover {
+    --translate-x: calc(var(--space-9) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n10:hover {
+    --translate-x: calc(var(--space-10) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n11:hover {
+    --translate-x: calc(var(--space-11) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n12:hover {
+    --translate-x: calc(var(--space-12) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n13:hover {
+    --translate-x: calc(var(--space-13) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n14:hover {
+    --translate-x: calc(var(--space-14) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n15:hover {
+    --translate-x: calc(var(--space-15) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n16:hover {
+    --translate-x: calc(var(--space-16) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-n17:hover {
+    --translate-x: calc(var(--space-17) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:tx-50:hover { --translate-x: 50%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-100:hover { --translate-x: 100%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-n50:hover { --translate-x: -50%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:tx-n100:hover { --translate-x: -100%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-0:hover { --translate-y: var(--space-0); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-1:hover { --translate-y: var(--space-1); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-2:hover { --translate-y: var(--space-2); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-3:hover { --translate-y: var(--space-3); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-4:hover { --translate-y: var(--space-4); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-5:hover { --translate-y: var(--space-5); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-6:hover { --translate-y: var(--space-6); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-7:hover { --translate-y: var(--space-7); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-8:hover { --translate-y: var(--space-8); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-9:hover { --translate-y: var(--space-9); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-10:hover { --translate-y: var(--space-10); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-11:hover { --translate-y: var(--space-11); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-12:hover { --translate-y: var(--space-12); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-13:hover { --translate-y: var(--space-13); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-14:hover { --translate-y: var(--space-14); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-15:hover { --translate-y: var(--space-15); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-16:hover { --translate-y: var(--space-16); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-17:hover { --translate-y: var(--space-17); translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-n1:hover {
+    --translate-y: calc(var(--space-1) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n2:hover {
+    --translate-y: calc(var(--space-2) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n3:hover {
+    --translate-y: calc(var(--space-3) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n4:hover {
+    --translate-y: calc(var(--space-4) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n5:hover {
+    --translate-y: calc(var(--space-5) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n6:hover {
+    --translate-y: calc(var(--space-6) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n7:hover {
+    --translate-y: calc(var(--space-7) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n8:hover {
+    --translate-y: calc(var(--space-8) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n9:hover {
+    --translate-y: calc(var(--space-9) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n10:hover {
+    --translate-y: calc(var(--space-10) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n11:hover {
+    --translate-y: calc(var(--space-11) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n12:hover {
+    --translate-y: calc(var(--space-12) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n13:hover {
+    --translate-y: calc(var(--space-13) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n14:hover {
+    --translate-y: calc(var(--space-14) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n15:hover {
+    --translate-y: calc(var(--space-15) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n16:hover {
+    --translate-y: calc(var(--space-16) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-n17:hover {
+    --translate-y: calc(var(--space-17) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .hover\:ty-50:hover { --translate-y: 50%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-100:hover { --translate-y: 100%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-n50:hover { --translate-y: -50%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:ty-n100:hover { --translate-y: -100%; translate: var(--translate-x) var(--translate-y); }
+  .hover\:rot-0:hover { --rotate: 0deg; rotate: var(--rotate); }
+  .hover\:rot-45:hover { --rotate: 45deg; rotate: var(--rotate); }
+  .hover\:rot-90:hover { --rotate: 90deg; rotate: var(--rotate); }
+  .hover\:rot-180:hover { --rotate: 180deg; rotate: var(--rotate); }
+  .hover\:rot-270:hover { --rotate: 270deg; rotate: var(--rotate); }
+  .hover\:rot-n45:hover { --rotate: -45deg; rotate: var(--rotate); }
+  .hover\:rot-n90:hover { --rotate: -90deg; rotate: var(--rotate); }
+  .hover\:scale-0:hover { --scale: 0; scale: var(--scale); }
+  .hover\:scale-50:hover { --scale: .5; scale: var(--scale); }
+  .hover\:scale-75:hover { --scale: .75; scale: var(--scale); }
+  .hover\:scale-90:hover { --scale: .9; scale: var(--scale); }
+  .hover\:scale-95:hover { --scale: .95; scale: var(--scale); }
+  .hover\:scale-100:hover { --scale: 1; scale: var(--scale); }
+  .hover\:scale-105:hover { --scale: 1.05; scale: var(--scale); }
+  .hover\:scale-110:hover { --scale: 1.1; scale: var(--scale); }
+  .hover\:scale-125:hover { --scale: 1.25; scale: var(--scale); }
+  .hover\:scale-150:hover { --scale: 1.5; scale: var(--scale); }
+  .hover\:scale-200:hover { --scale: 2; scale: var(--scale); }
+  .hover\:ow-0:hover {
+    --outline-width: 0;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .hover\:ow-1:hover {
+    --outline-width: 1px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .hover\:ow-2:hover {
+    --outline-width: 2px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .hover\:ow-3:hover {
+    --outline-width: 3px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .hover\:ow-4:hover {
+    --outline-width: 4px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .hover\:ostyle-none:hover { --outline-style: none; }
+  .hover\:ostyle-solid:hover { --outline-style: solid; }
+  .hover\:ostyle-dashed:hover { --outline-style: dashed; }
+  .hover\:ostyle-dotted:hover { --outline-style: dotted; }
+  .hover\:ostyle-double:hover { --outline-style: double; }
+  .hover\:oc-primary:hover { --outline-color: var(--clr-primary); outline-color: var(--outline-color); }
+  .hover\:oc-secondary:hover { --outline-color: var(--clr-secondary); outline-color: var(--outline-color); }
+  .hover\:oc-success:hover { --outline-color: var(--clr-success); outline-color: var(--outline-color); }
+  .hover\:oc-danger:hover { --outline-color: var(--clr-danger); outline-color: var(--outline-color); }
+  .hover\:oc-warning:hover { --outline-color: var(--clr-warning); outline-color: var(--outline-color); }
+  .hover\:oc-info:hover { --outline-color: var(--clr-info); outline-color: var(--outline-color); }
+  .hover\:oc-light:hover { --outline-color: var(--clr-light); outline-color: var(--outline-color); }
+  .hover\:oc-dark:hover { --outline-color: var(--clr-dark); outline-color: var(--outline-color); }
+  .hover\:oc-transparent:hover { --outline-color: transparent; outline-color: var(--outline-color); }
+  .hover\:oc-current:hover { --outline-color: currentcolor; outline-color: var(--outline-color); }
+  .hover\:oo-0:hover { --outline-offset: 0; outline-offset: var(--outline-offset); }
+  .hover\:oo-1:hover { --outline-offset: 1px; outline-offset: var(--outline-offset); }
+  .hover\:oo-2:hover { --outline-offset: 2px; outline-offset: var(--outline-offset); }
+  .hover\:oo-4:hover { --outline-offset: 4px; outline-offset: var(--outline-offset); }
+  .hover\:oo-8:hover { --outline-offset: 8px; outline-offset: var(--outline-offset); }
+  .hover\:bw-0:hover {
+    --border-width: 0;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bw-1:hover {
+    --border-width: 1px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bw-2:hover {
+    --border-width: 2px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bw-3:hover {
+    --border-width: 3px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bw-4:hover {
+    --border-width: 4px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bw-8:hover {
+    --border-width: 8px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .hover\:bt-0:hover {
+    --border-top-width: 0;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bt-1:hover {
+    --border-top-width: 1px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bt-2:hover {
+    --border-top-width: 2px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bt-3:hover {
+    --border-top-width: 3px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bt-4:hover {
+    --border-top-width: 4px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bt-8:hover {
+    --border-top-width: 8px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .hover\:bb-0:hover {
+    --border-bottom-width: 0;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bb-1:hover {
+    --border-bottom-width: 1px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bb-2:hover {
+    --border-bottom-width: 2px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bb-3:hover {
+    --border-bottom-width: 3px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bb-4:hover {
+    --border-bottom-width: 4px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bb-8:hover {
+    --border-bottom-width: 8px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .hover\:bs-0:hover {
+    --border-start-width: 0;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:bs-1:hover {
+    --border-start-width: 1px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:bs-2:hover {
+    --border-start-width: 2px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:bs-3:hover {
+    --border-start-width: 3px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:bs-4:hover {
+    --border-start-width: 4px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:bs-8:hover {
+    --border-start-width: 8px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .hover\:be-0:hover {
+    --border-end-width: 0;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:be-1:hover {
+    --border-end-width: 1px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:be-2:hover {
+    --border-end-width: 2px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:be-3:hover {
+    --border-end-width: 3px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:be-4:hover {
+    --border-end-width: 4px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:be-8:hover {
+    --border-end-width: 8px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .hover\:bstyle-none:hover { --border-style: none; }
+  .hover\:bstyle-solid:hover { --border-style: solid; }
+  .hover\:bstyle-dashed:hover { --border-style: dashed; }
+  .hover\:bstyle-dotted:hover { --border-style: dotted; }
+  .hover\:bstyle-double:hover { --border-style: double; }
+  .hover\:bc-primary:hover { --border-color: var(--clr-primary); border-color: var(--border-color); }
+  .hover\:bc-secondary:hover { --border-color: var(--clr-secondary); border-color: var(--border-color); }
+  .hover\:bc-success:hover { --border-color: var(--clr-success); border-color: var(--border-color); }
+  .hover\:bc-danger:hover { --border-color: var(--clr-danger); border-color: var(--border-color); }
+  .hover\:bc-warning:hover { --border-color: var(--clr-warning); border-color: var(--border-color); }
+  .hover\:bc-info:hover { --border-color: var(--clr-info); border-color: var(--border-color); }
+  .hover\:bc-light:hover { --border-color: var(--clr-light); border-color: var(--border-color); }
+  .hover\:bc-dark:hover { --border-color: var(--clr-dark); border-color: var(--border-color); }
+  .hover\:bc-transparent:hover { --border-color: transparent; border-color: var(--border-color); }
+  .hover\:bc-current:hover { --border-color: currentcolor; border-color: var(--border-color); }
+  .hover\:rd-0:hover { --border-radius: 0; border-radius: var(--border-radius); }
+  .hover\:rd-sm:hover { --border-radius: .25rem; border-radius: var(--border-radius); }
+  .hover\:rd-md:hover { --border-radius: .5rem; border-radius: var(--border-radius); }
+  .hover\:rd-lg:hover { --border-radius: 1rem; border-radius: var(--border-radius); }
+  .hover\:rd-xl:hover { --border-radius: 1.5rem; border-radius: var(--border-radius); }
+  .hover\:rd-full:hover { --border-radius: 9999px; border-radius: var(--border-radius); }
+  .hover\:rd-circle:hover { --border-radius: 50%; border-radius: var(--border-radius); }
+  .hover\:rdt-0:hover {
+    --radius-top: 0;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-sm:hover {
+    --radius-top: .25rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-md:hover {
+    --radius-top: .5rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-lg:hover {
+    --radius-top: 1rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-xl:hover {
+    --radius-top: 1.5rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-full:hover {
+    --radius-top: 9999px;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdt-circle:hover {
+    --radius-top: 50%;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .hover\:rdb-0:hover {
+    --radius-bottom: 0;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-sm:hover {
+    --radius-bottom: .25rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-md:hover {
+    --radius-bottom: .5rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-lg:hover {
+    --radius-bottom: 1rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-xl:hover {
+    --radius-bottom: 1.5rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-full:hover {
+    --radius-bottom: 9999px;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rdb-circle:hover {
+    --radius-bottom: 50%;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .hover\:rds-0:hover {
+    --radius-start: 0;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-sm:hover {
+    --radius-start: .25rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-md:hover {
+    --radius-start: .5rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-lg:hover {
+    --radius-start: 1rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-xl:hover {
+    --radius-start: 1.5rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-full:hover {
+    --radius-start: 9999px;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rds-circle:hover {
+    --radius-start: 50%;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .hover\:rde-0:hover {
+    --radius-end: 0;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-sm:hover {
+    --radius-end: .25rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-md:hover {
+    --radius-end: .5rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-lg:hover {
+    --radius-end: 1rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-xl:hover {
+    --radius-end: 1.5rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-full:hover {
+    --radius-end: 9999px;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:rde-circle:hover {
+    --radius-end: 50%;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .hover\:blur-0:hover {
+    --blur: 0px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-1:hover {
+    --blur: 1px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-2:hover {
+    --blur: 2px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-4:hover {
+    --blur: 4px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-8:hover {
+    --blur: 8px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-12:hover {
+    --blur: 12px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-16:hover {
+    --blur: 16px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-24:hover {
+    --blur: 24px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-32:hover {
+    --blur: 32px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-48:hover {
+    --blur: 48px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:blur-64:hover {
+    --blur: 64px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-0:hover {
+    --brightness: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-50:hover {
+    --brightness: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-75:hover {
+    --brightness: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-90:hover {
+    --brightness: 0.9;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-95:hover {
+    --brightness: 0.95;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-100:hover {
+    --brightness: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-105:hover {
+    --brightness: 1.05;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-110:hover {
+    --brightness: 1.1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-125:hover {
+    --brightness: 1.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-150:hover {
+    --brightness: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bright-200:hover {
+    --brightness: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-0:hover {
+    --contrast: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-50:hover {
+    --contrast: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-75:hover {
+    --contrast: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-100:hover {
+    --contrast: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-125:hover {
+    --contrast: 1.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-150:hover {
+    --contrast: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:contrast-200:hover {
+    --contrast: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:gscale-0:hover {
+    --grayscale: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:gscale-25:hover {
+    --grayscale: 0.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:gscale-50:hover {
+    --grayscale: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:gscale-75:hover {
+    --grayscale: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:gscale-100:hover {
+    --grayscale: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-0:hover {
+    --hue-rotate: 0deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-15:hover {
+    --hue-rotate: 15deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-30:hover {
+    --hue-rotate: 30deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-60:hover {
+    --hue-rotate: 60deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-90:hover {
+    --hue-rotate: 90deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:hue-180:hover {
+    --hue-rotate: 180deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:invert-0:hover {
+    --invert: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:invert-50:hover {
+    --invert: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:invert-100:hover {
+    --invert: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sat-0:hover {
+    --saturate: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sat-50:hover {
+    --saturate: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sat-100:hover {
+    --saturate: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sat-150:hover {
+    --saturate: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sat-200:hover {
+    --saturate: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sepia-0:hover {
+    --sepia: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sepia-50:hover {
+    --sepia: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:sepia-100:hover {
+    --sepia: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:dshadow-none:hover {
+    --drop-shadow: 0 0 0 transparent;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:dshadow-sm:hover {
+    --drop-shadow: 0 1px 1px rgb(0 0 0 / 0.05);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:dshadow-md:hover {
+    --drop-shadow: 0 4px 3px rgb(0 0 0 / 0.07);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:dshadow-lg:hover {
+    --drop-shadow: 0 10px 8px rgb(0 0 0 / 0.04);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:dshadow-xl:hover {
+    --drop-shadow: 0 20px 13px rgb(0 0 0 / 0.03);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .hover\:bdf-blur-0:hover {
+    --backdrop-blur: 0px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-1:hover {
+    --backdrop-blur: 1px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-2:hover {
+    --backdrop-blur: 2px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-4:hover {
+    --backdrop-blur: 4px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-8:hover {
+    --backdrop-blur: 8px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-12:hover {
+    --backdrop-blur: 12px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-16:hover {
+    --backdrop-blur: 16px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-24:hover {
+    --backdrop-blur: 24px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-32:hover {
+    --backdrop-blur: 32px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-48:hover {
+    --backdrop-blur: 48px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-blur-64:hover {
+    --backdrop-blur: 64px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-0:hover {
+    --backdrop-brightness: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-50:hover {
+    --backdrop-brightness: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-75:hover {
+    --backdrop-brightness: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-90:hover {
+    --backdrop-brightness: 0.9;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-95:hover {
+    --backdrop-brightness: 0.95;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-100:hover {
+    --backdrop-brightness: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-105:hover {
+    --backdrop-brightness: 1.05;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-110:hover {
+    --backdrop-brightness: 1.1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-125:hover {
+    --backdrop-brightness: 1.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-150:hover {
+    --backdrop-brightness: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-bright-200:hover {
+    --backdrop-brightness: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-0:hover {
+    --backdrop-contrast: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-50:hover {
+    --backdrop-contrast: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-75:hover {
+    --backdrop-contrast: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-100:hover {
+    --backdrop-contrast: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-125:hover {
+    --backdrop-contrast: 1.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-150:hover {
+    --backdrop-contrast: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-contrast-200:hover {
+    --backdrop-contrast: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-gscale-0:hover {
+    --backdrop-grayscale: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-gscale-25:hover {
+    --backdrop-grayscale: 0.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-gscale-50:hover {
+    --backdrop-grayscale: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-gscale-75:hover {
+    --backdrop-grayscale: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-gscale-100:hover {
+    --backdrop-grayscale: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-0:hover {
+    --backdrop-hue-rotate: 0deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-15:hover {
+    --backdrop-hue-rotate: 15deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-30:hover {
+    --backdrop-hue-rotate: 30deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-60:hover {
+    --backdrop-hue-rotate: 60deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-90:hover {
+    --backdrop-hue-rotate: 90deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-hue-180:hover {
+    --backdrop-hue-rotate: 180deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-invert-0:hover {
+    --backdrop-invert: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-invert-50:hover {
+    --backdrop-invert: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-invert-100:hover {
+    --backdrop-invert: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sat-0:hover {
+    --backdrop-saturate: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sat-50:hover {
+    --backdrop-saturate: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sat-100:hover {
+    --backdrop-saturate: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sat-150:hover {
+    --backdrop-saturate: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sat-200:hover {
+    --backdrop-saturate: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sepia-0:hover {
+    --backdrop-sepia: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sepia-50:hover {
+    --backdrop-sepia: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .hover\:bdf-sepia-100:hover {
+    --backdrop-sepia: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+}
+/* #endregion */
+
+/* #region group-hover: */
+@media (hover: hover) {
+  .group:hover .group-hover\:shadow-none { --box-shadow: none; box-shadow: var(--box-shadow); }
+  .group:hover .group-hover\:shadow-xs {
+    --box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-sm {
+    --box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-md {
+    --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-lg {
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-xl {
+    --box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-2xl {
+    --box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:shadow-inner {
+    --box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+    box-shadow: var(--box-shadow);
+  }
+  .group:hover .group-hover\:op-0 { --opacity: 0; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-5 { --opacity: 0.05; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-10 { --opacity: 0.1; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-20 { --opacity: 0.2; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-25 { --opacity: 0.25; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-30 { --opacity: 0.3; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-40 { --opacity: 0.4; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-50 { --opacity: 0.5; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-60 { --opacity: 0.6; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-70 { --opacity: 0.7; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-75 { --opacity: 0.75; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-80 { --opacity: 0.8; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-90 { --opacity: 0.9; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-95 { --opacity: 0.95; opacity: var(--opacity); }
+  .group:hover .group-hover\:op-100 { --opacity: 1; opacity: var(--opacity); }
+  .group:hover .group-hover\:tx-0 {
+    --translate-x: var(--space-0);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-1 {
+    --translate-x: var(--space-1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-2 {
+    --translate-x: var(--space-2);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-3 {
+    --translate-x: var(--space-3);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-4 {
+    --translate-x: var(--space-4);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-5 {
+    --translate-x: var(--space-5);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-6 {
+    --translate-x: var(--space-6);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-7 {
+    --translate-x: var(--space-7);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-8 {
+    --translate-x: var(--space-8);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-9 {
+    --translate-x: var(--space-9);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-10 {
+    --translate-x: var(--space-10);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-11 {
+    --translate-x: var(--space-11);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-12 {
+    --translate-x: var(--space-12);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-13 {
+    --translate-x: var(--space-13);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-14 {
+    --translate-x: var(--space-14);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-15 {
+    --translate-x: var(--space-15);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-16 {
+    --translate-x: var(--space-16);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-17 {
+    --translate-x: var(--space-17);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n1 {
+    --translate-x: calc(var(--space-1) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n2 {
+    --translate-x: calc(var(--space-2) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n3 {
+    --translate-x: calc(var(--space-3) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n4 {
+    --translate-x: calc(var(--space-4) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n5 {
+    --translate-x: calc(var(--space-5) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n6 {
+    --translate-x: calc(var(--space-6) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n7 {
+    --translate-x: calc(var(--space-7) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n8 {
+    --translate-x: calc(var(--space-8) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n9 {
+    --translate-x: calc(var(--space-9) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n10 {
+    --translate-x: calc(var(--space-10) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n11 {
+    --translate-x: calc(var(--space-11) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n12 {
+    --translate-x: calc(var(--space-12) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n13 {
+    --translate-x: calc(var(--space-13) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n14 {
+    --translate-x: calc(var(--space-14) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n15 {
+    --translate-x: calc(var(--space-15) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n16 {
+    --translate-x: calc(var(--space-16) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-n17 {
+    --translate-x: calc(var(--space-17) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:tx-50 { --translate-x: 50%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:tx-100 { --translate-x: 100%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:tx-n50 { --translate-x: -50%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:tx-n100 {
+    --translate-x: -100%;
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-0 {
+    --translate-y: var(--space-0);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-1 {
+    --translate-y: var(--space-1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-2 {
+    --translate-y: var(--space-2);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-3 {
+    --translate-y: var(--space-3);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-4 {
+    --translate-y: var(--space-4);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-5 {
+    --translate-y: var(--space-5);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-6 {
+    --translate-y: var(--space-6);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-7 {
+    --translate-y: var(--space-7);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-8 {
+    --translate-y: var(--space-8);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-9 {
+    --translate-y: var(--space-9);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-10 {
+    --translate-y: var(--space-10);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-11 {
+    --translate-y: var(--space-11);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-12 {
+    --translate-y: var(--space-12);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-13 {
+    --translate-y: var(--space-13);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-14 {
+    --translate-y: var(--space-14);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-15 {
+    --translate-y: var(--space-15);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-16 {
+    --translate-y: var(--space-16);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-17 {
+    --translate-y: var(--space-17);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n1 {
+    --translate-y: calc(var(--space-1) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n2 {
+    --translate-y: calc(var(--space-2) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n3 {
+    --translate-y: calc(var(--space-3) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n4 {
+    --translate-y: calc(var(--space-4) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n5 {
+    --translate-y: calc(var(--space-5) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n6 {
+    --translate-y: calc(var(--space-6) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n7 {
+    --translate-y: calc(var(--space-7) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n8 {
+    --translate-y: calc(var(--space-8) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n9 {
+    --translate-y: calc(var(--space-9) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n10 {
+    --translate-y: calc(var(--space-10) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n11 {
+    --translate-y: calc(var(--space-11) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n12 {
+    --translate-y: calc(var(--space-12) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n13 {
+    --translate-y: calc(var(--space-13) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n14 {
+    --translate-y: calc(var(--space-14) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n15 {
+    --translate-y: calc(var(--space-15) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n16 {
+    --translate-y: calc(var(--space-16) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-n17 {
+    --translate-y: calc(var(--space-17) * -1);
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:ty-50 { --translate-y: 50%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:ty-100 { --translate-y: 100%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:ty-n50 { --translate-y: -50%; translate: var(--translate-x) var(--translate-y); }
+  .group:hover .group-hover\:ty-n100 {
+    --translate-y: -100%;
+    translate: var(--translate-x) var(--translate-y);
+  }
+  .group:hover .group-hover\:rot-0 { --rotate: 0deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-45 { --rotate: 45deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-90 { --rotate: 90deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-180 { --rotate: 180deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-270 { --rotate: 270deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-n45 { --rotate: -45deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:rot-n90 { --rotate: -90deg; rotate: var(--rotate); }
+  .group:hover .group-hover\:scale-0 { --scale: 0; scale: var(--scale); }
+  .group:hover .group-hover\:scale-50 { --scale: .5; scale: var(--scale); }
+  .group:hover .group-hover\:scale-75 { --scale: .75; scale: var(--scale); }
+  .group:hover .group-hover\:scale-90 { --scale: .9; scale: var(--scale); }
+  .group:hover .group-hover\:scale-95 { --scale: .95; scale: var(--scale); }
+  .group:hover .group-hover\:scale-100 { --scale: 1; scale: var(--scale); }
+  .group:hover .group-hover\:scale-105 { --scale: 1.05; scale: var(--scale); }
+  .group:hover .group-hover\:scale-110 { --scale: 1.1; scale: var(--scale); }
+  .group:hover .group-hover\:scale-125 { --scale: 1.25; scale: var(--scale); }
+  .group:hover .group-hover\:scale-150 { --scale: 1.5; scale: var(--scale); }
+  .group:hover .group-hover\:scale-200 { --scale: 2; scale: var(--scale); }
+  .group:hover .group-hover\:ow-0 {
+    --outline-width: 0;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .group:hover .group-hover\:ow-1 {
+    --outline-width: 1px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .group:hover .group-hover\:ow-2 {
+    --outline-width: 2px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .group:hover .group-hover\:ow-3 {
+    --outline-width: 3px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .group:hover .group-hover\:ow-4 {
+    --outline-width: 4px;
+    outline-width: var(--outline-width);
+    outline-style: var(--outline-style);
+  }
+  .group:hover .group-hover\:ostyle-none { --outline-style: none; }
+  .group:hover .group-hover\:ostyle-solid { --outline-style: solid; }
+  .group:hover .group-hover\:ostyle-dashed { --outline-style: dashed; }
+  .group:hover .group-hover\:ostyle-dotted { --outline-style: dotted; }
+  .group:hover .group-hover\:ostyle-double { --outline-style: double; }
+  .group:hover .group-hover\:oc-primary {
+    --outline-color: var(--clr-primary);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-secondary {
+    --outline-color: var(--clr-secondary);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-success {
+    --outline-color: var(--clr-success);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-danger {
+    --outline-color: var(--clr-danger);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-warning {
+    --outline-color: var(--clr-warning);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-info {
+    --outline-color: var(--clr-info);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-light {
+    --outline-color: var(--clr-light);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-dark {
+    --outline-color: var(--clr-dark);
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-transparent {
+    --outline-color: transparent;
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oc-current {
+    --outline-color: currentcolor;
+    outline-color: var(--outline-color);
+  }
+  .group:hover .group-hover\:oo-0 { --outline-offset: 0; outline-offset: var(--outline-offset); }
+  .group:hover .group-hover\:oo-1 { --outline-offset: 1px; outline-offset: var(--outline-offset); }
+  .group:hover .group-hover\:oo-2 { --outline-offset: 2px; outline-offset: var(--outline-offset); }
+  .group:hover .group-hover\:oo-4 { --outline-offset: 4px; outline-offset: var(--outline-offset); }
+  .group:hover .group-hover\:oo-8 { --outline-offset: 8px; outline-offset: var(--outline-offset); }
+  .group:hover .group-hover\:bw-0 {
+    --border-width: 0;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bw-1 {
+    --border-width: 1px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bw-2 {
+    --border-width: 2px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bw-3 {
+    --border-width: 3px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bw-4 {
+    --border-width: 4px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bw-8 {
+    --border-width: 8px;
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-0 {
+    --border-top-width: 0;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-1 {
+    --border-top-width: 1px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-2 {
+    --border-top-width: 2px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-3 {
+    --border-top-width: 3px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-4 {
+    --border-top-width: 4px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bt-8 {
+    --border-top-width: 8px;
+    border-top-width: var(--border-top-width);
+    border-top-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-0 {
+    --border-bottom-width: 0;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-1 {
+    --border-bottom-width: 1px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-2 {
+    --border-bottom-width: 2px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-3 {
+    --border-bottom-width: 3px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-4 {
+    --border-bottom-width: 4px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bb-8 {
+    --border-bottom-width: 8px;
+    border-bottom-width: var(--border-bottom-width);
+    border-bottom-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-0 {
+    --border-start-width: 0;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-1 {
+    --border-start-width: 1px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-2 {
+    --border-start-width: 2px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-3 {
+    --border-start-width: 3px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-4 {
+    --border-start-width: 4px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bs-8 {
+    --border-start-width: 8px;
+    border-inline-start-width: var(--border-start-width);
+    border-inline-start-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-0 {
+    --border-end-width: 0;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-1 {
+    --border-end-width: 1px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-2 {
+    --border-end-width: 2px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-3 {
+    --border-end-width: 3px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-4 {
+    --border-end-width: 4px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:be-8 {
+    --border-end-width: 8px;
+    border-inline-end-width: var(--border-end-width);
+    border-inline-end-style: var(--border-style);
+  }
+  .group:hover .group-hover\:bstyle-none { --border-style: none; }
+  .group:hover .group-hover\:bstyle-solid { --border-style: solid; }
+  .group:hover .group-hover\:bstyle-dashed { --border-style: dashed; }
+  .group:hover .group-hover\:bstyle-dotted { --border-style: dotted; }
+  .group:hover .group-hover\:bstyle-double { --border-style: double; }
+  .group:hover .group-hover\:bc-primary {
+    --border-color: var(--clr-primary);
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-secondary {
+    --border-color: var(--clr-secondary);
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-success {
+    --border-color: var(--clr-success);
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-danger {
+    --border-color: var(--clr-danger);
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-warning {
+    --border-color: var(--clr-warning);
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-info { --border-color: var(--clr-info); border-color: var(--border-color); }
+  .group:hover .group-hover\:bc-light { --border-color: var(--clr-light); border-color: var(--border-color); }
+  .group:hover .group-hover\:bc-dark { --border-color: var(--clr-dark); border-color: var(--border-color); }
+  .group:hover .group-hover\:bc-transparent {
+    --border-color: transparent;
+    border-color: var(--border-color);
+  }
+  .group:hover .group-hover\:bc-current { --border-color: currentcolor; border-color: var(--border-color); }
+  .group:hover .group-hover\:rd-0 { --border-radius: 0; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-sm { --border-radius: .25rem; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-md { --border-radius: .5rem; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-lg { --border-radius: 1rem; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-xl { --border-radius: 1.5rem; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-full { --border-radius: 9999px; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rd-circle { --border-radius: 50%; border-radius: var(--border-radius); }
+  .group:hover .group-hover\:rdt-0 {
+    --radius-top: 0;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-sm {
+    --radius-top: .25rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-md {
+    --radius-top: .5rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-lg {
+    --radius-top: 1rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-xl {
+    --radius-top: 1.5rem;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-full {
+    --radius-top: 9999px;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdt-circle {
+    --radius-top: 50%;
+    border-start-start-radius: var(--radius-top);
+    border-start-end-radius: var(--radius-top);
+  }
+  .group:hover .group-hover\:rdb-0 {
+    --radius-bottom: 0;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-sm {
+    --radius-bottom: .25rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-md {
+    --radius-bottom: .5rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-lg {
+    --radius-bottom: 1rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-xl {
+    --radius-bottom: 1.5rem;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-full {
+    --radius-bottom: 9999px;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rdb-circle {
+    --radius-bottom: 50%;
+    border-end-start-radius: var(--radius-bottom);
+    border-end-end-radius: var(--radius-bottom);
+  }
+  .group:hover .group-hover\:rds-0 {
+    --radius-start: 0;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-sm {
+    --radius-start: .25rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-md {
+    --radius-start: .5rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-lg {
+    --radius-start: 1rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-xl {
+    --radius-start: 1.5rem;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-full {
+    --radius-start: 9999px;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rds-circle {
+    --radius-start: 50%;
+    border-start-start-radius: var(--radius-start);
+    border-end-start-radius: var(--radius-start);
+  }
+  .group:hover .group-hover\:rde-0 {
+    --radius-end: 0;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-sm {
+    --radius-end: .25rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-md {
+    --radius-end: .5rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-lg {
+    --radius-end: 1rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-xl {
+    --radius-end: 1.5rem;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-full {
+    --radius-end: 9999px;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:rde-circle {
+    --radius-end: 50%;
+    border-start-end-radius: var(--radius-end);
+    border-end-end-radius: var(--radius-end);
+  }
+  .group:hover .group-hover\:blur-0 {
+    --blur: 0px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-1 {
+    --blur: 1px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-2 {
+    --blur: 2px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-4 {
+    --blur: 4px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-8 {
+    --blur: 8px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-12 {
+    --blur: 12px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-16 {
+    --blur: 16px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-24 {
+    --blur: 24px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-32 {
+    --blur: 32px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-48 {
+    --blur: 48px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:blur-64 {
+    --blur: 64px;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-0 {
+    --brightness: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-50 {
+    --brightness: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-75 {
+    --brightness: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-90 {
+    --brightness: 0.9;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-95 {
+    --brightness: 0.95;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-100 {
+    --brightness: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-105 {
+    --brightness: 1.05;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-110 {
+    --brightness: 1.1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-125 {
+    --brightness: 1.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-150 {
+    --brightness: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bright-200 {
+    --brightness: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-0 {
+    --contrast: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-50 {
+    --contrast: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-75 {
+    --contrast: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-100 {
+    --contrast: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-125 {
+    --contrast: 1.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-150 {
+    --contrast: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:contrast-200 {
+    --contrast: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:gscale-0 {
+    --grayscale: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:gscale-25 {
+    --grayscale: 0.25;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:gscale-50 {
+    --grayscale: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:gscale-75 {
+    --grayscale: 0.75;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:gscale-100 {
+    --grayscale: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-0 {
+    --hue-rotate: 0deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-15 {
+    --hue-rotate: 15deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-30 {
+    --hue-rotate: 30deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-60 {
+    --hue-rotate: 60deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-90 {
+    --hue-rotate: 90deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:hue-180 {
+    --hue-rotate: 180deg;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:invert-0 {
+    --invert: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:invert-50 {
+    --invert: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:invert-100 {
+    --invert: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sat-0 {
+    --saturate: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sat-50 {
+    --saturate: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sat-100 {
+    --saturate: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sat-150 {
+    --saturate: 1.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sat-200 {
+    --saturate: 2;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sepia-0 {
+    --sepia: 0;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sepia-50 {
+    --sepia: 0.5;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:sepia-100 {
+    --sepia: 1;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:dshadow-none {
+    --drop-shadow: 0 0 0 transparent;
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:dshadow-sm {
+    --drop-shadow: 0 1px 1px rgb(0 0 0 / 0.05);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:dshadow-md {
+    --drop-shadow: 0 4px 3px rgb(0 0 0 / 0.07);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:dshadow-lg {
+    --drop-shadow: 0 10px 8px rgb(0 0 0 / 0.04);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:dshadow-xl {
+    --drop-shadow: 0 20px 13px rgb(0 0 0 / 0.03);
+    filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) grayscale(var(--grayscale)) hue-rotate(var(--hue-rotate)) invert(var(--invert)) saturate(var(--saturate)) sepia(var(--sepia)) drop-shadow(var(--drop-shadow));
+  }
+  .group:hover .group-hover\:bdf-blur-0 {
+    --backdrop-blur: 0px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-1 {
+    --backdrop-blur: 1px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-2 {
+    --backdrop-blur: 2px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-4 {
+    --backdrop-blur: 4px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-8 {
+    --backdrop-blur: 8px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-12 {
+    --backdrop-blur: 12px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-16 {
+    --backdrop-blur: 16px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-24 {
+    --backdrop-blur: 24px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-32 {
+    --backdrop-blur: 32px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-48 {
+    --backdrop-blur: 48px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-blur-64 {
+    --backdrop-blur: 64px;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-0 {
+    --backdrop-brightness: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-50 {
+    --backdrop-brightness: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-75 {
+    --backdrop-brightness: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-90 {
+    --backdrop-brightness: 0.9;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-95 {
+    --backdrop-brightness: 0.95;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-100 {
+    --backdrop-brightness: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-105 {
+    --backdrop-brightness: 1.05;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-110 {
+    --backdrop-brightness: 1.1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-125 {
+    --backdrop-brightness: 1.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-150 {
+    --backdrop-brightness: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-bright-200 {
+    --backdrop-brightness: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-0 {
+    --backdrop-contrast: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-50 {
+    --backdrop-contrast: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-75 {
+    --backdrop-contrast: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-100 {
+    --backdrop-contrast: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-125 {
+    --backdrop-contrast: 1.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-150 {
+    --backdrop-contrast: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-contrast-200 {
+    --backdrop-contrast: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-gscale-0 {
+    --backdrop-grayscale: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-gscale-25 {
+    --backdrop-grayscale: 0.25;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-gscale-50 {
+    --backdrop-grayscale: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-gscale-75 {
+    --backdrop-grayscale: 0.75;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-gscale-100 {
+    --backdrop-grayscale: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-0 {
+    --backdrop-hue-rotate: 0deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-15 {
+    --backdrop-hue-rotate: 15deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-30 {
+    --backdrop-hue-rotate: 30deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-60 {
+    --backdrop-hue-rotate: 60deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-90 {
+    --backdrop-hue-rotate: 90deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-hue-180 {
+    --backdrop-hue-rotate: 180deg;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-invert-0 {
+    --backdrop-invert: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-invert-50 {
+    --backdrop-invert: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-invert-100 {
+    --backdrop-invert: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sat-0 {
+    --backdrop-saturate: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sat-50 {
+    --backdrop-saturate: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sat-100 {
+    --backdrop-saturate: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sat-150 {
+    --backdrop-saturate: 1.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sat-200 {
+    --backdrop-saturate: 2;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sepia-0 {
+    --backdrop-sepia: 0;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sepia-50 {
+    --backdrop-sepia: 0.5;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+  .group:hover .group-hover\:bdf-sepia-100 {
+    --backdrop-sepia: 1;
+    -webkit-backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+    backdrop-filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) contrast(var(--backdrop-contrast)) grayscale(var(--backdrop-grayscale)) hue-rotate(var(--backdrop-hue-rotate)) invert(var(--backdrop-invert)) saturate(var(--backdrop-saturate)) sepia(var(--backdrop-sepia));
+  }
+}
+/* #endregion */

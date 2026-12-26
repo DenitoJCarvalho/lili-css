@@ -1,0 +1,93 @@
+/* ============================================================
+   Divider (inspirado nas diretrizes de divider do Material 3)
+   Prefixo: divider
+
+   Linha fina que separa blocos de conteudo. Medidas em rem; so o
+   initial-value das @property fica em px (exigencia da regra
+   @property). A linha e uma borda (nao um fundo), entao continua
+   visivel no modo de alto contraste do Windows.
+
+     <hr class="divider">                       linha de ponta a ponta
+     <hr class="divider divider-inset">         recuo so no inicio (1rem)
+     <hr class="divider divider-inset-middle">  recuo nos dois lados
+     <div class="divider divider-vertical" role="separator"
+          aria-orientation="vertical"></div>    vertical, em linha flex/grid
+
+   Na vertical o divider estica ate a altura do container flex
+   (use dentro de um display:flex). Recuo na vertical vale em cima
+   e embaixo.
+
+   Cor e espessura por variavel:
+     style="--divider-color: hotpink; --divider-thickness: .125rem"
+   Recuo: style="--divider-inset: 1.5rem"
+   ============================================================ */
+
+/* #region Propriedades */
+@property --divider-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(0 0 0 / .2);
+}
+
+@property --divider-thickness {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 1px;
+}
+
+@property --divider-inset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 16px;
+}
+/* #endregion */
+
+/* #region Divider */
+.divider {
+  --divider-color: color-mix(in oklab, CanvasText 20%, transparent);
+  --divider-thickness: .0625rem;
+  --divider-inset: 1rem;
+
+  box-sizing: content-box;
+  display: block;
+  flex: none;
+  align-self: stretch;
+  inline-size: auto;
+  block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: var(--divider-thickness) solid var(--divider-color);
+  background: none;
+  overflow: visible;
+}
+/* #endregion */
+
+/* #region Recuos */
+.divider-inset {
+  margin-inline-start: var(--divider-inset);
+}
+
+.divider-inset-middle {
+  margin-inline: var(--divider-inset);
+}
+/* #endregion */
+
+/* #region Vertical */
+.divider-vertical {
+  inline-size: 0;
+  block-size: auto;
+  border-block-start: 0;
+  border-inline-start: var(--divider-thickness) solid var(--divider-color);
+}
+
+.divider-vertical.divider-inset {
+  margin-inline-start: 0;
+  margin-block-start: var(--divider-inset);
+}
+
+.divider-vertical.divider-inset-middle {
+  margin-inline: 0;
+  margin-block: var(--divider-inset);
+}
+/* #endregion */

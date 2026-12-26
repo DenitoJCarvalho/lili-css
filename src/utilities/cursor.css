@@ -1,0 +1,91 @@
+/* ============================================================
+   Interactivity: cursor, eventos do mouse e selecao de texto
+   Prefixos: cur-  ptr-  sel-
+
+   - cur-X   cursor: auto, default, none, help, pointer, progress,
+             wait, crosshair, text, copy, move, not-allowed, grab,
+             grabbing, col-resize, row-resize, zoom-in, zoom-out.
+             Qualquer outro cursor: style="--cursor: ew-resize" ou
+             style="--cursor: url(x.png), auto". O --cursor NAO e
+             validado (syntax "*"): o valor "default" e proibido no
+             syntax do @property e o navegador descartaria tudo.
+   - ptr-auto / ptr-none   pointer-events. ptr-none faz o clique
+             "atravessar" o elemento e desliga hover e foco por mouse.
+             Nao tira o foco por teclado: para desativar de verdade,
+             use o atributo disabled.
+   - sel-auto / none / text / all   user-select (sel-none impede
+             selecionar o texto; sel-all seleciona tudo num clique).
+
+   Cursor e pointer-events sao HERDADOS: um filho com ptr-auto volta
+   a receber clique dentro de um pai com ptr-none.
+   O user-select leva tambem o prefixo -webkit- (Safari).
+   ============================================================ */
+
+/* #region Propriedades */
+@property --cursor {
+  syntax: "*";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --pointer-events {
+  syntax: "auto | none";
+  inherits: false;
+  initial-value: auto;
+}
+
+@property --user-select {
+  syntax: "auto | none | text | all";
+  inherits: false;
+  initial-value: auto;
+}
+/* #endregion */
+
+/* #region Cursor */
+:is(.cursor, [class^="cur-"], [class*=" cur-"]) {
+  cursor: var(--cursor);
+}
+
+.cur-auto        { --cursor: auto; }
+.cur-default     { --cursor: default; }
+.cur-none        { --cursor: none; }
+.cur-help        { --cursor: help; }
+.cur-pointer     { --cursor: pointer; }
+.cur-progress    { --cursor: progress; }
+.cur-wait        { --cursor: wait; }
+.cur-crosshair   { --cursor: crosshair; }
+.cur-text        { --cursor: text; }
+.cur-copy        { --cursor: copy; }
+.cur-move        { --cursor: move; }
+.cur-not-allowed { --cursor: not-allowed; }
+.cur-grab        { --cursor: grab; }
+.cur-grabbing    { --cursor: grabbing; }
+.cur-col-resize  { --cursor: col-resize; }
+.cur-row-resize  { --cursor: row-resize; }
+.cur-zoom-in     { --cursor: zoom-in; }
+.cur-zoom-out    { --cursor: zoom-out; }
+
+/* #endregion */
+
+/* #region Pointer-events */
+:is(.pointer-events, [class^="ptr-"], [class*=" ptr-"]) {
+  pointer-events: var(--pointer-events);
+}
+
+.ptr-auto { --pointer-events: auto; }
+.ptr-none { --pointer-events: none; }
+
+/* #endregion */
+
+/* #region User-select */
+:is(.user-select, [class^="sel-"], [class*=" sel-"]) {
+  -webkit-user-select: var(--user-select);
+  user-select: var(--user-select);
+}
+
+.sel-auto { --user-select: auto; }
+.sel-none { --user-select: none; }
+.sel-text { --user-select: text; }
+.sel-all  { --user-select: all; }
+
+/* #endregion */

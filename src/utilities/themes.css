@@ -1,0 +1,46 @@
+/* #region Propriedades */
+
+@property --theme {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: oklch(54.563% 0.24442 262.845);
+
+}
+
+/* #endregion*/
+
+:is(.theme, [class^="clr-"], [class*=" clr-"]) {
+  color: var(--theme);
+}
+
+.clr-primary {
+  --theme: var(--clr-primary);
+}
+
+.clr-secondary {
+  --theme: var(--clr-secondary);
+}
+
+.clr-success {
+  --theme: var(--clr-success);
+}
+
+.clr-danger {
+  --theme: var(--clr-danger);
+}
+
+.clr-warning {
+  --theme: var(--clr-warning);
+}
+
+.clr-info {
+  --theme: var(--clr-info);
+}
+
+.clr-light {
+  --theme: var(--clr-light);
+}
+
+.clr-dark {
+  --theme: var(--clr-dark);
+}

@@ -1,0 +1,199 @@
+/* ============================================================
+   Transforms: deslocar, girar, escalar e definir a origem
+   Prefixos: tx-  ty-  rot-  scale-  origin-
+
+   Usa as propriedades INDIVIDUAIS translate, rotate e scale (e nao
+   transform). Por isso elas combinam entre si sem uma apagar a outra:
+   "tx-4 rot-45 scale-110" aplica as tres.
+
+   - tx-N / ty-N  deslocam no eixo X / Y. N usa os tokens --space-N.
+     tx-n4 = negativo. tx-50 / tx-100 = % do PROPRIO elemento
+     (tx-n50 ty-n50 centraliza um item absoluto em top/left 50%).
+   - rot-N        gira em graus (rot-90, rot-n45 = -45deg).
+   - scale-N      escala em % (scale-110 = 1.1, scale-50 = 0.5).
+   - origin-*     ponto de apoio da rotacao/escala (padrao: center).
+
+   Ordem aplicada pelo navegador: translate, rotate, scale e, por
+   ultimo, o transform de um componente (que continua funcionando).
+   Elemento transformado cria um novo contexto de empilhamento e vira
+   referencia para filhos position:fixed.
+   Funcionam no Chrome 104+, Firefox 72+ e Safari 14.1+.
+   O --transform-origin NAO e validado (syntax "*").
+   ============================================================ */
+
+/* #region Propriedades */
+@property --translate-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --translate-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --rotate {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --transform-origin {
+  syntax: "*";
+  inherits: false;
+}
+/* #endregion */
+
+/* #region Translate (x e y compartilham a regra) */
+:is(.translate,
+     [class^="tx-"], [class*=" tx-"],
+     [class^="ty-"], [class*=" ty-"]) {
+  translate: var(--translate-x) var(--translate-y);
+}
+
+/* #endregion */
+
+/* #region Translate-x */
+.tx-0    { --translate-x: var(--space-0); }
+.tx-1    { --translate-x: var(--space-1); }
+.tx-2    { --translate-x: var(--space-2); }
+.tx-3    { --translate-x: var(--space-3); }
+.tx-4    { --translate-x: var(--space-4); }
+.tx-5    { --translate-x: var(--space-5); }
+.tx-6    { --translate-x: var(--space-6); }
+.tx-7    { --translate-x: var(--space-7); }
+.tx-8    { --translate-x: var(--space-8); }
+.tx-9    { --translate-x: var(--space-9); }
+.tx-10   { --translate-x: var(--space-10); }
+.tx-11   { --translate-x: var(--space-11); }
+.tx-12   { --translate-x: var(--space-12); }
+.tx-13   { --translate-x: var(--space-13); }
+.tx-14   { --translate-x: var(--space-14); }
+.tx-15   { --translate-x: var(--space-15); }
+.tx-16   { --translate-x: var(--space-16); }
+.tx-17   { --translate-x: var(--space-17); }
+.tx-n1   { --translate-x: calc(var(--space-1) * -1); }
+.tx-n2   { --translate-x: calc(var(--space-2) * -1); }
+.tx-n3   { --translate-x: calc(var(--space-3) * -1); }
+.tx-n4   { --translate-x: calc(var(--space-4) * -1); }
+.tx-n5   { --translate-x: calc(var(--space-5) * -1); }
+.tx-n6   { --translate-x: calc(var(--space-6) * -1); }
+.tx-n7   { --translate-x: calc(var(--space-7) * -1); }
+.tx-n8   { --translate-x: calc(var(--space-8) * -1); }
+.tx-n9   { --translate-x: calc(var(--space-9) * -1); }
+.tx-n10  { --translate-x: calc(var(--space-10) * -1); }
+.tx-n11  { --translate-x: calc(var(--space-11) * -1); }
+.tx-n12  { --translate-x: calc(var(--space-12) * -1); }
+.tx-n13  { --translate-x: calc(var(--space-13) * -1); }
+.tx-n14  { --translate-x: calc(var(--space-14) * -1); }
+.tx-n15  { --translate-x: calc(var(--space-15) * -1); }
+.tx-n16  { --translate-x: calc(var(--space-16) * -1); }
+.tx-n17  { --translate-x: calc(var(--space-17) * -1); }
+.tx-50   { --translate-x: 50%; }
+.tx-100  { --translate-x: 100%; }
+.tx-n50  { --translate-x: -50%; }
+.tx-n100 { --translate-x: -100%; }
+
+/* #endregion */
+
+/* #region Translate-y */
+.ty-0    { --translate-y: var(--space-0); }
+.ty-1    { --translate-y: var(--space-1); }
+.ty-2    { --translate-y: var(--space-2); }
+.ty-3    { --translate-y: var(--space-3); }
+.ty-4    { --translate-y: var(--space-4); }
+.ty-5    { --translate-y: var(--space-5); }
+.ty-6    { --translate-y: var(--space-6); }
+.ty-7    { --translate-y: var(--space-7); }
+.ty-8    { --translate-y: var(--space-8); }
+.ty-9    { --translate-y: var(--space-9); }
+.ty-10   { --translate-y: var(--space-10); }
+.ty-11   { --translate-y: var(--space-11); }
+.ty-12   { --translate-y: var(--space-12); }
+.ty-13   { --translate-y: var(--space-13); }
+.ty-14   { --translate-y: var(--space-14); }
+.ty-15   { --translate-y: var(--space-15); }
+.ty-16   { --translate-y: var(--space-16); }
+.ty-17   { --translate-y: var(--space-17); }
+.ty-n1   { --translate-y: calc(var(--space-1) * -1); }
+.ty-n2   { --translate-y: calc(var(--space-2) * -1); }
+.ty-n3   { --translate-y: calc(var(--space-3) * -1); }
+.ty-n4   { --translate-y: calc(var(--space-4) * -1); }
+.ty-n5   { --translate-y: calc(var(--space-5) * -1); }
+.ty-n6   { --translate-y: calc(var(--space-6) * -1); }
+.ty-n7   { --translate-y: calc(var(--space-7) * -1); }
+.ty-n8   { --translate-y: calc(var(--space-8) * -1); }
+.ty-n9   { --translate-y: calc(var(--space-9) * -1); }
+.ty-n10  { --translate-y: calc(var(--space-10) * -1); }
+.ty-n11  { --translate-y: calc(var(--space-11) * -1); }
+.ty-n12  { --translate-y: calc(var(--space-12) * -1); }
+.ty-n13  { --translate-y: calc(var(--space-13) * -1); }
+.ty-n14  { --translate-y: calc(var(--space-14) * -1); }
+.ty-n15  { --translate-y: calc(var(--space-15) * -1); }
+.ty-n16  { --translate-y: calc(var(--space-16) * -1); }
+.ty-n17  { --translate-y: calc(var(--space-17) * -1); }
+.ty-50   { --translate-y: 50%; }
+.ty-100  { --translate-y: 100%; }
+.ty-n50  { --translate-y: -50%; }
+.ty-n100 { --translate-y: -100%; }
+
+/* #endregion */
+
+/* #region Rotate */
+:is(.rotate, [class^="rot-"], [class*=" rot-"]) {
+  rotate: var(--rotate);
+}
+
+.rot-0   { --rotate: 0deg; }
+.rot-45  { --rotate: 45deg; }
+.rot-90  { --rotate: 90deg; }
+.rot-180 { --rotate: 180deg; }
+.rot-270 { --rotate: 270deg; }
+.rot-n45 { --rotate: -45deg; }
+.rot-n90 { --rotate: -90deg; }
+
+/* #endregion */
+
+/* #region Scale */
+:is(.scale, [class^="scale-"], [class*=" scale-"]) {
+  scale: var(--scale);
+}
+
+.scale-0   { --scale: 0; }
+.scale-50  { --scale: .5; }
+.scale-75  { --scale: .75; }
+.scale-90  { --scale: .9; }
+.scale-95  { --scale: .95; }
+.scale-100 { --scale: 1; }
+.scale-105 { --scale: 1.05; }
+.scale-110 { --scale: 1.1; }
+.scale-125 { --scale: 1.25; }
+.scale-150 { --scale: 1.5; }
+.scale-200 { --scale: 2; }
+
+/* #endregion */
+
+/* #region Transform-origin */
+:is(.transform-origin, [class^="tfm-"], [class*=" tfm-"]) {
+  transform-origin: var(--transform-origin);
+}
+
+.tfm-center       { --transform-origin: center; }
+.tfm-top          { --transform-origin: top; }
+.tfm-bottom       { --transform-origin: bottom; }
+.tfm-left         { --transform-origin: left; }
+.tfm-right        { --transform-origin: right; }
+.tfm-top-left     { --transform-origin: top left; }
+.tfm-top-right    { --transform-origin: top right; }
+.tfm-bottom-left  { --transform-origin: bottom left; }
+.tfm-bottom-right { --transform-origin: bottom right; }
+
+/* #endregion */

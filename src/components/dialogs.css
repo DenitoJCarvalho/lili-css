@@ -1,0 +1,251 @@
+/* ============================================================
+   Dialogs (inspirados nas diretrizes de dialogs do Material 3)
+   Prefixo: dialog
+
+   Usa o <dialog> nativo: foco preso dentro, Esc fecha, fundo
+   escurecido e acessibilidade vem do navegador. Medidas em rem;
+   so o initial-value das @property fica em px (exigencia da regra
+   @property).
+
+   Basico:
+     <button command="show-modal" commandfor="confirma">Excluir</button>
+
+     <dialog id="confirma" class="dialog" closedby="any"
+             aria-labelledby="confirma-titulo">
+       <svg class="dialog-icon" viewBox="0 0 24 24" aria-hidden="true">...</svg>
+       <h2 id="confirma-titulo" class="dialog-title">Excluir arquivo?</h2>
+       <div class="dialog-body">Essa acao nao pode ser desfeita.</div>
+       <div class="dialog-actions">
+         <button class="btn-text" command="close" commandfor="confirma">Cancelar</button>
+         <button class="btn-text" command="close" commandfor="confirma">Excluir</button>
+       </div>
+     </dialog>
+
+   Abrir/fechar:
+     - command="show-modal" / command="close" + commandfor="id"
+       (HTML novo, sem JS; Chromium, Firefox e Safari recentes)
+     - ou JS: dialog.showModal() / dialog.close()
+     - closedby="any": clicar no fundo tambem fecha (onde houver
+       suporte; no resto, trate o clique no ::backdrop no seu JS)
+
+   Tela cheia (celular): class="dialog dialog-full" com uma barra:
+     <div class="dialog-bar">
+       <button class="dialog-close" command="close" commandfor="id"
+               aria-label="Fechar"><svg>...</svg></button>
+       <h2 class="dialog-title">Novo evento</h2>
+       <button class="btn-text">Salvar</button>
+     </div>
+     <div class="dialog-body">...</div>
+
+   Com icone, titulo e icone ficam centralizados. Texto grande:
+   o corpo rola sozinho e o titulo e as acoes ficam fixos.
+   Cor do icone/foco: style="--dialog-accent: hotpink"
+   Obs.: --dialog-accent usa inherits: true (diferente do resto do
+   framework) porque o icone e filho do dialog.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --dialog-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --dialog-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 560px;
+}
+
+@property --dialog-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 28px;
+}
+
+@property --dialog-pad {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 24px;
+}
+/* #endregion */
+
+/* #region Dialog */
+.dialog {
+  --dialog-accent: var(--clr-primary);
+  --dialog-width: 35rem;
+  --dialog-radius: 1.75rem;
+  --dialog-pad: 1.5rem;
+
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1rem;
+  inline-size: min(var(--dialog-width), calc(100% - 3rem));
+  min-inline-size: min(17.5rem, calc(100% - 3rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 3rem);
+  margin: auto;
+  padding: var(--dialog-pad);
+  border: 0;
+  border-radius: var(--dialog-radius);
+  background: color-mix(in oklab, var(--dialog-accent) 8%, Canvas);
+  color: CanvasText;
+  font-family: inherit;
+  overflow: hidden;
+  box-shadow: 0 .25rem .5rem .1875rem rgb(0 0 0 / .15), 0 .0625rem .1875rem rgb(0 0 0 / .3);
+}
+
+.dialog[open] {
+  display: flex;
+}
+
+.dialog-icon {
+  flex: none;
+  align-self: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: var(--dialog-accent);
+}
+
+.dialog-title {
+  flex: none;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 2rem;
+}
+
+.dialog-icon + .dialog-title {
+  text-align: center;
+}
+
+.dialog-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  color: color-mix(in oklab, CanvasText 75%, transparent);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding-block-start: .5rem;
+}
+/* #endregion */
+
+/* #region Fundo (scrim) e animacao */
+.dialog::backdrop {
+  background: color-mix(in oklab, black 32%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    opacity: 0;
+    scale: .92;
+    transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1), scale 150ms cubic-bezier(0.2, 0, 0, 1),
+      display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      scale: .92;
+    }
+  }
+
+  .dialog::backdrop {
+    opacity: 0;
+    transition: opacity 150ms linear, display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+
+  .dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+/* #endregion */
+
+/* #region Tela cheia */
+.dialog-full {
+  --dialog-radius: 0rem;
+  --dialog-pad: 0rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  gap: 0;
+  background: color-mix(in oklab, var(--dialog-accent) 4%, Canvas);
+  box-shadow: none;
+}
+
+.dialog-full > .dialog-body {
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.dialog-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .5rem;
+  block-size: 3.5rem;
+  padding-inline: .5rem 1rem;
+}
+
+.dialog-bar > .dialog-title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dialog-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dialog-close svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .dialog-close:hover {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+}
+
+.dialog-close:focus-visible {
+  outline: .125rem solid var(--dialog-accent);
+  outline-offset: -.125rem;
+}
+/* #endregion */

@@ -1,0 +1,27 @@
+/* #region Tipografia: tokens usados pelo reset.css e pelos utilitarios fs-* */
+:root {
+  /* Familias */
+  --ft-base:    var(--font-inter);
+  --ft-heading: var(--font-montserrat);
+
+  /* Tamanhos (mesmos valores das classes fs-*) */
+  --fs-xs:   .75rem;
+  --fs-sm:   .875rem;
+  --fs-base: 1rem;
+  --fs-lg:   clamp(1.125rem, 1.076rem + .217vw, 1.25rem);
+  --fs-xl:   clamp(1.25rem, 1.152rem + .435vw, 1.5rem);
+  --fs-2xl:  clamp(1.5rem, 1.353rem + .652vw, 1.875rem);
+  --fs-3xl:  clamp(1.75rem, 1.554rem + .87vw, 2.25rem);
+  --fs-4xl:  clamp(2rem, 1.609rem + 1.739vw, 3rem);
+  --fs-5xl:  clamp(2.25rem, 1.663rem + 2.609vw, 3.75rem);
+
+  /* Pesos */
+  --fw-normal: 400;
+  --fw-bold:   700;
+
+  /* Alturas de linha (mesmos valores das classes lh-*) */
+  --lh-tight: 1.25;
+  --lh-base:  1.5;
+}
+
+/* #endregion */

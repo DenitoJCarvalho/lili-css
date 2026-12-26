@@ -1,0 +1,256 @@
+/* ============================================================
+   Search (inspirado nas diretrizes de search do Material 3)
+   Prefixo: search
+
+   Barra de busca + painel de resultados que abre ao focar a barra,
+   so com CSS. Medidas em rem; so o initial-value das @property fica
+   em px (exigencia da regra @property).
+
+     <form class="search-box" role="search">
+       <label class="search">
+         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">...</svg>
+         <input type="search" placeholder="Buscar" aria-label="Buscar">
+         <button class="search-clear" type="reset" aria-label="Limpar">
+           <svg viewBox="0 0 24 24" aria-hidden="true">...</svg>
+         </button>
+       </label>
+
+       <div class="search-view">
+         <ul class="list">
+           <li><a class="list-item" href="#">...</a></li>
+         </ul>
+       </div>
+     </form>
+
+   - So a barra (sem painel): use apenas <label class="search">.
+   - O botao .search-clear (type="reset") aparece so quando ha texto
+     (o input precisa ter o atributo placeholder).
+   - O painel (.search-view) abre enquanto o foco estiver dentro do
+     .search-box (barra ou links do painel). Para controlar por JS:
+     <form class="search-box" data-open="true">.
+   - Resultados: use o list.css (.list / .list-item) dentro do painel.
+   - Tela cheia no celular: use o dialog.css (dialog-full) com a barra
+     no topo.
+
+   Estados da barra: hover, focus-within, desabilitado (input disabled).
+   Largura: ocupa o espaco disponivel, entre 22.5rem e 45rem.
+   Cor: style="--search-accent: hotpink"  Cantos: style="--search-radius: .75rem"
+   Obs.: --search-accent e --search-radius usam inherits: true
+   (diferente do resto do framework) porque o painel e o icone leem
+   as variaveis definidas na barra/caixa.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --search-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --search-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 28px;
+}
+
+@property --search-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 56px;
+}
+
+@property --search-max {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 720px;
+}
+/* #endregion */
+
+/* #region Caixa (barra + painel) */
+.search-box {
+  --search-accent: var(--clr-primary);
+  --search-radius: 1.75rem;
+  --search-max: 45rem;
+
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: min(22.5rem, 100%);
+  max-inline-size: var(--search-max);
+  margin: 0;
+  font-family: inherit;
+}
+/* #endregion */
+
+/* #region Barra */
+.search {
+  --search-accent: var(--clr-primary);
+  --search-radius: 1.75rem;
+  --search-height: 3.5rem;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  block-size: var(--search-height);
+  padding-inline: 1rem;
+  border-radius: var(--search-radius);
+  background: color-mix(in oklab, var(--search-accent) 8%, Canvas);
+  color: CanvasText;
+  font-family: inherit;
+  cursor: text;
+  box-shadow: 0 .0625rem .125rem rgb(0 0 0 / .3), 0 .0625rem .1875rem .0625rem rgb(0 0 0 / .15);
+}
+
+.search-icon {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+}
+
+.search > input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search > input::placeholder {
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  opacity: 1;
+}
+
+.search > input::-webkit-search-cancel-button,
+.search > input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-inline-end: -.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  cursor: pointer;
+}
+
+.search-clear svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+/* so mostra o limpar quando ha texto */
+.search:has(> input:placeholder-shown) > .search-clear {
+  visibility: hidden;
+}
+/* #endregion */
+
+/* #region Estados da barra */
+.search::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+@media (hover: hover) {
+  .search:hover::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+
+  .search-clear:hover {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+}
+
+.search:focus-within {
+  outline: .125rem solid var(--search-accent);
+  outline-offset: .0625rem;
+}
+
+.search-clear:focus-visible {
+  outline: .125rem solid var(--search-accent);
+}
+
+.search:has(> input:disabled) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.search:has(> input:disabled)::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Painel de resultados */
+.search-view {
+  position: absolute;
+  inset-block-start: calc(100% + .25rem);
+  inset-inline: 0;
+  z-index: 20;
+  display: none;
+  box-sizing: border-box;
+  max-block-size: min(25rem, 70dvh);
+  padding-block: .5rem;
+  overflow-y: auto;
+  border-radius: var(--search-radius);
+  background: color-mix(in oklab, var(--search-accent) 8%, Canvas);
+  color: CanvasText;
+  box-shadow: 0 .25rem .5rem .1875rem rgb(0 0 0 / .15), 0 .0625rem .1875rem rgb(0 0 0 / .3);
+}
+
+.search-box:is(:focus-within, [data-open="true"]) > .search-view {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search-box:is(:focus-within, [data-open="true"]) > .search-view {
+    animation: search-view-in 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes search-view-in {
+  from { opacity: 0; translate: 0 -.5rem; }
+}
+
+.search-view .list-item {
+  min-block-size: 3.5rem;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .search::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

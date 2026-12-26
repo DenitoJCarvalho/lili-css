@@ -1,0 +1,260 @@
+/* ============================================================
+   Cards (inspirados nas diretrizes de cards do Material 3)
+   Prefixo: card-
+
+   Tres estilos (um por card):
+     card-elevated   sombra leve, fundo suave (padrao de .card)
+     card-filled     fundo mais marcado, sem sombra
+     card-outlined   contorno, sem sombra
+
+   Estrutura (todas as partes sao opcionais):
+     <article class="card card-outlined">
+       <img class="card-media" src="..." alt="...">
+       <header class="card-header">
+         <span class="card-avatar">L</span>
+         <div>
+           <h3 class="card-title">Titulo</h3>
+           <p class="card-subtitle">Subtitulo</p>
+         </div>
+       </header>
+       <div class="card-body">Texto de apoio do card.</div>
+       <footer class="card-actions">
+         <button class="btn-text">Cancelar</button>
+         <button class="btn-text">Abrir</button>
+       </footer>
+     </article>
+
+   Card clicavel (inteiro e um link ou botao):
+     <a class="card card-filled card-interactive" href="...">...</a>
+     hover, foco por teclado, pressionado, aria-selected="true"
+     (ou aria-pressed="true") e aria-disabled="true".
+
+   Horizontal: .card-horizontal (a imagem .card-media fica a esquerda,
+   o resto em <div class="card-main">).
+
+   Ajuste por variavel: style="--card-radius: 1.5rem; --card-pad: 1.5rem"
+   A proporcao da imagem (16:9) pode ser trocada com os utilitarios
+   de aspect-ratio. Obs.: --card-pad usa inherits: true (diferente do
+   resto do framework) porque as partes internas leem o espacamento.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --card-accent {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --card-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 12px;
+}
+
+@property --card-pad {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+/* #endregion */
+
+/* #region Card */
+.card {
+  --card-accent: var(--clr-primary);
+  --card-radius: .75rem;
+  --card-pad: 1rem;
+  --card-bg: color-mix(in oklab, var(--card-accent) 4%, Canvas);
+  --card-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / .15);
+  --card-shadow-hover: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.125rem 6px 0.125rem rgb(0 0 0 / .15);
+  --card-bd: transparent;
+  --card-ring: 0 0 0 0 transparent;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.0625rem solid var(--card-bd);
+  border-radius: var(--card-radius);
+  background-color: var(--card-bg);
+  box-shadow: var(--card-ring), var(--card-shadow);
+  color: CanvasText;
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+}
+
+.card-elevated {
+  --card-bg: color-mix(in oklab, var(--card-accent) 4%, Canvas);
+  --card-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / .15);
+  --card-shadow-hover: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.125rem 0.375rem 0.125rem rgb(0 0 0 / .15);
+  --card-bd: transparent;
+}
+
+.card-filled {
+  --card-bg: color-mix(in oklab, var(--card-accent) 12%, Canvas);
+  --card-shadow: 0 0 0 0 transparent;
+  --card-shadow-hover: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / .15);
+}
+
+.card-outlined {
+  --card-bg: Canvas;
+  --card-bd: color-mix(in oklab, CanvasText 20%, transparent);
+  --card-shadow: 0 0 0 0 transparent;
+  --card-shadow-hover: 0 0.0625rem 0.125rem rgb(0 0 0 / .3), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / .15);
+}
+/* #endregion */
+
+/* #region Partes */
+.card-media {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: color-mix(in oklab, CanvasText 8%, transparent);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: var(--card-pad);
+}
+
+.card-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--card-accent);
+  color: oklch(100% 0 0);
+  font-size: 1rem;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.card-subtitle {
+  margin: 0;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.card-body {
+  padding: var(--card-pad);
+  color: color-mix(in oklab, CanvasText 80%, transparent);
+}
+
+.card-header + .card-body {
+  padding-block-start: 0;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0 var(--card-pad) var(--card-pad);
+}
+
+.card-media + .card-actions,
+.card-body + .card-actions:first-child {
+  padding-block-start: var(--card-pad);
+}
+/* #endregion */
+
+/* #region Horizontal */
+.card-horizontal {
+  flex-direction: row;
+}
+
+.card-horizontal > .card-media {
+  flex: none;
+  inline-size: 7.5rem;
+  block-size: auto;
+  aspect-ratio: auto;
+}
+
+.card-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+/* #endregion */
+
+/* #region Card clicavel (ordem: hover, focus, pressionado, selecionado, desabilitado) */
+.card-interactive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-align: start;
+  transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* camada de estado por cima de todo o conteudo */
+.card-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .card-interactive:hover {
+    box-shadow: var(--card-ring), var(--card-shadow-hover);
+  }
+
+  .card-interactive:hover::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+}
+
+.card-interactive:focus-visible {
+  outline: 0.125rem solid var(--card-accent);
+  outline-offset: 0.125rem;
+}
+
+.card-interactive:focus-visible::after,
+.card-interactive:active::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.card-interactive:is([aria-selected="true"], [aria-pressed="true"]) {
+  --card-bd: var(--card-accent);
+  --card-ring: inset 0 0 0 0.0625rem var(--card-accent);
+}
+
+.card-interactive:is([aria-disabled="true"], :disabled) {
+  opacity: .38;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.card-interactive:is([aria-disabled="true"], :disabled)::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive,
+  .card-interactive::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

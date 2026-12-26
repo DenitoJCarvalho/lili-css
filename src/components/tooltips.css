@@ -1,0 +1,210 @@
+/* ============================================================
+   Tooltips (inspirado nas diretrizes de tooltips do Material 3)
+   Prefixo: tooltip
+
+   CSS puro: aparece com hover (apos um pequeno atraso) e com foco por
+   teclado (na hora). Medidas em rem; so o initial-value das @property
+   fica em px.
+
+   Simples (so texto):
+     <span class="tooltip">
+       <button aria-describedby="t1">...</button>
+       <span class="tooltip-content" role="tooltip" id="t1">Adicionar aos favoritos</span>
+     </span>
+
+   Rico (titulo + texto + acoes): .tooltip-content tooltip-rich
+     <span class="tooltip-content tooltip-rich" role="tooltip" id="t2">
+       <span class="tooltip-subhead">Titulo</span>
+       <span class="tooltip-text">Texto de apoio com mais detalhes.</span>
+       <span class="tooltip-actions"><a href="#">Saiba mais</a></span>
+     </span>
+   O rico continua aberto enquanto o mouse esta sobre ele.
+
+   Posicao (no .tooltip): padrao em cima; tooltip-bottom, tooltip-start,
+   tooltip-end (start/end seguem o idioma: RTL inverte).
+   Cor: style="--tooltip-bg: ...; --tooltip-fg: ..." no .tooltip-content.
+
+   Limites (CSS puro): nao inverte sozinho quando falta espaco na tela
+   (escolha a posicao); nao fecha com Esc nem aparece ao tocar em telas
+   sem hover (so por foco). --tooltip-accent usa inherits: true (diferente
+   do resto do framework) porque as acoes herdam a cor.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --tooltip-bg {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: black;
+}
+
+@property --tooltip-fg {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: white;
+}
+
+@property --tooltip-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --tooltip-gap {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 4px;
+}
+
+@property --tooltip-max {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 240px;
+}
+/* #endregion */
+
+/* #region Estrutura */
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip-content {
+  --tooltip-bg: CanvasText;
+  --tooltip-fg: Canvas;
+  --tooltip-accent: var(--clr-primary);
+  --tooltip-gap: .25rem;
+  --tooltip-max: 15rem;
+
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: var(--tooltip-max);
+  padding: .25rem .5rem;
+  border-radius: .25rem;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: .025rem;
+  text-align: start;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms linear, visibility 0s linear 150ms;
+
+  /* em cima, centralizado (left/translate: igual em RTL) */
+  inset-block-end: calc(100% + var(--tooltip-gap));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+[dir="rtl"] .tooltip-content,
+.tooltip-content:dir(rtl) {
+  inset-inline-start: 50%;
+  translate: 50% 0;
+}
+
+.tooltip-bottom > .tooltip-content {
+  inset-block: calc(100% + var(--tooltip-gap)) auto;
+}
+
+.tooltip-start > .tooltip-content,
+.tooltip-end > .tooltip-content {
+  inset-block: 50% auto;
+  translate: 0 -50%;
+}
+
+.tooltip-end > .tooltip-content {
+  inset-inline: calc(100% + var(--tooltip-gap)) auto;
+}
+
+.tooltip-start > .tooltip-content {
+  inset-inline: auto calc(100% + var(--tooltip-gap));
+}
+/* #endregion */
+
+/* #region Rico */
+.tooltip-rich {
+  --tooltip-bg: color-mix(in oklab, CanvasText 8%, Canvas);
+  --tooltip-fg: CanvasText;
+  --tooltip-max: 19.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem 1rem;
+  border-radius: .75rem;
+  box-shadow: 0 .125rem .5rem .0625rem color-mix(in oklab, black 18%, transparent),
+    0 .0625rem .1875rem color-mix(in oklab, black 30%, transparent);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  letter-spacing: .015625rem;
+}
+
+/* ponte transparente sobre o espaco, para o mouse alcancar o rico */
+.tooltip-rich::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* atras do conteudo, senao cobre os links */
+  inset: -.5rem;
+}
+
+.tooltip-subhead {
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: .00625rem;
+}
+
+.tooltip-actions {
+  display: flex;
+  gap: .5rem;
+  margin-block-start: .25rem;
+}
+
+.tooltip-actions > * {
+  color: var(--tooltip-accent);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tooltip-actions > *:hover {
+  text-decoration: underline;
+}
+/* #endregion */
+
+/* #region Visibilidade (foco imediato; hover com atraso) */
+@media (hover: hover) {
+  .tooltip:hover > .tooltip-content {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 400ms, 400ms;
+  }
+
+  .tooltip:hover > .tooltip-rich {
+    pointer-events: auto;
+  }
+}
+
+.tooltip:has(:focus-visible) > .tooltip-content {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s, 0s;
+}
+
+.tooltip:has(:focus-visible) > .tooltip-rich {
+  pointer-events: auto;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .tooltip-content {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

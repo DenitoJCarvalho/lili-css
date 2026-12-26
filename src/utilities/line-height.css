@@ -1,0 +1,23 @@
+/* #region Propriedade */
+ @property --line-height {
+  syntax: "<number> | <length-percentage> | normal";
+  inherits: false;
+  initial-value: normal;
+ } 
+
+/* #endregion */
+
+/* #region Line height */
+:is(.line-height, [class^="lh-"], [class*=" lh-"]) {
+  line-height: var(--line-height);
+}
+
+.lh-normal { --line-height: normal; }
+.lh-none    { --line-height: 1; }
+.lh-tight   { --line-height: 1.25; }
+.lh-snug    { --line-height: 1.375; }
+.lh-base    { --line-height: 1.5; }
+.lh-relaxed { --line-height: 1.625; }
+.lh-loose   { --line-height: 2; }
+
+/* #endregion */

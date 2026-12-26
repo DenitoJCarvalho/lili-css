@@ -1,0 +1,96 @@
+/* ============================================================
+   Outlines: contorno que nao ocupa espaco (outline)
+   Prefixos: ow-  ostyle-  oc-  oo-
+
+   - ow-N define a LARGURA em px. Sem ostyle-*, o estilo e solid.
+   - ostyle-* e um MODIFICADOR: so tem efeito junto com ow-*.
+   - oc-* muda so a cor (a cor padrao e a cor do texto).
+   - oo-N afasta o contorno da borda do elemento, em px.
+     Valores negativos: style="--outline-offset: -2px".
+
+   O outline acompanha o border-radius do elemento.
+   Atencao: ow-0 remove o contorno, inclusive o de foco do
+   navegador. Nao use em elementos focaveis sem oferecer outro
+   indicador de foco.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --outline-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --outline-style {
+  syntax: "none | solid | dashed | dotted | double";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --outline-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: currentcolor;
+}
+
+@property --outline-offset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* #endregion */
+
+/* #region Outline-width */
+:is(.outline-width, [class^="ow-"], [class*=" ow-"]) {
+  outline-width: var(--outline-width);
+  outline-style: var(--outline-style);
+}
+
+.ow-0 { --outline-width: 0; }
+.ow-1 { --outline-width: 1px; }
+.ow-2 { --outline-width: 2px; }
+.ow-3 { --outline-width: 3px; }
+.ow-4 { --outline-width: 4px; }
+
+/* #endregion */
+
+/* #region Outline-style (modificador, sem regra propria) */
+.ostyle-none   { --outline-style: none; }
+.ostyle-solid  { --outline-style: solid; }
+.ostyle-dashed { --outline-style: dashed; }
+.ostyle-dotted { --outline-style: dotted; }
+.ostyle-double { --outline-style: double; }
+
+/* #endregion */
+
+/* #region Outline-color */
+:is(.outline-color, [class^="oc-"], [class*=" oc-"]) {
+  outline-color: var(--outline-color);
+}
+
+.oc-primary     { --outline-color: var(--clr-primary); }
+.oc-secondary   { --outline-color: var(--clr-secondary); }
+.oc-success     { --outline-color: var(--clr-success); }
+.oc-danger      { --outline-color: var(--clr-danger); }
+.oc-warning     { --outline-color: var(--clr-warning); }
+.oc-info        { --outline-color: var(--clr-info); }
+.oc-light       { --outline-color: var(--clr-light); }
+.oc-dark        { --outline-color: var(--clr-dark); }
+.oc-transparent { --outline-color: transparent; }
+.oc-current     { --outline-color: currentcolor; }
+
+/* #endregion */
+
+/* #region Outline-offset */
+:is(.outline-offset, [class^="oo-"], [class*=" oo-"]) {
+  outline-offset: var(--outline-offset);
+}
+
+.oo-0 { --outline-offset: 0; }
+.oo-1 { --outline-offset: 1px; }
+.oo-2 { --outline-offset: 2px; }
+.oo-4 { --outline-offset: 4px; }
+.oo-8 { --outline-offset: 8px; }
+
+/* #endregion */

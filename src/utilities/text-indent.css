@@ -1,0 +1,20 @@
+/* #region Propriedade */
+@property --text-indent {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* #endregion */
+
+/* #region  Text indent*/
+:is(.text-indent, [class^="ti-"], [class*=" ti-"]) {
+  text-indent: var(--text-indent);
+}
+
+.ti-none { --text-indent: 0; }
+.ti-sm { --text-indent: 1rem; }
+.ti-md { --text-indent: 1.5rem; }
+.ti-lg { --text-indent: 2rem; }
+
+/* #endregion */

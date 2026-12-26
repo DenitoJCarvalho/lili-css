@@ -1,0 +1,210 @@
+/* ============================================================
+   Filters: efeitos visuais sobre o proprio elemento
+   Prefixos: blur-  bright-  contrast-  gscale-  hue-  invert-
+             sat-  sepia-  dshadow-
+
+   - blur-N       desfoque em px (blur-4 = 4px)
+   - bright-N     brilho em %    (bright-150 = 150%)
+   - contrast-N   contraste em %
+   - gscale-N     escala de cinza em % (gscale-100 = preto e branco)
+   - hue-N        gira as cores em graus
+   - invert-N     inverte as cores em %
+   - sat-N        saturacao em %
+   - sepia-N      sepia em %
+   - dshadow-X    sombra que segue o desenho (PNG/SVG com transparencia):
+                  none, sm, md, lg, xl
+
+   Todos combinam: "blur-4 gscale-100 sat-150" aplica os tres. O
+   filter e uma propriedade so, entao a regra monta a cadeia inteira
+   e as funcoes que voce nao usou ficam em valor neutro.
+
+   Atencao: elemento com filter vira um novo contexto de empilhamento
+   e referencia para filhos position:fixed. Muitos elementos com
+   blur grande custam desempenho. O filter afeta o elemento e todos
+   os filhos; para desfocar so o que esta ATRAS, use bdf-blur-*.
+
+   O --drop-shadow NAO e validado (syntax "*") e aceita uma sombra:
+   style="--drop-shadow: 2px 2px 4px red".
+   ============================================================ */
+
+/* #region Propriedades */
+@property --blur {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --brightness {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --contrast {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --grayscale {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --hue-rotate {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --invert {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --saturate {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --sepia {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --drop-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 0 transparent;
+}
+
+/* #endregion */
+
+/* #region Regra compartilhada */
+:is(.filter,
+     [class^="blur-"],
+     [class*=" blur-"],
+     [class^="bright-"],
+     [class*=" bright-"],
+     [class^="contrast-"],
+     [class*=" contrast-"],
+     [class^="gscale-"],
+     [class*=" gscale-"],
+     [class^="hue-"],
+     [class*=" hue-"],
+     [class^="invert-"],
+     [class*=" invert-"],
+     [class^="sat-"],
+     [class*=" sat-"],
+     [class^="sepia-"],
+     [class*=" sepia-"],
+     [class^="dshadow-"],
+     [class*=" dshadow-"]) {
+  filter:
+    blur(var(--blur))
+    brightness(var(--brightness))
+    contrast(var(--contrast))
+    grayscale(var(--grayscale))
+    hue-rotate(var(--hue-rotate))
+    invert(var(--invert))
+    saturate(var(--saturate))
+    sepia(var(--sepia))
+    drop-shadow(var(--drop-shadow));
+}
+/* #endregion */
+
+/* #region blur */
+.blur-0  { --blur: 0px; }
+.blur-1  { --blur: 1px; }
+.blur-2  { --blur: 2px; }
+.blur-4  { --blur: 4px; }
+.blur-8  { --blur: 8px; }
+.blur-12 { --blur: 12px; }
+.blur-16 { --blur: 16px; }
+.blur-24 { --blur: 24px; }
+.blur-32 { --blur: 32px; }
+.blur-48 { --blur: 48px; }
+.blur-64 { --blur: 64px; }
+
+/* #endregion */
+
+/* #region brightness */
+.bright-0   { --brightness: 0; }
+.bright-50  { --brightness: 0.5; }
+.bright-75  { --brightness: 0.75; }
+.bright-90  { --brightness: 0.9; }
+.bright-95  { --brightness: 0.95; }
+.bright-100 { --brightness: 1; }
+.bright-105 { --brightness: 1.05; }
+.bright-110 { --brightness: 1.1; }
+.bright-125 { --brightness: 1.25; }
+.bright-150 { --brightness: 1.5; }
+.bright-200 { --brightness: 2; }
+
+/* #endregion */
+
+/* #region contrast */
+.contrast-0   { --contrast: 0; }
+.contrast-50  { --contrast: 0.5; }
+.contrast-75  { --contrast: 0.75; }
+.contrast-100 { --contrast: 1; }
+.contrast-125 { --contrast: 1.25; }
+.contrast-150 { --contrast: 1.5; }
+.contrast-200 { --contrast: 2; }
+
+/* #endregion */
+
+/* #region grayscale */
+.gscale-0   { --grayscale: 0; }
+.gscale-25  { --grayscale: 0.25; }
+.gscale-50  { --grayscale: 0.5; }
+.gscale-75  { --grayscale: 0.75; }
+.gscale-100 { --grayscale: 1; }
+
+/* #endregion */
+
+/* #region hue-rotate */
+.hue-0   { --hue-rotate: 0deg; }
+.hue-15  { --hue-rotate: 15deg; }
+.hue-30  { --hue-rotate: 30deg; }
+.hue-60  { --hue-rotate: 60deg; }
+.hue-90  { --hue-rotate: 90deg; }
+.hue-180 { --hue-rotate: 180deg; }
+
+/* #endregion */
+
+/* #region invert */
+.invert-0   { --invert: 0; }
+.invert-50  { --invert: 0.5; }
+.invert-100 { --invert: 1; }
+
+/* #endregion */
+
+/* #region saturate */
+.sat-0   { --saturate: 0; }
+.sat-50  { --saturate: 0.5; }
+.sat-100 { --saturate: 1; }
+.sat-150 { --saturate: 1.5; }
+.sat-200 { --saturate: 2; }
+
+/* #endregion */
+
+/* #region sepia */
+.sepia-0   { --sepia: 0; }
+.sepia-50  { --sepia: 0.5; }
+.sepia-100 { --sepia: 1; }
+
+/* #endregion */
+
+/* #region drop-shadow */
+.dshadow-none { --drop-shadow: 0 0 0 transparent; }
+.dshadow-sm   { --drop-shadow: 0 1px 1px rgb(0 0 0 / 0.05); }
+.dshadow-md   { --drop-shadow: 0 4px 3px rgb(0 0 0 / 0.07); }
+.dshadow-lg   { --drop-shadow: 0 10px 8px rgb(0 0 0 / 0.04); }
+.dshadow-xl   { --drop-shadow: 0 20px 13px rgb(0 0 0 / 0.03); }
+
+/* #endregion */

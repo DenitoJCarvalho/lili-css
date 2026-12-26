@@ -1,0 +1,213 @@
+/* ============================================================
+   Animations: animacoes prontas (com @keyframes) e ajustes
+   Prefixo: anim-
+
+   Presets (cada um ja traz duracao, curva e repeticao):
+     anim-spin      gira sem parar (carregando)
+     anim-ping      onda que cresce e some
+     anim-pulse     pisca suave
+     anim-bounce    pula
+     anim-fade-in / anim-fade-out
+     anim-slide-up / anim-slide-down   (entrada)
+     anim-zoom-in                      (entrada)
+
+   Ajustes (valem em qualquer ordem no HTML, pois vem depois dos
+   presets neste arquivo):
+     anim-dur-N        duracao em ms
+     anim-delay-N      atraso em ms
+     anim-ease-X       linear, default, in, out, in-out
+     anim-repeat-N     1, 2, 3 ou infinite
+     anim-dir-X        normal, reverse, alternate, alternate-reverse
+     anim-fill-X       none, forwards, backwards, both
+
+   Exemplo: class="anim-fade-in anim-dur-700 anim-delay-150"
+
+   Sem um preset nada anima (o nome padrao e none): os ajustes
+   sozinhos nao fazem nada. Animacao propria:
+     style="--animation-name: meuKeyframe" na classe .animation
+
+   Os keyframes usam o prefixo lili- para nao colidir com os seus.
+   Eles animam o PROPRIO transform: um anim-spin num elemento com
+   rot-* combina, mas o transform da animacao vem por ultimo.
+
+   prefers-reduced-motion: no fim do arquivo a duracao cai para ~0
+   e a repeticao para 1. Isso tambem para o anim-spin de carregando,
+   entao mantenha um texto ("Carregando...") ao lado.
+   O --animation-timing-function NAO e validado (syntax "*").
+   ============================================================ */
+
+/* #region Propriedades */
+@property --animation-name {
+  syntax: "none | <custom-ident>";
+  inherits: false;
+  initial-value: none;
+}
+
+@property --animation-duration {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 1s;
+}
+
+@property --animation-timing-function {
+  syntax: "*";
+  inherits: false;
+  initial-value: ease;
+}
+
+@property --animation-delay {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0ms;
+}
+
+@property --animation-iteration-count {
+  syntax: "<number> | infinite";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --animation-direction {
+  syntax: "normal | reverse | alternate | alternate-reverse";
+  inherits: false;
+  initial-value: normal;
+}
+
+@property --animation-fill-mode {
+  syntax: "none | forwards | backwards | both";
+  inherits: false;
+  initial-value: none;
+}
+/* #endregion */
+
+/* #region Keyframes */
+@keyframes lili-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lili-ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes lili-pulse {
+  50% { opacity: 0.5; }
+}
+
+@keyframes lili-bounce {
+  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+  50% { transform: none; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}
+
+@keyframes lili-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lili-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes lili-slide-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lili-slide-down {
+  from { opacity: 0; transform: translateY(-1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lili-zoom-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+/* #endregion */
+
+/* #region Regra compartilhada */
+:is(.animation, [class^="anim-"], [class*=" anim-"]) {
+  animation-name: var(--animation-name);
+  animation-duration: var(--animation-duration);
+  animation-timing-function: var(--animation-timing-function);
+  animation-delay: var(--animation-delay);
+  animation-iteration-count: var(--animation-iteration-count);
+  animation-direction: var(--animation-direction);
+  animation-fill-mode: var(--animation-fill-mode);
+}
+/* #endregion */
+
+/* #region Presets */
+.anim-spin       { --animation-name: lili-spin; --animation-duration: 1s; --animation-timing-function: linear; --animation-iteration-count: infinite; --animation-fill-mode: none; }
+.anim-ping       { --animation-name: lili-ping; --animation-duration: 1s; --animation-timing-function: cubic-bezier(0, 0, 0.2, 1); --animation-iteration-count: infinite; --animation-fill-mode: none; }
+.anim-pulse      { --animation-name: lili-pulse; --animation-duration: 2s; --animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); --animation-iteration-count: infinite; --animation-fill-mode: none; }
+.anim-bounce     { --animation-name: lili-bounce; --animation-duration: 1s; --animation-timing-function: ease; --animation-iteration-count: infinite; --animation-fill-mode: none; }
+.anim-fade-in    { --animation-name: lili-fade-in; --animation-duration: 300ms; --animation-timing-function: ease-out; --animation-iteration-count: 1; --animation-fill-mode: both; }
+.anim-fade-out   { --animation-name: lili-fade-out; --animation-duration: 300ms; --animation-timing-function: ease-out; --animation-iteration-count: 1; --animation-fill-mode: both; }
+.anim-slide-up   { --animation-name: lili-slide-up; --animation-duration: 300ms; --animation-timing-function: ease-out; --animation-iteration-count: 1; --animation-fill-mode: both; }
+.anim-slide-down { --animation-name: lili-slide-down; --animation-duration: 300ms; --animation-timing-function: ease-out; --animation-iteration-count: 1; --animation-fill-mode: both; }
+.anim-zoom-in    { --animation-name: lili-zoom-in; --animation-duration: 300ms; --animation-timing-function: ease-out; --animation-iteration-count: 1; --animation-fill-mode: both; }
+
+/* #endregion */
+
+/* #region Duracao */
+.anim-dur-150  { --animation-duration: 150ms; }
+.anim-dur-300  { --animation-duration: 300ms; }
+.anim-dur-500  { --animation-duration: 500ms; }
+.anim-dur-700  { --animation-duration: 700ms; }
+.anim-dur-1000 { --animation-duration: 1000ms; }
+.anim-dur-2000 { --animation-duration: 2000ms; }
+.anim-dur-3000 { --animation-duration: 3000ms; }
+
+/* #endregion */
+
+/* #region Atraso */
+.anim-delay-0    { --animation-delay: 0ms; }
+.anim-delay-150  { --animation-delay: 150ms; }
+.anim-delay-300  { --animation-delay: 300ms; }
+.anim-delay-500  { --animation-delay: 500ms; }
+.anim-delay-1000 { --animation-delay: 1000ms; }
+
+/* #endregion */
+
+/* #region Curva */
+.anim-ease-linear  { --animation-timing-function: linear; }
+.anim-ease-default { --animation-timing-function: ease; }
+.anim-ease-in      { --animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+.anim-ease-out     { --animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.anim-ease-in-out  { --animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* #endregion */
+
+/* #region Repeticao */
+.anim-repeat-1        { --animation-iteration-count: 1; }
+.anim-repeat-2        { --animation-iteration-count: 2; }
+.anim-repeat-3        { --animation-iteration-count: 3; }
+.anim-repeat-infinite { --animation-iteration-count: infinite; }
+
+/* #endregion */
+
+/* #region Direcao */
+.anim-dir-normal            { --animation-direction: normal; }
+.anim-dir-reverse           { --animation-direction: reverse; }
+.anim-dir-alternate         { --animation-direction: alternate; }
+.anim-dir-alternate-reverse { --animation-direction: alternate-reverse; }
+
+/* #endregion */
+
+/* #region Preenchimento */
+.anim-fill-none      { --animation-fill-mode: none; }
+.anim-fill-forwards  { --animation-fill-mode: forwards; }
+.anim-fill-backwards { --animation-fill-mode: backwards; }
+.anim-fill-both      { --animation-fill-mode: both; }
+
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :is(.animation, [class^="anim-"], [class*=" anim-"]) {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+  }
+}
+/* #endregion */

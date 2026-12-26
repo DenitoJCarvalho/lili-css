@@ -1,0 +1,45 @@
+/* ============================================================
+   Opacity: transparencia do elemento (e dos filhos)
+   Prefixo: op-
+
+   op-0, 5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 100
+   (op-50 = 50% = opacity 0.5).
+
+   A opacidade afeta o elemento INTEIRO, texto e filhos juntos, e cria
+   um contexto de empilhamento. Para so o fundo transparente, use uma
+   cor com alfa. op-0 deixa o elemento invisivel mas ele continua
+   ocupando espaco e recebendo clique (use vsb-hidden ou d-none).
+
+   Valor proprio: style="--opacity: 35%" (aceita numero ou %).
+   ============================================================ */
+
+/* #region Propriedade */
+@property --opacity {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+/* #endregion */
+
+/* #region Opacity */
+:is(.opacity, [class^="op-"], [class*=" op-"]) {
+  opacity: var(--opacity);
+}
+
+.op-0   { --opacity: 0; }
+.op-5   { --opacity: 0.05; }
+.op-10  { --opacity: 0.1; }
+.op-20  { --opacity: 0.2; }
+.op-25  { --opacity: 0.25; }
+.op-30  { --opacity: 0.3; }
+.op-40  { --opacity: 0.4; }
+.op-50  { --opacity: 0.5; }
+.op-60  { --opacity: 0.6; }
+.op-70  { --opacity: 0.7; }
+.op-75  { --opacity: 0.75; }
+.op-80  { --opacity: 0.8; }
+.op-90  { --opacity: 0.9; }
+.op-95  { --opacity: 0.95; }
+.op-100 { --opacity: 1; }
+
+/* #endregion */

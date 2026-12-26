@@ -1,0 +1,171 @@
+/* ============================================================
+   Icones (utilitario) - Prefixo: icon
+
+   Nao embute nenhum conjunto de icones: so padroniza tamanho,
+   alinhamento e cor (herda a cor do texto). Funciona com 3 formas:
+
+   1) Fonte Material Symbols (ligadura). Carregue a fonte (Google Fonts
+      ou npm @material-symbols/font-400) e use:
+        <span class="icon icon-outlined">home</span>
+        <span class="icon icon-rounded icon-filled">favorite</span>
+
+   2) SVG inline (qualquer conjunto: Lucide, Tabler, Phosphor...):
+        <span class="icon"><svg viewBox="0 0 24 24">...</svg></span>
+        <svg class="icon" viewBox="0 0 24 24">...</svg>
+
+   3) SVG como mascara (a cor vem do texto; o arquivo pode ser externo):
+        <span class="icon icon-mask" style="--icon-src: url(/icons/home.svg)"></span>
+
+   Tamanhos: icon-xs 1rem | icon-sm 1.25rem | (padrao) 1.5rem | icon-lg 2rem | icon-xl 2.5rem
+   Fonte Material Symbols: icon-filled (preenchido), icon-light (300), icon-bold (600)
+   Giro (carregando): icon-spin    Espelhar em RTL: icon-flip-rtl
+   Acessibilidade: decorativo -> aria-hidden="true"; sozinho -> role="img" aria-label="...".
+
+   Medidas em rem; so o initial-value das @property fica em px.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --icon-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 24px;
+}
+
+@property --icon-fill {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --icon-weight {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 400;
+}
+
+@property --icon-grade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --icon-src {
+  syntax: "*";
+  inherits: false;
+  initial-value: none;
+}
+/* #endregion */
+
+/* #region Base */
+.icon {
+  --icon-size: 1.5rem;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  overflow: hidden;
+  color: inherit;
+  fill: currentColor;
+  font-size: var(--icon-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  font-variation-settings: "FILL" var(--icon-fill), "wght" var(--icon-weight), "GRAD" var(--icon-grade);
+}
+
+/* svg dentro do .icon ou o proprio svg com a classe */
+.icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+/* svg como mascara */
+.icon-mask {
+  background: currentColor;
+  mask: var(--icon-src) center / contain no-repeat;
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+}
+/* #endregion */
+
+/* #region Familias (Material Symbols) */
+.icon-outlined {
+  font-family: "Material Symbols Outlined", "Material Symbols Rounded", sans-serif;
+}
+
+.icon-rounded {
+  font-family: "Material Symbols Rounded", "Material Symbols Outlined", sans-serif;
+}
+
+.icon-sharp {
+  font-family: "Material Symbols Sharp", "Material Symbols Outlined", sans-serif;
+}
+/* #endregion */
+
+/* #region Tamanhos */
+.icon-xs {
+  --icon-size: 1rem;
+}
+
+.icon-sm {
+  --icon-size: 1.25rem;
+}
+
+.icon-lg {
+  --icon-size: 2rem;
+}
+
+.icon-xl {
+  --icon-size: 2.5rem;
+}
+/* #endregion */
+
+/* #region Variacoes da fonte */
+.icon-filled {
+  --icon-fill: 1;
+}
+
+.icon-light {
+  --icon-weight: 300;
+}
+
+.icon-bold {
+  --icon-weight: 600;
+}
+/* #endregion */
+
+/* #region Efeitos */
+.icon-spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* setas e similares: espelha em idiomas da direita para a esquerda */
+.icon-flip-rtl:dir(rtl) {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-spin {
+    animation-duration: 3s;
+  }
+}
+/* #endregion */

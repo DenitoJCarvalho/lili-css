@@ -1,0 +1,281 @@
+/* ============================================================
+   List (inspirado nas diretrizes de lists do Material 3)
+   Prefixo: list
+
+   Medidas em rem; so o initial-value das @property fica em px
+   (exigencia da regra @property).
+
+     <ul class="list">
+       <li class="list-subheader">Recentes</li>
+       <li>
+         <a class="list-item" href="#" aria-current="true">
+           <span class="list-leading"><svg class="list-icon">...</svg></span>
+           <span class="list-content">
+             <span class="list-headline">Maria Silva</span>
+             <span class="list-supporting">Reuniao amanha as 10h</span>
+           </span>
+           <span class="list-trailing">10:30</span>
+         </a>
+       </li>
+       <li role="separator" class="divider"></li>
+     </ul>
+
+   Altura do item: 1 linha = 3.5rem; com .list-supporting = 4.5rem;
+   .list-item-three (apoio de 2 linhas) = 5.5rem. Automatico.
+
+   Inicio (um por item): .list-leading com um icone (.list-icon, 1.5rem),
+   .list-avatar (circulo de 2.5rem), .list-thumb (quadrado 3.5rem) ou
+   .list-video (6.25rem x 3.5rem).
+   Fim: .list-trailing (texto curto ou icone).
+   Texto extra: .list-overline acima do .list-headline.
+
+   Item clicavel: <a class="list-item"> ou <button class="list-item">.
+   Estados: hover, focus-visible, pressionado, selecionado
+   (aria-selected="true" ou aria-current="true|page") e desabilitado
+   (aria-disabled="true" ou :disabled). Item sem link/botao
+   (<div class="list-item">) fica sem hover.
+   Divisores: use o divider.css (<li role="separator" class="divider">).
+
+   Cantos: style="--list-radius: 1rem" arredonda os itens.
+   Cor:    style="--list-accent: hotpink"  (ponha na .list)
+   Obs.: as @property usam inherits: true (diferente do resto do
+   framework) porque os itens leem as variaveis definidas na .list.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --list-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --list-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --list-pad {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+/* #endregion */
+
+/* #region Lista */
+.list {
+  --list-accent: var(--clr-primary);
+  --list-radius: 0rem;
+  --list-pad: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: inherit;
+}
+
+/* :where() zera a especificidade para o .list-subheader (que tambem e <li>) poder ter padding */
+.list > :where(li) {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.list-subheader {
+  padding: 1rem var(--list-pad) .5rem;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+/* #endregion */
+
+/* #region Item */
+.list-item {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: .5rem 1.5rem .5rem var(--list-pad);
+  border: 0;
+  border-radius: var(--list-radius);
+  background: transparent;
+  color: CanvasText;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.list-item:has(.list-supporting) {
+  min-block-size: 4.5rem;
+}
+
+.list-item-three {
+  align-items: flex-start;
+  min-block-size: 5.5rem;
+  padding-block: .75rem;
+}
+
+.list-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.list-overline {
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  line-height: 1rem;
+}
+
+.list-headline {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.list-supporting {
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.list-item-three .list-supporting {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.list-trailing {
+  flex: none;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+/* #endregion */
+
+/* #region Inicio do item */
+.list-leading {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in oklab, CanvasText 70%, transparent);
+}
+
+.list-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+.list-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--list-accent);
+  color: oklch(100% 0 0);
+  font-size: 1rem;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.list-thumb,
+.list-video {
+  flex: none;
+  block-size: 3.5rem;
+  object-fit: cover;
+  background: color-mix(in oklab, CanvasText 8%, transparent);
+}
+
+.list-thumb { inline-size: 3.5rem; border-radius: .75rem; }
+.list-video { inline-size: 6.25rem; border-radius: .5rem; }
+
+.list-item-three > :is(.list-leading, .list-avatar) {
+  margin-block-start: .125rem;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, selecionado, desabilitado) */
+:is(a, button).list-item {
+  cursor: pointer;
+}
+
+:is(a, button).list-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+@media (hover: hover) {
+  :is(a, button).list-item:hover::after {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+}
+
+:is(a, button).list-item:focus-visible {
+  outline: .125rem solid var(--list-accent);
+  outline-offset: -.125rem;
+}
+
+:is(a, button).list-item:focus-visible::after,
+:is(a, button).list-item:active::after {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.list-item:is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) {
+  background: color-mix(in oklab, var(--list-accent) 14%, transparent);
+}
+
+.list-item:is([aria-selected="true"], [aria-current="true"], [aria-current="page"]) .list-leading {
+  color: color-mix(in oklab, var(--list-accent) 75%, CanvasText);
+}
+
+.list-item:is([aria-disabled="true"], :disabled) {
+  background: transparent;
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.list-item:is([aria-disabled="true"], :disabled) :is(.list-overline, .list-supporting, .list-trailing, .list-leading) {
+  color: inherit;
+}
+
+.list-item:is([aria-disabled="true"], :disabled)::after {
+  background: transparent;
+}
+
+/* desabilitado vence hover, foco e pressionado (especificidade maior) */
+.list-item:is([aria-disabled="true"], :disabled):is(:hover, :focus-visible, :active)::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button).list-item::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

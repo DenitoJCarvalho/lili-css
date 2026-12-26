@@ -1,0 +1,17 @@
+/* ============================================================
+   Shape (Material 3): escala de raio dos cantos
+   Tokens usados por utilities/shape.css (e pelos componentes).
+   Valores em rem (1rem = 16px).
+   ============================================================ */
+:root {
+  --shape-none: 0rem;     /* 0 */
+  --shape-xs: .25rem;     /* 4px */
+  --shape-sm: .5rem;      /* 8px */
+  --shape-md: .75rem;     /* 12px */
+  --shape-lg: 1rem;       /* 16px */
+  --shape-lg-inc: 1.25rem;/* 20px */
+  --shape-xl: 1.75rem;    /* 28px */
+  --shape-xl-inc: 2rem;   /* 32px */
+  --shape-2xl: 3rem;      /* 48px */
+  --shape-full: 62.5rem;  /* pilula */
+}

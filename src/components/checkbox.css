@@ -1,0 +1,206 @@
+/* ============================================================
+   Checkbox (inspirado nas diretrizes de checkbox do Material 3)
+   Prefixo: checkbox
+
+   Usa o <input type="checkbox"> de verdade (formulario, teclado,
+   leitor de tela e :checked funcionam sem JavaScript). Medidas em
+   rem; so o initial-value das @property fica em px (exigencia da
+   regra @property: rem ali invalida o registro).
+
+   Sozinho:
+     <input class="checkbox" type="checkbox" aria-label="Aceito">
+
+   Com texto (o rotulo inteiro vira area de toque de 3rem):
+     <label class="checkbox-field">
+       <input class="checkbox" type="checkbox">
+       Aceito os termos
+     </label>
+
+   Estados: hover, focus-visible, pressionado, :checked,
+   :indeterminate, :disabled.
+   Indeterminado (so por JS): input.indeterminate = true
+
+   Erro:  <input class="checkbox checkbox-error"> ou aria-invalid="true"
+   Cor:   style="--cb-accent: hotpink"
+   Tamanho: style="--cb-size: 1.5rem"
+
+   Obs.: as @property usam inherits: true (diferente do resto do
+   framework) porque o visto e a camada de estado sao pseudo-elementos,
+   que so enxergam a variavel se ela for herdada.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --cb-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --cb-on {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(100% 0 0);
+}
+
+@property --cb-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 18px;
+}
+/* #endregion */
+
+/* #region Checkbox */
+.checkbox {
+  --cb-accent: var(--clr-primary);
+  --cb-size: 1.125rem;
+  --cb-border: color-mix(in oklab, CanvasText 70%, transparent);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--cb-size);
+  block-size: var(--cb-size);
+  margin: 0;
+  border: .125rem solid var(--cb-border);
+  border-radius: .125rem;
+  background-color: transparent;
+  color: var(--cb-on);
+  vertical-align: middle;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms linear, border-color 100ms linear;
+}
+
+/* visto e traco: preenchem a caixa inteira e sao recortados */
+.checkbox::before {
+  content: "";
+  position: absolute;
+  inset: -.125rem;
+  background: currentColor;
+  clip-path: inset(50%);
+  transition: clip-path 100ms linear;
+}
+
+/* camada de estado (40px = 2.5rem, circular) */
+.checkbox::after {
+  content: "";
+  position: absolute;
+  inset-block: 50%;
+  inset-inline: 50%;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+[dir="rtl"] .checkbox::after { translate: 50% -50%; }
+
+.checkbox:is(:checked, :indeterminate) {
+  border-color: var(--cb-accent);
+  background-color: var(--cb-accent);
+}
+
+.checkbox:checked::before {
+  clip-path: polygon(25% 46%, 15% 60%, 50% 85%, 85% 26%, 71% 15%, 45% 58%);
+}
+
+.checkbox:indeterminate::before {
+  clip-path: inset(43% 20% 43% 20%);
+}
+/* #endregion */
+
+/* #region Erro */
+.checkbox-error,
+.checkbox[aria-invalid="true"] {
+  --cb-accent: var(--clr-danger);
+  --cb-border: var(--clr-danger);
+}
+/* #endregion */
+
+/* #region Rotulo com area de toque */
+.checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-block-size: 3rem;
+  padding-inline: .9375rem 1rem;
+  font-family: inherit;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+}
+
+.checkbox-field:has(:disabled) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .checkbox:hover::after,
+  .checkbox-field:hover > .checkbox::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+
+  .checkbox:is(:checked, :indeterminate):hover::after,
+  .checkbox-field:hover > .checkbox:is(:checked, :indeterminate)::after {
+    background: color-mix(in oklab, var(--cb-accent) 8%, transparent);
+  }
+}
+
+.checkbox:focus-visible {
+  outline: none;
+}
+
+.checkbox:focus-visible::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+  outline: .125rem solid var(--cb-accent);
+}
+
+.checkbox:is(:checked, :indeterminate):focus-visible::after {
+  background: color-mix(in oklab, var(--cb-accent) 10%, transparent);
+}
+
+.checkbox:active::after,
+.checkbox-field:active > .checkbox::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.checkbox:is(:checked, :indeterminate):active::after,
+.checkbox-field:active > .checkbox:is(:checked, :indeterminate)::after {
+  background: color-mix(in oklab, var(--cb-accent) 10%, transparent);
+}
+
+.checkbox:disabled {
+  --cb-border: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.checkbox:disabled:is(:checked, :indeterminate) {
+  border-color: transparent;
+  background-color: color-mix(in oklab, CanvasText 38%, transparent);
+  --cb-on: Canvas;
+}
+
+.checkbox:disabled::after,
+.checkbox-field:has(:disabled) > .checkbox::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .checkbox,
+  .checkbox::before,
+  .checkbox::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

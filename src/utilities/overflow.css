@@ -1,0 +1,54 @@
+/* #region Propriedades */
+@property --overflow {
+  syntax: "auto | visible | scroll | clip | hidden";
+  inherits: false;
+  initial-value: visible ;
+}
+
+@property --overflow-x {
+  syntax: "auto | visible | scroll | clip | hidden";
+  inherits: false;
+  initial-value: visible ;
+}
+
+@property --overflow-y {
+  syntax: "auto | visible | scroll | clip | hidden";
+  inherits: false;
+  initial-value: visible ;
+}
+/* #endregion */
+
+/* #region Overflow */
+:is(.overflow, [class^="of-"], [class*=" of-"]) {
+  overflow: var(--overflow);
+}
+
+.of-auto {  --overflow: auto; }
+.of-visible { --overflow: visible; }
+.of-scroll { --overflow: scroll; }
+.of-clip { --overflow: clip; }
+.of-hidden { --overflow: hidden; }
+
+/* #endregion */
+
+/* #region Overflow-x */
+:is(.overflow-x, [class^="ofx-"], [class*=" ofx-"]) {
+  overflow-x: var(--overflow-x);
+}
+
+.ofx-auto {  --overflow-x: auto; }
+.ofx-hidden { --overflow-x: hidden; }
+
+/* #endregion */
+
+/* #region Overflow-y */
+:is(.overflow-y, [class^="ofy-"], [class*=" ofy-"]) {
+  overflow-y: var(--overflow-y);
+}
+
+.ofy-auto {  --overflow-y: auto; }
+.ofy-hidden { --overflow-y: hidden; }
+
+/* #endregion */
+
+

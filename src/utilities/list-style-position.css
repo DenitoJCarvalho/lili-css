@@ -1,0 +1,16 @@
+/* #region Propriedades */
+@property --list-style-position {
+  syntax: "outside | inside";
+  inherits: false;
+  initial-value: outside;
+}
+/* #endregion */
+
+/* #region List Style Position */
+:is(.list-style-position, [class^="lsp-"], [class*=" lsp-"]) {
+  list-style-position: var(--list-style-position);
+}
+
+.lsp-outside { --list-style-position: outside; }
+.lsp-inside  { --list-style-position: inside; }
+/* #endregion */

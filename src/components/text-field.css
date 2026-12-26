@@ -1,0 +1,348 @@
+/* ============================================================
+   Text fields (inspirado nas diretrizes de text fields do Material 3)
+   Prefixo: tf
+
+   Usa <input> / <textarea> nativos (validacao, teclado, formulario e
+   autopreenchimento funcionam sem JavaScript). Medidas em rem; so o
+   initial-value das @property fica em px.
+
+   Preenchido (padrao):
+     <div class="tf">
+       <div class="tf-field">
+         <input class="tf-input" id="nome" placeholder=" ">
+         <label class="tf-label" for="nome">Nome</label>
+       </div>
+       <p class="tf-support">Texto de apoio</p>
+     </div>
+
+   Contorno: <div class="tf tf-outlined"> ... </div>
+
+   IMPORTANTE: o <input> vem ANTES do <label> e leva placeholder=" "
+   (um espaco). E assim que o label sobe sozinho quando ha texto.
+
+   Icones: <span class="tf-lead">...</span> antes do input,
+           <span class="tf-trail">...</span> depois do label.
+   Area de texto: troque <input> por <textarea class="tf-input">.
+   Contador: <p class="tf-support"><span>Ajuda</span><span class="tf-count">0/20</span></p>
+   Erro: classe tf-error no .tf, ou aria-invalid="true" no input, ou
+         validacao nativa (:user-invalid). Mostre o texto de erro em .tf-support.
+   Sempre levantado (date, time, color...): classe tf-float no .tf.
+   Desabilitado: disabled no input.
+   Cor: style="--tf-accent: hotpink"   Erro: --tf-error
+
+   Obs.: as variaveis usam inherits: true (diferente do resto do
+   framework) porque o label e os icones herdam a cor de estado.
+   Nao incluidos: prefixo/sufixo de texto, campo de senha/clear.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --tf-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --tf-error {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(52% 0.2 27);
+}
+
+@property --tf-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+@property --tf-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 56px;
+}
+/* #endregion */
+
+/* #region Estrutura */
+.tf {
+  --tf-accent: var(--clr-primary);
+  --tf-error: oklch(52% 0.2 27);
+  --tf-height: 3.5rem;
+  --tf-rest: color-mix(in oklab, CanvasText 60%, Canvas);
+
+  display: block;
+  inline-size: 100%;
+  font-family: inherit;
+}
+
+.tf-field {
+  --tf-line: var(--tf-rest);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tf-height);
+  border: 0;
+  border-block-end: .0625rem solid var(--tf-line);
+  border-radius: .25rem .25rem 0 0;
+  background: color-mix(in oklab, CanvasText 6%, Canvas);
+  color: CanvasText;
+  transition: background-color 100ms linear, border-color 100ms linear, box-shadow 100ms linear;
+}
+
+.tf-input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1.5rem 1rem .4375rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--tf-accent);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: .03125rem;
+}
+
+.tf-input::placeholder {
+  color: color-mix(in oklab, CanvasText 60%, transparent);
+}
+
+/* sem o label levantado, o placeholder fica invisivel */
+.tf-input:not(:focus)::placeholder {
+  color: transparent;
+}
+
+.tf-label {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  max-inline-size: calc(100% - 2rem);
+  overflow: hidden;
+  color: var(--tf-line);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: .03125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: inset-block-start 150ms cubic-bezier(0.2, 0, 0, 1),
+    font-size 150ms cubic-bezier(0.2, 0, 0, 1), line-height 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 100ms linear;
+}
+
+/* label levantado */
+.tf-input:focus ~ .tf-label,
+.tf-input:not(:placeholder-shown) ~ .tf-label,
+.tf-float .tf-label {
+  inset-block-start: .5rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  letter-spacing: .025rem;
+}
+
+/* icones */
+.tf-lead,
+.tf-trail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: color-mix(in oklab, CanvasText 70%, Canvas);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.tf-lead {
+  margin-inline-start: 1rem;
+}
+
+.tf-trail {
+  margin-inline-end: 1rem;
+}
+
+.tf-lead > svg,
+.tf-trail > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+.tf-field:has(> .tf-lead) > .tf-label {
+  inset-inline-start: 3.5rem;
+  max-inline-size: calc(100% - 5rem);
+}
+
+/* area de texto */
+.tf-field:has(> textarea) {
+  align-items: flex-start;
+}
+
+.tf-field > textarea.tf-input {
+  min-block-size: 7.5rem;
+  resize: vertical;
+}
+
+.tf-field > textarea.tf-input ~ .tf-label {
+  inset-block-start: 1rem;
+}
+
+.tf-field > textarea.tf-input:focus ~ .tf-label,
+.tf-field > textarea.tf-input:not(:placeholder-shown) ~ .tf-label,
+.tf-float .tf-field > textarea.tf-input ~ .tf-label {
+  inset-block-start: .5rem;
+}
+
+/* texto de apoio / contador */
+.tf-support {
+  display: flex;
+  gap: 1rem;
+  margin: .25rem 0 0;
+  padding: 0 1rem;
+  color: color-mix(in oklab, CanvasText 70%, Canvas);
+  font-size: .75rem;
+  line-height: 1rem;
+  letter-spacing: .025rem;
+}
+
+.tf-count {
+  margin-inline-start: auto;
+}
+/* #endregion */
+
+/* #region Contorno */
+.tf-outlined .tf-field {
+  border: .0625rem solid var(--tf-line);
+  border-radius: .25rem;
+  background: transparent;
+}
+
+.tf-outlined .tf-input {
+  padding-block: .9375rem;
+}
+
+.tf-outlined .tf-label {
+  padding-inline: .25rem;
+  margin-inline-start: -.25rem;
+  background: Canvas;
+}
+
+.tf-outlined .tf-field:has(> .tf-lead) > .tf-label {
+  inset-inline-start: 3.5rem;
+}
+
+/* levantado: o label "corta" a borda */
+.tf-outlined .tf-input:focus ~ .tf-label,
+.tf-outlined .tf-input:not(:placeholder-shown) ~ .tf-label,
+.tf-outlined.tf-float .tf-label {
+  inset-block-start: -.5rem;
+  inset-inline-start: 1rem;
+}
+
+.tf-outlined .tf-field:has(> .tf-lead) > .tf-input:focus ~ .tf-label,
+.tf-outlined .tf-field:has(> .tf-lead) > .tf-input:not(:placeholder-shown) ~ .tf-label,
+.tf-outlined.tf-float .tf-field:has(> .tf-lead) > .tf-label {
+  inset-inline-start: 1rem;
+}
+
+.tf-outlined .tf-field > textarea.tf-input:focus ~ .tf-label,
+.tf-outlined .tf-field > textarea.tf-input:not(:placeholder-shown) ~ .tf-label,
+.tf-outlined.tf-float .tf-field > textarea.tf-input ~ .tf-label {
+  inset-block-start: -.5rem;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, foco, erro, desabilitado) */
+@media (hover: hover) {
+  .tf-field:hover {
+    --tf-line: CanvasText;
+    background: color-mix(in oklab, CanvasText 10%, Canvas);
+  }
+
+  .tf-outlined .tf-field:hover {
+    background: transparent;
+  }
+}
+
+.tf-field:has(> .tf-input:focus) {
+  --tf-line: var(--tf-accent);
+  box-shadow: inset 0 -.0625rem 0 var(--tf-line);
+}
+
+.tf-outlined .tf-field:has(> .tf-input:focus) {
+  box-shadow: inset 0 0 0 .0625rem var(--tf-line);
+}
+
+/* erro */
+.tf.tf-error .tf-field,
+.tf:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-field,
+.tf:has(> .tf-field > .tf-input:user-invalid) .tf-field,
+.tf.tf-error .tf-field:has(> .tf-input:focus),
+.tf:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-field:has(> .tf-input:focus),
+.tf:has(> .tf-field > .tf-input:user-invalid) .tf-field:has(> .tf-input:focus) {
+  --tf-line: var(--tf-error);
+}
+
+.tf-error .tf-field:has(> .tf-input:focus),
+.tf:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-field:has(> .tf-input:focus),
+.tf:has(> .tf-field > .tf-input:user-invalid) .tf-field:has(> .tf-input:focus) {
+  box-shadow: inset 0 -.0625rem 0 var(--tf-error);
+}
+
+.tf-outlined.tf-error .tf-field:has(> .tf-input:focus),
+.tf-outlined:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-field:has(> .tf-input:focus),
+.tf-outlined:has(> .tf-field > .tf-input:user-invalid) .tf-field:has(> .tf-input:focus) {
+  box-shadow: inset 0 0 0 .0625rem var(--tf-error);
+}
+
+.tf-error .tf-support,
+.tf:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-support,
+.tf:has(> .tf-field > .tf-input:user-invalid) .tf-support,
+.tf-error .tf-trail,
+.tf:has(> .tf-field > .tf-input[aria-invalid="true"]:enabled) .tf-trail,
+.tf:has(> .tf-field > .tf-input:user-invalid) .tf-trail {
+  color: var(--tf-error);
+}
+
+/* desabilitado */
+.tf-field:has(> .tf-input:disabled),
+.tf-field:has(> .tf-input:disabled):hover {
+  --tf-line: color-mix(in oklab, CanvasText 38%, transparent);
+  background: color-mix(in oklab, CanvasText 4%, transparent);
+  box-shadow: none;
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.tf-outlined .tf-field:has(> .tf-input:disabled) {
+  background: transparent;
+  --tf-line: color-mix(in oklab, CanvasText 12%, transparent);
+}
+
+.tf-outlined .tf-field:has(> .tf-input:disabled) > .tf-label {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+}
+
+.tf-input:disabled {
+  cursor: not-allowed;
+}
+
+.tf-field:has(> .tf-input:disabled) > :is(.tf-lead, .tf-trail),
+.tf:has(.tf-input:disabled) .tf-support {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .tf-field,
+  .tf-label {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

@@ -1,0 +1,215 @@
+/* ============================================================
+   Radio button (inspirado nas diretrizes de radio button do M3)
+   Prefixo: radio
+
+   Usa o <input type="radio"> de verdade: agrupamento pelo atributo
+   name, setas do teclado entre as opcoes, formulario e leitor de
+   tela funcionam sem JavaScript. Medidas em rem; so o initial-value
+   das @property fica em px (exigencia da regra @property).
+
+     <fieldset class="radio-group">
+       <legend>Entrega</legend>
+       <label class="radio-field">
+         <input class="radio" type="radio" name="entrega" value="sedex" checked>
+         Sedex
+       </label>
+       <label class="radio-field">
+         <input class="radio" type="radio" name="entrega" value="normal">
+         Normal
+       </label>
+     </fieldset>
+
+   Sozinho: <input class="radio" type="radio" name="x" aria-label="...">
+   Estados: hover, focus-visible, pressionado, :checked, :disabled.
+   Erro:  class="radio radio-error" ou aria-invalid="true"
+   Cor:   style="--radio-accent: hotpink"
+   Tamanho: style="--radio-size: 1.5rem"
+
+   Obs.: as @property usam inherits: true (diferente do resto do
+   framework) porque o ponto e a camada de estado sao pseudo-elementos,
+   que so enxergam a variavel se ela for herdada.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --radio-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(54.563% 0.24442 262.845);
+}
+
+@property --radio-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 20px;
+}
+/* #endregion */
+
+/* #region Radio */
+.radio {
+  --radio-accent: var(--clr-primary);
+  --radio-size: 1.25rem;
+  --radio-border: color-mix(in oklab, CanvasText 70%, transparent);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--radio-size);
+  block-size: var(--radio-size);
+  margin: 0;
+  border: .125rem solid var(--radio-border);
+  border-radius: 50%;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 100ms linear;
+}
+
+/* ponto central: metade do tamanho do radio */
+.radio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  inline-size: calc(var(--radio-size) / 2);
+  block-size: calc(var(--radio-size) / 2);
+  margin: auto;
+  border-radius: 50%;
+  background: var(--radio-accent);
+  scale: 0;
+  transition: scale 100ms linear;
+}
+
+/* camada de estado (2.5rem, circular) */
+.radio::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 100ms linear;
+}
+
+[dir="rtl"] .radio::after { translate: 50% -50%; }
+
+.radio:checked {
+  border-color: var(--radio-accent);
+}
+
+.radio:checked::before {
+  scale: 1;
+}
+/* #endregion */
+
+/* #region Erro */
+.radio-error,
+.radio[aria-invalid="true"] {
+  --radio-accent: var(--clr-danger);
+  --radio-border: var(--clr-danger);
+}
+/* #endregion */
+
+/* #region Grupo e rotulo com area de toque */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+}
+
+.radio-group > legend {
+  padding: 0 0 .25rem;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.radio-field {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-block-size: 3rem;
+  padding-inline: .875rem 1rem;
+  font-family: inherit;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+}
+
+.radio-field:has(:disabled) {
+  color: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+/* #endregion */
+
+/* #region Estados (ordem: hover, focus, pressionado, desabilitado) */
+@media (hover: hover) {
+  .radio:hover::after,
+  .radio-field:hover > .radio::after {
+    background: color-mix(in oklab, CanvasText 8%, transparent);
+  }
+
+  .radio:checked:hover::after,
+  .radio-field:hover > .radio:checked::after {
+    background: color-mix(in oklab, var(--radio-accent) 8%, transparent);
+  }
+}
+
+.radio:focus-visible {
+  outline: none;
+}
+
+.radio:focus-visible::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+  outline: .125rem solid var(--radio-accent);
+}
+
+.radio:checked:focus-visible::after {
+  background: color-mix(in oklab, var(--radio-accent) 10%, transparent);
+}
+
+.radio:active::after,
+.radio-field:active > .radio::after {
+  background: color-mix(in oklab, CanvasText 10%, transparent);
+}
+
+.radio:checked:active::after,
+.radio-field:active > .radio:checked::after {
+  background: color-mix(in oklab, var(--radio-accent) 10%, transparent);
+}
+
+.radio:disabled {
+  --radio-border: color-mix(in oklab, CanvasText 38%, transparent);
+  --radio-accent: color-mix(in oklab, CanvasText 38%, transparent);
+  cursor: not-allowed;
+}
+
+.radio:disabled:checked {
+  border-color: var(--radio-accent);
+}
+
+.radio:disabled::after,
+.radio-field:has(:disabled) > .radio::after {
+  background: transparent;
+}
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .radio,
+  .radio::before,
+  .radio::after {
+    transition-duration: 0.01ms;
+  }
+}
+/* #endregion */

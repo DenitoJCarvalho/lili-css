@@ -1,0 +1,22 @@
+/* #region Propriedades */
+@property --text-decoration {
+  syntax: "underline | overline | line-through | none";
+  inherits: false;
+  initial-value: none;
+}
+
+/* #endregion*/
+
+
+/* #region Text Decoration */
+
+:is(.text-decoration, [class^="decor-"], [class*=" decor-"]) {
+  text-decoration: var(--text-decoration);
+}
+
+.decor-none { --text-decoration: none; }
+.decor-underline { --text-decoration: underline; }
+.decor-overline { --text-decoration: overline; }
+.decor-line-through { --text-decoration: line-through; }
+
+  /* #endregion */

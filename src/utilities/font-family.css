@@ -1,0 +1,54 @@
+/* #region Origem das fontes */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto/roboto-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* #endregion */
+
+/* #region Variáveis */
+:root {
+  --font-roboto:     "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-montserrat: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-inter:      "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* #endregion */
+
+/* #region Propriedades  */
+@property --font-family {
+  syntax: "*";
+  inherits: false;
+}
+
+/* #endregion */
+
+/* #region Font Family */
+:is(.font-family, [class^="ff-"], [class*=" ff-"]) {
+  font-family: var(--font-family, inherit);
+}
+
+.ff-roboto     { --font-family: var(--font-roboto); }
+.ff-montserrat { --font-family: var(--font-montserrat); }
+.ff-inter      { --font-family: var(--font-inter); }
+
+/* #endregion */

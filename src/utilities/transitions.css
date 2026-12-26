@@ -1,0 +1,115 @@
+/* ============================================================
+   Transitions: animar a mudanca entre dois estados
+   Prefixo: trn-
+
+   - trn-PROPRIEDADE escolhe O QUE anima: none, all, colors, opacity,
+     shadow, transform (transform + translate + rotate + scale) e
+     filter (filter + backdrop-filter: blur-, bright-, bdf-* etc.).
+   - trn-dur-N   duracao em ms        (padrao 150ms)
+   - trn-ease-X  curva: linear, default, in, out, in-out
+   - trn-delay-N atraso em ms         (padrao 0)
+
+   Exemplo: class="trn-colors trn-dur-300 trn-ease-out"
+
+   Sem uma classe trn-PROPRIEDADE nada anima (o padrao e none):
+   dur, ease e delay sao modificadores e so valem junto dela.
+   Classe generica .transition + variaveis inline:
+     style="--transition-property: opacity, scale"
+
+   trn-all tambem anima as variaveis registradas (@property) do
+   framework: trocar tx-4 por tx-8 num :hover fica suave.
+
+   prefers-reduced-motion: no fim do arquivo as duracoes caem para
+   ~0, respeitando quem pediu menos movimento.
+   O --transition-timing-function NAO e validado (syntax "*").
+   ============================================================ */
+
+/* #region Propriedades */
+@property --transition-property {
+  syntax: "none | all | <custom-ident>#";
+  inherits: false;
+  initial-value: none;
+}
+
+@property --transition-duration {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 150ms;
+}
+
+@property --transition-timing-function {
+  syntax: "*";
+  inherits: false;
+  initial-value: ease;
+}
+
+@property --transition-delay {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0ms;
+}
+/* #endregion */
+
+/* #region Regra compartilhada */
+:is(.transition, [class^="trn-"], [class*=" trn-"]) {
+  transition-property: var(--transition-property);
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-timing-function);
+  transition-delay: var(--transition-delay);
+}
+/* #endregion */
+
+/* #region O que anima */
+.trn-none      { --transition-property: none; }
+.trn-all       { --transition-property: all; }
+.trn-colors    { --transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke; }
+.trn-opacity   { --transition-property: opacity; }
+.trn-shadow    { --transition-property: box-shadow; }
+.trn-transform { --transition-property: transform, translate, rotate, scale; }
+.trn-filter    { --transition-property: filter, backdrop-filter; }
+
+/* #endregion */
+
+/* #region Duracao */
+.trn-dur-0    { --transition-duration: 0ms; }
+.trn-dur-75   { --transition-duration: 75ms; }
+.trn-dur-100  { --transition-duration: 100ms; }
+.trn-dur-150  { --transition-duration: 150ms; }
+.trn-dur-200  { --transition-duration: 200ms; }
+.trn-dur-300  { --transition-duration: 300ms; }
+.trn-dur-500  { --transition-duration: 500ms; }
+.trn-dur-700  { --transition-duration: 700ms; }
+.trn-dur-1000 { --transition-duration: 1000ms; }
+
+/* #endregion */
+
+/* #region Curva */
+.trn-ease-linear  { --transition-timing-function: linear; }
+.trn-ease-default { --transition-timing-function: ease; }
+.trn-ease-in      { --transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+.trn-ease-out     { --transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.trn-ease-in-out  { --transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* #endregion */
+
+/* #region Atraso */
+.trn-delay-0    { --transition-delay: 0ms; }
+.trn-delay-75   { --transition-delay: 75ms; }
+.trn-delay-100  { --transition-delay: 100ms; }
+.trn-delay-150  { --transition-delay: 150ms; }
+.trn-delay-200  { --transition-delay: 200ms; }
+.trn-delay-300  { --transition-delay: 300ms; }
+.trn-delay-500  { --transition-delay: 500ms; }
+.trn-delay-700  { --transition-delay: 700ms; }
+.trn-delay-1000 { --transition-delay: 1000ms; }
+
+/* #endregion */
+
+/* #region Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :is(.transition, [class^="trn-"], [class*=" trn-"]) {
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+}
+/* #endregion */

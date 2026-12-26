@@ -1,0 +1,20 @@
+  /* #region Propriedades */
+  @property --text-transform {
+    syntax: "uppercase | lowercase | capitalize | none";
+    inherits: false;
+    initial-value: none;
+  }
+  /* #endregion*/
+  
+  /* #region Text Transform */
+
+  :is(.text-transform, [class^="alter-txt-"], [class*=" alter-txt-"]) {
+    text-transform: var(--text-transform);
+  }
+
+  .alter-txt-upper { --text-transform: uppercase; }
+  .alter-txt-lower { --text-transform: lowercase; }
+  .alter-txt-capitalize { --text-transform: capitalize; }
+  .alter-txt-none { --text-transform: none; }
+
+  /* #endregion */

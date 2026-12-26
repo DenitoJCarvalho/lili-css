@@ -1,0 +1,175 @@
+/* ============================================================
+   Backdrop: efeitos sobre o que esta ATRAS do elemento
+   Prefixo: bdf-    (efeito "vidro fosco")
+
+   bdf-blur-N, bdf-bright-N, bdf-contrast-N, bdf-gscale-N, bdf-hue-N,
+   bdf-invert-N, bdf-sat-N, bdf-sepia-N   (mesmos valores do filters.css)
+
+   Exemplo de vidro fosco:
+     <div class="bdf-blur-12 bdf-sat-150" style="background: rgb(255 255 255 / .3)">
+
+   So aparece se o elemento for PARCIALMENTE transparente: com fundo
+   opaco nao ha nada atras para mostrar. Diferente do filter, nao
+   afeta os filhos nem o proprio conteudo do elemento.
+   A regra leva tambem -webkit-backdrop-filter (Safari antigo).
+   Elemento com backdrop-filter cria contexto de empilhamento.
+   ============================================================ */
+
+/* #region Propriedades */
+@property --backdrop-blur {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --backdrop-brightness {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --backdrop-contrast {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --backdrop-grayscale {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --backdrop-hue-rotate {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --backdrop-invert {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --backdrop-saturate {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --backdrop-sepia {
+  syntax: "<number> | <percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* #endregion */
+
+/* #region Regra compartilhada */
+:is(.backdrop-filter,
+     [class^="bdf-"],
+     [class*=" bdf-"]) {
+  -webkit-backdrop-filter:
+    blur(var(--backdrop-blur))
+    brightness(var(--backdrop-brightness))
+    contrast(var(--backdrop-contrast))
+    grayscale(var(--backdrop-grayscale))
+    hue-rotate(var(--backdrop-hue-rotate))
+    invert(var(--backdrop-invert))
+    saturate(var(--backdrop-saturate))
+    sepia(var(--backdrop-sepia));
+  backdrop-filter:
+    blur(var(--backdrop-blur))
+    brightness(var(--backdrop-brightness))
+    contrast(var(--backdrop-contrast))
+    grayscale(var(--backdrop-grayscale))
+    hue-rotate(var(--backdrop-hue-rotate))
+    invert(var(--backdrop-invert))
+    saturate(var(--backdrop-saturate))
+    sepia(var(--backdrop-sepia));
+}
+/* #endregion */
+
+/* #region blur */
+.bdf-blur-0  { --backdrop-blur: 0px; }
+.bdf-blur-1  { --backdrop-blur: 1px; }
+.bdf-blur-2  { --backdrop-blur: 2px; }
+.bdf-blur-4  { --backdrop-blur: 4px; }
+.bdf-blur-8  { --backdrop-blur: 8px; }
+.bdf-blur-12 { --backdrop-blur: 12px; }
+.bdf-blur-16 { --backdrop-blur: 16px; }
+.bdf-blur-24 { --backdrop-blur: 24px; }
+.bdf-blur-32 { --backdrop-blur: 32px; }
+.bdf-blur-48 { --backdrop-blur: 48px; }
+.bdf-blur-64 { --backdrop-blur: 64px; }
+
+/* #endregion */
+
+/* #region brightness */
+.bdf-bright-0   { --backdrop-brightness: 0; }
+.bdf-bright-50  { --backdrop-brightness: 0.5; }
+.bdf-bright-75  { --backdrop-brightness: 0.75; }
+.bdf-bright-90  { --backdrop-brightness: 0.9; }
+.bdf-bright-95  { --backdrop-brightness: 0.95; }
+.bdf-bright-100 { --backdrop-brightness: 1; }
+.bdf-bright-105 { --backdrop-brightness: 1.05; }
+.bdf-bright-110 { --backdrop-brightness: 1.1; }
+.bdf-bright-125 { --backdrop-brightness: 1.25; }
+.bdf-bright-150 { --backdrop-brightness: 1.5; }
+.bdf-bright-200 { --backdrop-brightness: 2; }
+
+/* #endregion */
+
+/* #region contrast */
+.bdf-contrast-0   { --backdrop-contrast: 0; }
+.bdf-contrast-50  { --backdrop-contrast: 0.5; }
+.bdf-contrast-75  { --backdrop-contrast: 0.75; }
+.bdf-contrast-100 { --backdrop-contrast: 1; }
+.bdf-contrast-125 { --backdrop-contrast: 1.25; }
+.bdf-contrast-150 { --backdrop-contrast: 1.5; }
+.bdf-contrast-200 { --backdrop-contrast: 2; }
+
+/* #endregion */
+
+/* #region grayscale */
+.bdf-gscale-0   { --backdrop-grayscale: 0; }
+.bdf-gscale-25  { --backdrop-grayscale: 0.25; }
+.bdf-gscale-50  { --backdrop-grayscale: 0.5; }
+.bdf-gscale-75  { --backdrop-grayscale: 0.75; }
+.bdf-gscale-100 { --backdrop-grayscale: 1; }
+
+/* #endregion */
+
+/* #region hue-rotate */
+.bdf-hue-0   { --backdrop-hue-rotate: 0deg; }
+.bdf-hue-15  { --backdrop-hue-rotate: 15deg; }
+.bdf-hue-30  { --backdrop-hue-rotate: 30deg; }
+.bdf-hue-60  { --backdrop-hue-rotate: 60deg; }
+.bdf-hue-90  { --backdrop-hue-rotate: 90deg; }
+.bdf-hue-180 { --backdrop-hue-rotate: 180deg; }
+
+/* #endregion */
+
+/* #region invert */
+.bdf-invert-0   { --backdrop-invert: 0; }
+.bdf-invert-50  { --backdrop-invert: 0.5; }
+.bdf-invert-100 { --backdrop-invert: 1; }
+
+/* #endregion */
+
+/* #region saturate */
+.bdf-sat-0   { --backdrop-saturate: 0; }
+.bdf-sat-50  { --backdrop-saturate: 0.5; }
+.bdf-sat-100 { --backdrop-saturate: 1; }
+.bdf-sat-150 { --backdrop-saturate: 1.5; }
+.bdf-sat-200 { --backdrop-saturate: 2; }
+
+/* #endregion */
+
+/* #region sepia */
+.bdf-sepia-0   { --backdrop-sepia: 0; }
+.bdf-sepia-50  { --backdrop-sepia: 0.5; }
+.bdf-sepia-100 { --backdrop-sepia: 1; }
+
+/* #endregion */
