@@ -105,4 +105,9 @@ describe("Componente App bars", () => {
     await ui.mount(top(), { fontSize: "24px" });
     expect((await ui.box("#bar")).h).toBe(96);
   });
+
+  it("appbar-scroll: a animacao por rolagem chega inteira ao dist", async () => {
+    await ui.mount('<header class="appbar appbar-scroll" id="roll">x</header><div style="height:3000px"></div>');
+    expect(await ui.css("#roll", "animationName")).toBe("appbar-raise");
+  });
 });

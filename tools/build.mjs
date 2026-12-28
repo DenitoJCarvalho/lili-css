@@ -1,6 +1,6 @@
 // Gera dist/lili.css, dist/lili.min.css e dist/fonts a partir de src/index.css.
 // Uso: npm run build
-import { bundle } from "lightningcss";
+import { bundle, Features } from "lightningcss";
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,13 +22,19 @@ const visitor = {
 if (existsSync(dist)) rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
+// O alvo serve so para os prefixos de navegador: sem ele o lightningcss apaga o
+// -webkit-backdrop-filter (Safari antes do 18). O "exclude" desliga as outras
+// conversoes, como reescrever :dir() em listas de :lang().
+const targets = { safari: 16 << 16, ios_saf: 16 << 16 };
+const exclude = Object.values(Features).reduce((all, f) => all | f, 0) & ~Features.VendorPrefixes;
+
 const fontsUsed = new Set();
 
 for (const [name, minify] of [
   ["lili.css", false],
   ["lili.min.css", true],
 ]) {
-  const { code } = bundle({ filename: entry, minify, visitor });
+  const { code } = bundle({ filename: entry, minify, visitor, targets, exclude });
   writeFileSync(resolve(dist, name), code);
   for (const m of code.toString().matchAll(/url\("?\.\/(fonts\/[^")]+)"?\)/g)) fontsUsed.add(m[1]);
   console.log(`dist/${name}  ${(code.length / 1024).toFixed(1)} KB`);
