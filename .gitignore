@@ -8,3 +8,5 @@ html
 dist
 
 .vscode
+
+trusted-publisher.md
