@@ -1,6 +1,6 @@
 {
   "name": "lili-css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "framework CSS leve, sem dependências, baseado em variáveis CSS.",
   "keywords": [
     "css",
