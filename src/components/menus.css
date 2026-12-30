@@ -91,7 +91,7 @@
   box-shadow: 0 .0625rem .125rem rgb(0 0 0 / .3), 0 .125rem .375rem .125rem rgb(0 0 0 / .15);
 }
 
-.menu:is(:not([popover]), :popover-open) {
+.menu:where(:not([popover]), :popover-open) {
   display: flex;
 }
 

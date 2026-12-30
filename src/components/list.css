@@ -234,7 +234,7 @@
   }
 }
 
-:is(a, button).list-item:focus-visible {
+:where(a, button).list-item:focus-visible {
   outline: .125rem solid var(--list-accent);
   outline-offset: -.125rem;
 }

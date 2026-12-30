@@ -95,7 +95,7 @@
   box-shadow: 0 .25rem .5rem .1875rem rgb(0 0 0 / .15), 0 .0625rem .1875rem rgb(0 0 0 / .3);
 }
 
-.dialog[open] {
+.dialog:where([open]) {
   display: flex;
 }
 

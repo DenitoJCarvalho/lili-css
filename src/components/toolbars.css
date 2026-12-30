@@ -214,8 +214,7 @@
   outline-offset: .125rem;
 }
 
-.toolbar-vibrant .toolbar-item:focus-visible,
-.toolbar-vibrant .toolbar-fab:focus-visible {
+.toolbar-vibrant :where(.toolbar-item, .toolbar-fab):focus-visible {
   outline-color: oklch(100% 0 0);
 }
 

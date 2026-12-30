@@ -3,7 +3,7 @@
    Prefixo: active:
 
    "Pressionado" e o botao do mouse apertado em cima do elemento, o
-   toque na tela, ou Espaco/Enter segurado num <button>. Serve para o
+   toque na tela, ou Espaco segurado num <button>. Serve para o
    retorno de "apertei":
      <button class="trn-all trn-dur-100 active:scale-95 active:bright-90">
      <a class="shadow-md active:shadow-inner">

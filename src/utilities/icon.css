@@ -57,7 +57,9 @@
 /* #endregion */
 
 /* #region Base */
-.icon {
+/* :where() (especificidade zero): assim os outros utilitarios (cor, d-none,
+   fw-...) e as classes *-icon dos componentes vencem o padrao do .icon */
+:where(.icon) {
   --icon-size: 1.5rem;
 
   display: inline-flex;
@@ -87,7 +89,7 @@
 }
 
 /* svg dentro do .icon ou o proprio svg com a classe */
-.icon > svg {
+:where(.icon) > svg {
   inline-size: 100%;
   block-size: 100%;
   fill: currentColor;

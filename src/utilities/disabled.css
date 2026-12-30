@@ -3,7 +3,7 @@
    Prefixo: disabled:
 
    Vale quando o elemento esta :disabled (button, input, select,
-   textarea, fieldset e tudo dentro de um <fieldset disabled>) OU tem
+   textarea, fieldset e os controles dentro de um <fieldset disabled>) OU tem
    aria-disabled="true" (links e botoes feitos com div/a):
      <button class="disabled:op-50 disabled:cur-not-allowed" disabled>
      <a class="disabled:op-50" aria-disabled="true">

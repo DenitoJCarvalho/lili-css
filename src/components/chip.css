@@ -155,7 +155,7 @@
   }
 }
 
-:is(button, a, label).chip:is(:focus-visible, :has(> input:focus-visible)) {
+.chip:where(button, a, label):is(:focus-visible, :has(> :where(input:focus-visible))) {
   outline: .125rem solid var(--chip-accent);
   outline-offset: .125rem;
 }
